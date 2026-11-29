@@ -14,11 +14,11 @@ export const ClynicQInAction = () => {
 
   return (
     <section className="bg-background py-3 md:py-5" aria-labelledby="clynicq-in-action-heading">
-      <div className="container px-4 md:max-w-[760px] md:px-6">
+      <div className="container px-4 md:max-w-[600px] md:px-6">
         <h2 id="clynicq-in-action-heading" className="mb-2 text-left text-sm font-semibold text-foreground sm:text-base">
           {t("actionVideos.heading")}
         </h2>
-        <div className="-mx-4 flex snap-x snap-mandatory justify-between gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:gap-3 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">
+        <div className="grid grid-cols-3 gap-2 pb-1">
           {ACTION_VIDEOS.map((video) => (
             <button
               key={video.youtubeId}
@@ -28,10 +28,10 @@ export const ClynicQInAction = () => {
                 setLastId(video.youtubeId);
                 setActive(video);
               }}
-              className="group shrink-0 snap-start text-left"
+              className="group block w-full min-w-0 text-left"
               aria-label={`${t("actionVideos.play")}: ${t(video.titleKey)}`}
             >
-              <div className="relative aspect-[9/16] h-[168px] overflow-hidden rounded-xl bg-muted sm:h-[190px] md:h-[320px]">
+              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-muted">
                 <img
                   src={actionVideoCoverSrc(video.youtubeId)}
                   onError={(e) => {
