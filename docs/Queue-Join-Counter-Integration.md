@@ -43,9 +43,9 @@ The browser event triggers an immediate aggregate refetch. A 60-second refresh a
 
 ## Display motion
 
-The homepage counter counts up from 0 to the actual total once, over 900 ms, the first time it renders (`queueJoinCountUpValue` in `queueJoinCounterCore.ts`). The reveal only ever shows numbers between 0 and the real count, so it never invents joins. A later response carrying a different total replaces the number with a 320 ms fade and slide; unchanged refreshes and initial loading never animate, and mock and live figures follow the same rule (`shouldAnimateQueueJoinCount`). No continuous or looping animation runs, because that would imply activity that is not happening. Reduced-motion preferences show the final number immediately. Screen-reader users receive the actual total once, from a visually hidden live region, instead of every frame of the reveal. The admin metric, fetching, refresh schedule and backend integration are unchanged.
+The homepage counter shows the actual total immediately as a single number, with no count-up. A later response carrying a different total replaces the number with a 320 ms fade and slide; unchanged refreshes and initial loading never animate, and mock and live figures follow the same rule (`shouldAnimateQueueJoinCount`). No continuous or looping animation runs. Reduced-motion preferences suppress the transition. The number itself is the polite live region, so screen readers hear it once. The admin metric, fetching, refresh schedule and backend integration are unchanged.
 
-During developer UAT, verify the count-up runs once on first load and lands exactly on the backend total, a changed aggregate triggers one transition, an unchanged aggregate triggers none, unavailable data hides the counter, and reduced-motion settings suppress all counter motion.
+During developer UAT, verify the total appears immediately and exactly once, a changed aggregate triggers one transition, an unchanged aggregate triggers none, unavailable data hides the counter, and reduced-motion settings suppress all counter motion.
 
 ## Mock data: code and documentation only
 
