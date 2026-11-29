@@ -43,9 +43,9 @@ The browser event triggers an immediate aggregate refetch. A 60-second refresh a
 
 ## Display motion
 
-The homepage counter shows the actual total immediately as a single number, with no count-up. A later response carrying a different total replaces the number with a 320 ms fade and slide; unchanged refreshes and initial loading never animate, and mock and live figures follow the same rule (`shouldAnimateQueueJoinCount`). No continuous or looping animation runs. Reduced-motion preferences suppress the transition. The number itself is the polite live region, so screen readers hear it once. The admin metric, fetching, refresh schedule and backend integration are unchanged.
+The homepage counter counts up from 0 to the actual total over 900 ms every time it opens and whenever a response carries a different total (`queueJoinCountUpValue`). It only shows numbers between 0 and the real count, so it never invents joins; unchanged refreshes do not restart it. Reduced-motion preferences show the final number immediately. The number element carries the real total as its accessible label. The admin metric, fetching, refresh schedule and backend integration are unchanged.
 
-During developer UAT, verify the total appears immediately and exactly once, a changed aggregate triggers one transition, an unchanged aggregate triggers none, unavailable data hides the counter, and reduced-motion settings suppress all counter motion.
+During developer UAT, verify the count-up runs from 0 on every homepage visit and lands exactly on the backend total, a changed aggregate restarts it, an unchanged aggregate does not, unavailable data hides the counter, and reduced motion shows the final number.
 
 ## Mock data: code and documentation only
 

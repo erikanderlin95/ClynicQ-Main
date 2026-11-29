@@ -14,4 +14,4 @@
 - Optimize bundled partner logos with vite-imagetools import variants while retaining original sources, transparency, proportions and display sizing; this reduces downloads without altering branding.
 - Derive filtered clinic results with useMemo and reset pagination only on filter criteria changes, not queue refreshes; this avoids duplicate list state and preserves browsing position.
 - Home healthcare listings share a typed category-specific provider dictionary and renderer; localize provider details and suppress contact actions on placeholders so future providers can be added without inventing information.
-- Homepage counter shows the actual total immediately as a single number (no count-up, no duplicate screen-reader copy), with only a short transition when a later response changes it and reduced-motion support, so animation never fabricates activity.
+- Homepage counter counts up from 0 to the actual total each time it opens or the total changes, as one number element (real total in its accessible label), with reduced-motion support; it never shows a value above the real count.
