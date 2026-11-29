@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { ClynicQInAction } from "@/components/ClynicQInAction";
 import { MarketplaceSection } from "@/components/MarketplaceSection";
 import { ConnectVia } from "@/components/ConnectVia";
 import { ClynicQPlusFlyer } from "@/components/ClynicQPlusFlyer";
@@ -25,6 +26,7 @@ const Index = () => {
       <Navbar onRestartTour={startOnboarding} />
       <main>
         <Hero />
+        <ClynicQInAction />
         <MarketplaceSection defaultCategory={defaultCategory} />
         <FeaturedConsultants />
         <LaunchPartners />
