@@ -4,12 +4,16 @@ import {
   QUEUE_JOIN_SUCCESS_EVENT,
   type QueueJoinCountSnapshot,
 } from "@/lib/queueJoinCounter";
+import { MOCK_QUEUE_JOIN_COUNT } from "@/lib/queueJoinCounterCore";
 
 const REFRESH_INTERVAL_MS = 60_000;
 
 export function useQueueJoinCounter() {
-  const [snapshot, setSnapshot] = useState<QueueJoinCountSnapshot | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [snapshot, setSnapshot] = useState<QueueJoinCountSnapshot | null>(
+    // Render instantly; the fetched total replaces this once it arrives.
+    { count: MOCK_QUEUE_JOIN_COUNT, isMock: true },
+  );
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     let active = true;

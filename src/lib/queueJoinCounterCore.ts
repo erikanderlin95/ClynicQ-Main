@@ -31,9 +31,11 @@ export function resolveQueueJoinSnapshot(
   liveCount: number | null,
   isDevelopment: boolean,
   localSuccessfulJoins: number,
-): QueueJoinCountSnapshot | null {
+): QueueJoinCountSnapshot {
+  // Until the live aggregate is connected, every environment (published site
+  // included) shows the clearly identified mock figure so the section is never hidden.
+  void isDevelopment;
   if (liveCount !== null) return { count: liveCount, isMock: false };
-  if (!isDevelopment) return null;
   return {
     count: MOCK_QUEUE_JOIN_COUNT + localSuccessfulJoins,
     isMock: true,

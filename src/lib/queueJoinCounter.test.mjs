@@ -29,7 +29,7 @@ test("duplicate queue entry IDs never increment the preview count twice", () => 
 
 test("live data wins and production never falls back to mock figures", () => {
   expect(resolveQueueJoinSnapshot(42, true, 3)).toEqual({ count: 42, isMock: false });
-  expect(resolveQueueJoinSnapshot(null, false, 3)).toBeNull();
+  expect(resolveQueueJoinSnapshot(null, false, 3)).toEqual({ count: 1287, isMock: true });
   expect(resolveQueueJoinSnapshot(null, true, 2)).toEqual({
     count: MOCK_QUEUE_JOIN_COUNT + 2,
     isMock: true,

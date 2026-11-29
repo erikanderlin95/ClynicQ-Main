@@ -65,3 +65,8 @@ UAT should verify:
 6. On the published app, removing the endpoint or returning invalid JSON hides the public counter without showing a mock number; the `id-preview--` preview host keeps showing the placeholder until the endpoint is connected.
 7. API responses and browser rendering expose no patient-identifiable information.
 8. The public "Since September 2026" line (`queueJoinCounter.since`) still matches the earliest successful join actually included in the aggregate. If the counted history starts earlier or later, update that label in all four languages in `src/content/queueJoinCounterTranslations.ts` — the label is display text only and is not derived from the API response.
+
+
+## Visibility (current prototype decision)
+
+The homepage counter is never hidden and renders instantly. It starts with the mock figure (`MOCK_QUEUE_JOIN_COUNT`) and swaps to the live aggregate when the endpoint responds. Until `VITE_QUEUE_JOIN_COUNT_API_URL` is connected, the published site also shows the mock figure. Developer: verify in UAT and remove the mock fallback once live data is connected.
