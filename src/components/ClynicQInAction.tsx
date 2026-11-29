@@ -14,7 +14,7 @@ export const ClynicQInAction = () => {
 
   return (
     <section className="bg-background py-3 md:py-5" aria-labelledby="clynicq-in-action-heading">
-      <div className="container px-4 md:px-6">
+      <div className="container px-4 md:max-w-[760px] md:px-6">
         <h2 id="clynicq-in-action-heading" className="mb-2 text-left text-sm font-semibold text-foreground sm:text-base">
           {t("actionVideos.heading")}
         </h2>
@@ -31,7 +31,7 @@ export const ClynicQInAction = () => {
               className="group shrink-0 snap-start text-left"
               aria-label={`${t("actionVideos.play")}: ${t(video.titleKey)}`}
             >
-              <div className="relative aspect-[9/16] h-[168px] overflow-hidden rounded-xl bg-muted sm:h-[190px] md:h-[220px] lg:h-[280px]">
+              <div className="relative aspect-[9/16] h-[168px] overflow-hidden rounded-xl bg-muted sm:h-[190px] md:h-[320px]">
                 <img
                   src={actionVideoCoverSrc(video.youtubeId)}
                   onError={(e) => {
