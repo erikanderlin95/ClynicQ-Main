@@ -31,7 +31,7 @@ export const ClynicQInAction = () => {
               className="group block w-full min-w-0 text-left"
               aria-label={`${t("actionVideos.play")}: ${t(video.titleKey)}`}
             >
-              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-muted">
+              <div className="relative aspect-[9/13] w-full overflow-hidden rounded-xl bg-muted sm:aspect-[9/16]">
                 <img
                   src={actionVideoCoverSrc(video.youtubeId)}
                   onError={(e) => {
