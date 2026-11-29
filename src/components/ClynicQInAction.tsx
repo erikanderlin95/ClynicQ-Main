@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Play } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { ACTION_VIDEOS, type ActionVideo } from "@/config/actionVideos";
+import { ACTION_VIDEOS, actionVideoCoverSrc, type ActionVideo } from "@/config/actionVideos";
 import "@/content/actionVideoTranslations";
 
 export const ClynicQInAction = () => {
@@ -33,7 +33,14 @@ export const ClynicQInAction = () => {
             >
               <div className="relative aspect-[9/16] overflow-hidden rounded-xl bg-muted">
                 <img
-                  src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`}
+                  src={actionVideoCoverSrc(video.youtubeId)}
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (img.dataset.fallbackUsed !== "1") {
+                      img.dataset.fallbackUsed = "1";
+                      img.src = `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`;
+                    }
+                  }}
                   alt=""
                   loading="lazy"
                   decoding="async"
