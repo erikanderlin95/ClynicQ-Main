@@ -52,9 +52,6 @@ export const ClynicQInAction = () => {
                   </span>
                 </span>
               </div>
-              <p className="mt-1.5 line-clamp-2 text-xs font-medium leading-snug text-foreground sm:text-sm">
-                {t(video.titleKey)}
-              </p>
             </button>
           ))}
         </div>

@@ -10,8 +10,8 @@ export interface ActionVideo {
 
 export const ACTION_VIDEOS: ActionVideo[] = [
   { youtubeId: "UiLW2IQPvZM", titleKey: "actionVideos.video1" },
-  { youtubeId: "cxBBgTACdO0", titleKey: "actionVideos.video2" },
   { youtubeId: "XQXCNy6BdmY", titleKey: "actionVideos.video3" },
+  { youtubeId: "cxBBgTACdO0", titleKey: "actionVideos.video2" },
 ];
 
 /**
