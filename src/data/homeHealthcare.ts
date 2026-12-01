@@ -30,6 +30,11 @@ export const HOME_HEALTHCARE_ROUTES: Record<HomeHealthcareKind, string> = {
   care: "/home-care",
 };
 
+export const HOME_HEALTHCARE_ENABLED: Record<HomeHealthcareKind, boolean> = {
+  doctor: true,
+  care: false,
+};
+
 // Add verified provider records and their localized details here; never invent missing information.
 export const HOME_HEALTHCARE_PROVIDERS: Record<HomeHealthcareKind, HomeHealthcareProvider[]> = {
   doctor: [{ id: "kidney-life-centre", nameKey: "kidneyLife.clinic", houseCallIntake: true }],

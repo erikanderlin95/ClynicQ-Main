@@ -1,5 +1,10 @@
 import { test, expect } from "bun:test";
-import { HOME_HEALTHCARE_ROUTES, HOME_HEALTHCARE_PROVIDERS, providerContacts, houseCallWhatsAppUrl } from "../data/homeHealthcare.ts";
+import { HOME_HEALTHCARE_ROUTES, HOME_HEALTHCARE_ENABLED, HOME_HEALTHCARE_PROVIDERS, providerContacts, houseCallWhatsAppUrl } from "../data/homeHealthcare.ts";
+
+test("only Home Nursing and Care is locked while doctor access remains enabled", () => {
+  expect(HOME_HEALTHCARE_ENABLED.care).toBe(false);
+  expect(HOME_HEALTHCARE_ENABLED.doctor).toBe(true);
+});
 
 test("home healthcare categories have separate requested listing URLs", () => {
   expect(HOME_HEALTHCARE_ROUTES.doctor).toBe("/house-call-doctors");
