@@ -1,5 +1,5 @@
 import { test, expect } from "bun:test";
-import { HOME_HEALTHCARE_ROUTES, HOME_HEALTHCARE_ENABLED, HOME_HEALTHCARE_PROVIDERS, providerContacts, houseCallWhatsAppUrl } from "../data/homeHealthcare.ts";
+import { HOME_HEALTHCARE_ROUTES, HOME_HEALTHCARE_ENABLED, HOME_HEALTHCARE_PROVIDERS, KIDNEY_LIFE_WHATSAPP, providerContacts, houseCallWhatsAppUrl } from "../data/homeHealthcare.ts";
 
 test("only Home Nursing and Care is locked while doctor access remains enabled", () => {
   expect(HOME_HEALTHCARE_ENABLED.care).toBe(false);
@@ -36,4 +36,9 @@ test("Kidney Life Centre is the house-call doctor and uses the intake form", () 
 test("house-call WhatsApp message only carries the patient name", () => {
   expect(houseCallWhatsAppUrl("91234567", " Tan Ah Kow ")).toBe("https://wa.me/6591234567?text=" + encodeURIComponent("Hi, I'd like to request a house call.\nName: Tan Ah Kow"));
   expect(houseCallWhatsAppUrl("", "Tan")).toBeNull();
+});
+test("completed Kidney Life intake hands off to the confirmed Singapore WhatsApp number", () => {
+  const url = new URL(houseCallWhatsAppUrl(KIDNEY_LIFE_WHATSAPP, " Test Patient "));
+  expect(url.origin + url.pathname).toBe("https://wa.me/6589098062");
+  expect(url.searchParams.get("text")).toBe("Hi, I'd like to request a house call.\nName: Test Patient");
 });

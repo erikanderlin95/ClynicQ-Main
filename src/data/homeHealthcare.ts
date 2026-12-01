@@ -14,8 +14,8 @@ export interface HomeHealthcareProvider {
   houseCallIntake?: boolean;
 }
 
-// Kidney Life Centre official business WhatsApp — to be confirmed by the clinic. Leave empty until verified.
-export const KIDNEY_LIFE_WHATSAPP = "";
+// Kidney Life Centre business WhatsApp confirmed by the project owner; used after intake completion.
+export const KIDNEY_LIFE_WHATSAPP = "+6589098062";
 
 export function houseCallWhatsAppUrl(number: string, patientName: string) {
   if (!/^\+?[0-9]{8,15}$/.test(number)) return null;
