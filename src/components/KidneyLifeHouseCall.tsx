@@ -11,7 +11,6 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { KIDNEY_LIFE_WHATSAPP, houseCallWhatsAppUrl } from "@/data/homeHealthcare";
 import logo from "@/assets/home-healthcare/kidney-life-logo.jpg.asset.json";
-import photo from "@/assets/home-healthcare/dr-yang-wen-shin.jpg.asset.json";
 import "@/content/kidneyLifeTranslations";
 
 const validMobile = (m: string) => /^\+?[0-9]{8,15}$/.test(m.trim().replace(/[\s-]/g, ""));
@@ -39,14 +38,7 @@ export function KidneyLifeHouseCall() {
     <article className="overflow-hidden rounded-xl border border-home-kidney/30 bg-card text-card-foreground md:col-span-2 md:max-w-xl">
       <img src={logo.url} alt={t("kidneyLife.logoAlt")} className="h-16 w-full object-contain bg-home-kidney px-2 py-0" loading="lazy" />
       <div className="p-2.5 md:p-3">
-        <div className="flex items-center gap-2.5">
-          <img src={photo.url} alt={t("kidneyLife.photoAlt")} className="h-12 w-12 shrink-0 rounded-full object-cover border-2 border-home-kidney/40" loading="lazy" />
-          <div className="min-w-0">
-            <h2 className="text-base font-semibold leading-tight">{t("kidneyLife.doctor")}</h2>
-            <p className="text-sm text-foreground font-medium leading-snug">{t("kidneyLife.clinic")}</p>
-          </div>
-        </div>
-        <ul className="mt-2 space-y-0.5 text-[13px] leading-snug text-foreground">
+        <ul className="space-y-0.5 text-[13px] leading-snug text-foreground">
           <li className="flex gap-2"><Stethoscope className="h-4 w-4 mt-0.5 shrink-0 text-home-kidney" aria-hidden="true" />{t("kidneyLife.service")}</li>
           <li className="flex gap-2"><MapPin className="h-4 w-4 mt-0.5 shrink-0 text-home-kidney" aria-hidden="true" />{t("kidneyLife.coverage")}</li>
           <li className="flex gap-2"><Clock className="h-4 w-4 mt-0.5 shrink-0 text-home-kidney" aria-hidden="true" />{t("kidneyLife.availability")}</li>
