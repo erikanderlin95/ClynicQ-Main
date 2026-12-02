@@ -1,5 +1,9 @@
 # ClynicQ roadmap
 
+## Health Talks & Workshops dynamic height
+- [x] Empty state is a compact, content-driven box with minimal padding; with events the section grows to fit the full poster and its details.
+- [x] Posters keep their own aspect ratio (no crop, stretch or fixed height) and stay responsive on phone and desktop.
+
 ## Community & Care compact spacing
 - [x] Give the active Senior Daycare card a subtle turquoise border while Special Needs keeps its grey border and Coming Soon badge.
 - [x] Reduce the AI-illustration disclaimer one step and the empty-state box height by about half; tighten gaps between sections.

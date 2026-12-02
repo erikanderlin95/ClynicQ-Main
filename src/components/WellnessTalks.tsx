@@ -206,23 +206,23 @@ export const WellnessTalks = () => {
         <div className="max-w-md mx-auto grid grid-cols-1 gap-4 md:gap-5">
           {featuredTalks.length === 0 ? (
             <div
-              className="rounded-2xl p-6 md:p-8 text-center flex flex-col items-center justify-center w-full"
+              className="rounded-2xl p-4 md:p-5 text-center flex flex-col items-center justify-center w-full"
               style={{
                 background: `linear-gradient(135deg, hsl(var(--ai-cyan) / 0.06), hsl(var(--ai-cyan) / 0.02))`,
                 border: `1px dashed hsl(var(--ai-cyan) / 0.35)`,
               }}
             >
               <div
-                className="h-14 w-14 rounded-2xl flex items-center justify-center mb-4"
+                className="h-9 w-9 rounded-xl flex items-center justify-center mb-2"
                 style={{ background: `hsl(var(--ai-cyan) / 0.12)` }}
               >
-                <CalendarX className="h-7 w-7" style={{ color: TEAL }} strokeWidth={2} />
+                <CalendarX className="h-5 w-5" style={{ color: TEAL }} strokeWidth={2} />
               </div>
-              <h3 className="text-lg md:text-xl font-semibold text-foreground mb-2">
-                No upcoming talks right now
+              <h3 className="text-base md:text-lg font-semibold text-foreground mb-1 leading-snug">
+                {t("communityCare.events.emptyTitle")}
               </h3>
-              <p className="text-[13.5px] md:text-sm text-muted-foreground max-w-md leading-relaxed">
-                We're preparing the next sessions. Stay tuned for upcoming partner-led talks.
+              <p className="text-[12.5px] md:text-[13px] text-muted-foreground max-w-md leading-snug">
+                {t("communityCare.events.emptyBody")}
               </p>
             </div>
           ) : (
@@ -237,11 +237,11 @@ export const WellnessTalks = () => {
                     boxShadow: "0 4px 20px -8px hsl(var(--ai-cyan) / 0.18)",
                   }}
                 >
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
+                  <div className="relative w-full overflow-hidden bg-muted">
                     <img
                       src={talk.image}
                       alt={talk.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                      className="block w-full h-auto"
                       loading="lazy"
                     />
                     <span
