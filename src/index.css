@@ -176,9 +176,17 @@ All colors MUST be HSL.
     border-color: hsl(var(--social-whatsapp));
     background: transparent;
     color: hsl(var(--foreground));
+    -webkit-tap-highlight-color: transparent;
   }
-  .partner-whatsapp-cta:hover {
-    background: hsl(var(--social-whatsapp) / 0.1);
+  /* Outline variant's hover:bg-accent floods the button solid green on
+     hover/tap; keep its own colours unchanged in every state. */
+  a.partner-whatsapp-cta:hover,
+  a.partner-whatsapp-cta:focus,
+  a.partner-whatsapp-cta:active,
+  a.partner-whatsapp-cta:focus-visible {
+    background: transparent;
+    color: hsl(var(--foreground));
+    border-color: hsl(var(--social-whatsapp));
   }
   .partner-whatsapp-cta:focus-visible {
     --tw-ring-color: hsl(var(--social-whatsapp));
