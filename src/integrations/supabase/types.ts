@@ -31,6 +31,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           appointment_date: string
           appointment_time: string
@@ -99,6 +100,7 @@ export type Database = {
           time_slot: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           appointment_date: string
           booking_date: string
@@ -146,6 +148,7 @@ export type Database = {
           source: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           booking_type?: string
           case_id?: string | null
@@ -192,6 +195,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string | null
@@ -218,6 +222,7 @@ export type Database = {
           phone: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           clinic_name: string
           clinic_type: string
@@ -258,6 +263,7 @@ export type Database = {
           type: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           awards?: Json | null
@@ -305,6 +311,7 @@ export type Database = {
           created_at: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           clinic_id: string
           consultant_id: string
@@ -349,6 +356,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           areas_of_focus?: string[] | null
           created_at?: string | null
@@ -395,6 +403,7 @@ export type Database = {
           specialty: string | null
           years_of_practice: number | null
         }
+        ComputedFields: never
         Insert: {
           availability?: Json | null
           bio?: string | null
@@ -453,6 +462,7 @@ export type Database = {
           updated_at: string | null
           urgency: string
         }
+        ComputedFields: never
         Insert: {
           case_id: string
           case_type?: string
@@ -507,6 +517,7 @@ export type Database = {
           phone: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string | null
@@ -543,6 +554,7 @@ export type Database = {
           user_id: string | null
           visit_type: string | null
         }
+        ComputedFields: never
         Insert: {
           check_in_code?: string | null
           clinic_id: string
@@ -597,6 +609,7 @@ export type Database = {
           reason: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           clinic_id?: string | null
           clinic_name?: string | null
@@ -636,6 +649,7 @@ export type Database = {
           sent_by: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           clinic_id: string
           id?: string
@@ -686,6 +700,7 @@ export type Database = {
           total_patients: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           average_wait_time?: number | null
           clinic_id: string
@@ -736,6 +751,7 @@ export type Database = {
           verified_at: string | null
           visit_type: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           clinic_id: string
@@ -785,6 +801,7 @@ export type Database = {
           rating: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           clinic_id: string
           comment?: string | null
@@ -818,6 +835,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           category_type: string
           created_at?: string | null
@@ -839,6 +857,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           clinic_id?: string | null
           id?: string
@@ -869,6 +888,7 @@ export type Database = {
           estimated_wait_minutes: number | null
           queue_count: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "queue_entries_clinic_id_fkey"
