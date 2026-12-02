@@ -9,7 +9,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { COMMUNITY_CARE_SERVICES } from "@/config/communityCare";
 import seniorPhoto from "@/assets/community-care/singapore-senior.webp.asset.json";
 import specialNeedsPhoto from "@/assets/community-care/special-needs-youth-adult.webp.asset.json";
-import communityBanner from "@/assets/community-care/community-multigen-banner-v2.webp.asset.json";
+import communityBanner from "@/assets/community-care/community-multigen-banner-v3.webp.asset.json";
 
 const WellnessTalksPage = () => {
   const { t } = useLanguage();
@@ -18,19 +18,18 @@ const WellnessTalksPage = () => {
     <Navbar />
     <main className="flex-1">
       <section className="container px-4 py-4 md:px-6 md:py-6">
-        <header className="relative mb-4 mx-auto max-w-3xl overflow-hidden rounded-xl border border-primary/25 shadow-sm">
+        <header className="mb-4 mx-auto max-w-3xl overflow-hidden rounded-xl border border-primary/25 shadow-sm">
           <img
             src={communityBanner.url}
             alt={t("communityCare.bannerAlt")}
-            width={2160}
-            height={720}
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            width={1920}
+            height={540}
+            className="block w-full h-[132px] md:h-[170px] object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/20" />
-          <div className="relative flex h-[132px] md:h-[150px] flex-col justify-center px-4 md:px-6">
+          <div className="bg-primary/5 px-4 py-3 text-center md:py-4">
             <h1 className="text-2xl md:text-3xl font-bold text-foreground">{t("sidebar.section.wellnessTalks")}</h1>
-            <span className="mt-1.5 h-0.5 w-10 rounded-full bg-primary" aria-hidden="true" />
-            <p className="mt-1.5 max-w-md text-[13px] md:text-[15px] leading-snug text-muted-foreground">{t("communityCare.subtitle")}</p>
+            <span className="mx-auto mt-1.5 block h-0.5 w-10 rounded-full bg-primary" aria-hidden="true" />
+            <p className="mx-auto mt-1.5 max-w-md text-[13px] md:text-[15px] leading-snug text-muted-foreground">{t("communityCare.subtitle")}</p>
           </div>
         </header>
         <div className="max-w-3xl mx-auto">
