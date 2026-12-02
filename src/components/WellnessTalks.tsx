@@ -195,9 +195,9 @@ export const WellnessTalks = () => {
   };
 
   return (
-    <section id="wellness-talks" className="pt-5 pb-6 md:pt-6 md:pb-8 bg-gradient-to-b from-background via-secondary/20 to-background border-t border-border/30">
+    <section id="wellness-talks" className="pt-4 pb-4 md:pt-5 md:pb-6 bg-gradient-to-b from-background via-secondary/20 to-background border-t border-border/30">
       <div className="container px-4 md:px-6">
-        <div className="text-center mb-5 md:mb-6 max-w-2xl mx-auto">
+        <div className="text-center mb-4 md:mb-5 max-w-2xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold leading-snug text-foreground">
             {t("communityCare.events.title")}
           </h2>
@@ -206,7 +206,7 @@ export const WellnessTalks = () => {
         <div className="max-w-md mx-auto grid grid-cols-1 gap-4 md:gap-5">
           {featuredTalks.length === 0 ? (
             <div
-              className="rounded-2xl p-6 md:p-8 text-center flex flex-col items-center justify-center aspect-square w-full"
+              className="rounded-2xl p-6 md:p-8 text-center flex flex-col items-center justify-center w-full"
               style={{
                 background: `linear-gradient(135deg, hsl(var(--ai-cyan) / 0.06), hsl(var(--ai-cyan) / 0.02))`,
                 border: `1px dashed hsl(var(--ai-cyan) / 0.35)`,
@@ -293,7 +293,7 @@ export const WellnessTalks = () => {
           )}
         </div>
 
-        <div className="max-w-2xl mx-auto mt-6 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-center">
+        <div className="max-w-2xl mx-auto mt-4 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-center">
           <Button
             asChild
             className="gap-2 font-semibold shadow-sm hover:shadow-md transition-all"

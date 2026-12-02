@@ -16,8 +16,8 @@ const WellnessTalksPage = () => {
   <div className="min-h-screen bg-background flex flex-col">
     <Navbar />
     <main className="flex-1">
-      <section className="container px-4 py-6 md:px-6 md:py-8">
-        <header className="mb-5 text-center max-w-2xl mx-auto">
+      <section className="container px-4 py-4 md:px-6 md:py-6">
+        <header className="mb-4 text-center max-w-2xl mx-auto">
           <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">{t("sidebar.section.wellnessTalks")}</h1>
           <p className="text-sm md:text-[15px] leading-relaxed text-muted-foreground">{t("communityCare.subtitle")}</p>
         </header>
@@ -49,7 +49,7 @@ const WellnessTalksPage = () => {
                 </>
               );
               return service.available && service.href ? (
-                <Button key={service.id} asChild variant="outline" className="flex items-center gap-2.5 h-full whitespace-normal p-2 overflow-hidden rounded-lg text-left bg-gradient-to-br from-primary/10 via-card to-card text-foreground border border-border shadow-sm hover:shadow-md hover:bg-primary/10 transition-shadow">
+                <Button key={service.id} asChild variant="outline" className="flex items-center gap-2.5 h-full whitespace-normal p-2 overflow-hidden rounded-lg text-left bg-gradient-to-br from-primary/10 via-card to-card text-foreground border border-primary/40 shadow-sm hover:shadow-md hover:bg-primary/10 transition-shadow">
                   <Link to={service.href}>{content}</Link>
                 </Button>
               ) : (
@@ -57,7 +57,7 @@ const WellnessTalksPage = () => {
               );
             })}
           </div>
-          <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">{t("communityCare.photoNote")}</p>
+          <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">{t("communityCare.photoNote")}</p>
         </div>
       </section>
       <WellnessTalks />

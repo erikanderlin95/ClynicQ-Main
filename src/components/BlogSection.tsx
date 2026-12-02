@@ -120,7 +120,7 @@ export const BlogSection = () => {
   }, [cat, t]);
 
   return (
-    <section id="blog" lang={language === "zh" ? "zh-Hans" : language} className="py-6 md:py-10 border-t border-border/30">
+    <section id="blog" lang={language === "zh" ? "zh-Hans" : language} className="py-5 md:py-8 border-t border-border/30">
       <div className="container px-4 md:px-6 max-w-3xl">
         <div className="text-center mb-3">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-1" style={{ color: "#000000" }}>

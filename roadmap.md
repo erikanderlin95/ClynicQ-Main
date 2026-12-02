@@ -1,5 +1,9 @@
 # ClynicQ roadmap
 
+## Community & Care compact spacing
+- [x] Give the active Senior Daycare card a subtle turquoise border while Special Needs keeps its grey border and Coming Soon badge.
+- [x] Reduce the AI-illustration disclaimer one step and the empty-state box height by about half; tighten gaps between sections.
+
 ## Community & Care card polish
 - [x] Match both card titles to the dark heading colour, standardise description styling, swap the round arrow for a subtle right chevron, and make the Coming Soon badge neutral grey.
 
