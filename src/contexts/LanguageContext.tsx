@@ -976,6 +976,9 @@ const translations: Record<Language, Record<string, string>> = {
     "forClinics.alliedHealth": "Allied Health",
     "forClinics.mentalHealth": "Mental Health",
     "forClinics.others": "Others",
+    "forClinics.whatsappHeading": "Prefer to speak with us directly?",
+    "forClinics.whatsappDesc": "For clinic enquiries, care providers and other partnership opportunities.",
+    "forClinics.whatsappButton": "Chat with Us on WhatsApp",
 
     // Marketplace CTA
     "marketplace.ctaTitle": "Reduce 'how long more?' questions.\nLet patients check themselves.",
@@ -2050,6 +2053,9 @@ const translations: Record<Language, Record<string, string>> = {
     "forClinics.alliedHealth": "联合健康",
     "forClinics.mentalHealth": "心理健康",
     "forClinics.others": "其他",
+    "forClinics.whatsappHeading": "想直接与我们沟通？",
+    "forClinics.whatsappDesc": "适用于诊所咨询、护理提供者及其他合作机会。",
+    "forClinics.whatsappButton": "通过 WhatsApp 与我们聊天",
 
     // Marketplace CTA
     "marketplace.ctaTitle": "减少前台中断。\n更高效地管理步入患者。",
@@ -3057,6 +3063,9 @@ const translations: Record<Language, Record<string, string>> = {
     "forClinics.alliedHealth": "Kesihatan Bersekutu",
     "forClinics.mentalHealth": "Kesihatan Mental",
     "forClinics.others": "Lain-lain",
+    "forClinics.whatsappHeading": "Ingin berbual terus dengan kami?",
+    "forClinics.whatsappDesc": "Untuk pertanyaan klinik, penyedia penjagaan dan peluang perkongsian lain.",
+    "forClinics.whatsappButton": "Sembang dengan Kami di WhatsApp",
     "marketplace.ctaTitle": "Kurangkan soalan 'berapa lama lagi?' \nBiarkan pesakit menyemak sendiri.",
     "marketplace.ctaDesc": "",
     "marketplace.ctaBullet1": "Pesakit menyemak giliran di telefon mereka sendiri",
@@ -4050,6 +4059,9 @@ const translations: Record<Language, Record<string, string>> = {
     "forClinics.alliedHealth": "துணை மருத்துவம்",
     "forClinics.mentalHealth": "மனநலம்",
     "forClinics.others": "மற்றவை",
+    "forClinics.whatsappHeading": "நேரடியாக எங்களுடன் பேச விரும்புகிறீர்களா?",
+    "forClinics.whatsappDesc": "கிளினிக் விரும்புகள், பராமரிப்பு வழங்குநர்கள் மற்றும் மற்ற ஒத்துழைப்பு வாய்ப்புகளுக்கு.",
+    "forClinics.whatsappButton": "WhatsApp-இல் எங்களுடன் பேசுங்கள்",
     "marketplace.ctaTitle": "'இன்னும் எவ்வளவு நேரம்?' என்ற கேள்விகளைக் குறைக்கவும்.\nநோயாளிகள் தாங்களாகவே பார்க்கட்டும்.",
     "marketplace.ctaDesc": "",
     "marketplace.ctaBullet1": "நோயாளிகள் தங்கள் சொந்த தொலைபேசியில் வரிசையைச் சரிபார்க்கிறார்கள்",

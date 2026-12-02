@@ -16,6 +16,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { CheckCircle, Loader2, Info, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useNavigate } from "react-router-dom";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { partnerWhatsAppUrl } from "@/lib/partnerContact";
 
 const ForClinics = () => {
   const { t } = useLanguage();
@@ -23,6 +25,7 @@ const ForClinics = () => {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [pdpaConsent, setPdpaConsent] = useState(false);
+  const whatsappHref = partnerWhatsAppUrl();
   const [form, setForm] = useState({
     clinicName: "",
     contactPerson: "",
@@ -166,6 +169,26 @@ const ForClinics = () => {
                   )}
                 </Button>
                 <p className="text-xs text-muted-foreground text-center mt-3">{t("forClinics.reviewNote")}</p>
+
+                {whatsappHref && (
+                  <div className="mt-5 pt-5 border-t border-border/50">
+                    <h2 className="mx-auto max-w-[290px] text-center text-[15px] font-semibold text-foreground md:max-w-none">
+                      {t("forClinics.whatsappHeading")}
+                    </h2>
+                    <p className="mx-auto mt-1 max-w-[290px] text-center text-[13px] leading-snug text-muted-foreground md:max-w-none">
+                      {t("forClinics.whatsappDesc")}
+                    </p>
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 flex w-full items-center justify-center gap-2 rounded-md border border-[#25D366] px-4 py-2.5 text-[15px] font-semibold text-foreground transition-colors hover:bg-[#25D366]/10 active:bg-[#25D366]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/60"
+                    >
+                      <WhatsAppIcon className="h-5 w-5" />
+                      {t("forClinics.whatsappButton")}
+                    </a>
+                  </div>
+                )}
               </form>
             </>
           )}

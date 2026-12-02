@@ -154,3 +154,8 @@
 - [x] Rename "For Clinics" to "Partner with Us" in all four languages.
 - [x] Swap the stethoscope icon for the Lucide Handshake icon, keeping the teal icon colour and row styling.
 - [x] Verify the row still opens the clinic owners page.
+
+## Partner with Us WhatsApp CTA
+- [x] Add a secondary WhatsApp CTA below the Register Your Clinic button with the approved heading, description and "Chat with Us on WhatsApp" label.
+- [x] Link to +65 9220 6418 with the prefilled partnership enquiry, official WhatsApp icon and a green outlined button that stays visually secondary.
+- [x] Verify in English, Chinese, Malay and Tamil on phone and desktop: readable, one-line label, and no text under the floating side tab.
