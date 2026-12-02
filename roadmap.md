@@ -1,5 +1,10 @@
 # ClynicQ roadmap
 
+## Community & Care photo refinements
+- [x] Replace sidebar microphone with HeartHandshake while preserving purple styling; remove redundant Senior Daycare return link.
+- [x] Add compact licensed illustrative care photos and remove the category section heading without changing category behavior.
+- [x] Prevent the Explore control from overlapping mobile content; verify header back navigation and mobile/desktop layouts.
+
 ## Community & Care consolidation
 - [x] Rename navigation and page heading in four languages; remove standalone Senior Daycare navigation without changing existing URLs.
 - [x] Add compact Senior Daycare and locked Disability Care & Support categories above existing events, blog and helplines.

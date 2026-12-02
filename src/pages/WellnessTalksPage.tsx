@@ -7,6 +7,8 @@ import { Link } from "react-router-dom";
 import { Users, HeartHandshake, ArrowRight, Lock } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { COMMUNITY_CARE_SERVICES } from "@/config/communityCare";
+import seniorPhoto from "@/assets/community-care/senior-activities.webp.asset.json";
+import disabilityPhoto from "@/assets/community-care/inclusive-art.webp.asset.json";
 
 const WellnessTalksPage = () => {
   const { t } = useLanguage();
@@ -20,12 +22,22 @@ const WellnessTalksPage = () => {
           <p className="text-sm md:text-[15px] leading-relaxed text-muted-foreground">{t("communityCare.subtitle")}</p>
         </header>
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-base md:text-lg font-semibold text-foreground mb-3">{t("communityCare.explore")}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {COMMUNITY_CARE_SERVICES.map(service => {
               const Icon = service.available ? Users : HeartHandshake;
               const content = (
                 <>
+                  <div className="aspect-video w-full overflow-hidden bg-muted">
+                    <img
+                      src={service.available ? seniorPhoto.url : disabilityPhoto.url}
+                      alt={t(service.available ? "communityCare.senior.photoAlt" : "communityCare.disability.photoAlt")}
+                      width={720}
+                      height={405}
+                      loading="lazy"
+                      className={`w-full h-full object-cover ${service.available ? "" : "saturate-50 opacity-80"}`}
+                    />
+                  </div>
+                  <div className="p-3.5">
                   <div className="flex items-center gap-2 mb-2">
                     <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                     <h3 className="font-semibold text-sm leading-snug">{t(service.titleKey)}</h3>
@@ -37,17 +49,19 @@ const WellnessTalksPage = () => {
                       <Lock className="h-3 w-3" aria-hidden="true" />{t("healthTools.locked")}
                     </span>
                   )}
+                  </div>
                 </>
               );
               return service.available && service.href ? (
-                <Button key={service.id} asChild variant="outline" className="block h-full whitespace-normal p-4 rounded-lg text-left bg-card text-secondary-foreground border-primary/25 hover:bg-secondary">
+                <Button key={service.id} asChild variant="outline" className="block h-full whitespace-normal p-0 overflow-hidden rounded-lg text-left bg-card text-secondary-foreground border-primary/25 hover:bg-secondary">
                   <Link to={service.href}>{content}</Link>
                 </Button>
               ) : (
-                <div key={service.id} aria-disabled="true" className="h-full p-4 rounded-lg border border-border bg-muted/40 text-muted-foreground">{content}</div>
+                <div key={service.id} aria-disabled="true" className="h-full overflow-hidden rounded-lg border border-border bg-muted/40 text-muted-foreground">{content}</div>
               );
             })}
           </div>
+          <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">{t("communityCare.photoNote")}</p>
         </div>
       </section>
       <WellnessTalks />

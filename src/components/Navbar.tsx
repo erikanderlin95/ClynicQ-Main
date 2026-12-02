@@ -39,6 +39,10 @@ export const Navbar = ({ onRestartTour }: NavbarProps = {}) => {
 
   const showBack = location.pathname !== "/";
   const handleBack = () => {
+    if (location.pathname === "/senior-day-care" || location.pathname === "/hovi-care") {
+      navigate("/wellness-talks");
+      return;
+    }
     if (window.history.length > 1) {
       navigate(-1);
     } else {
@@ -68,7 +72,7 @@ export const Navbar = ({ onRestartTour }: NavbarProps = {}) => {
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-12 items-center justify-between gap-3 px-3 md:px-6">
+      <div className={`container flex h-12 items-center justify-between gap-3 px-3 md:px-6 ${location.pathname === "/wellness-talks" ? "max-sm:pr-14" : ""}`}>
         <div className="flex items-center gap-1.5">
           {showBack && (
             <button

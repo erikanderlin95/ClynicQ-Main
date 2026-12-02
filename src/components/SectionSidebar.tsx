@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Building2, Stethoscope, Mic, Heart, Menu, ChevronLeft, Mail, ChevronRight, Lock, Info, Facebook, Instagram, Youtube } from "lucide-react";
+import { Building2, Stethoscope, HeartHandshake, Heart, Menu, ChevronLeft, Mail, ChevronRight, Lock, Info, Facebook, Instagram, Youtube } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 const sections = [
   { id: "marketplace", key: "sidebar.section.browseClinics", icon: Building2, type: "scroll" as const, emoji: null as string | null, iconColor: "text-sky-600 bg-sky-50", disabled: false },
   { id: "/explore-health", key: "sidebar.section.bmiCalculator", icon: Heart, type: "route" as const, emoji: null, iconColor: "text-rose-500 bg-rose-50", disabled: true },
-  { id: "/wellness-talks", key: "sidebar.section.wellnessTalks", icon: Mic, type: "route" as const, emoji: null, iconColor: "text-violet-500 bg-violet-50", disabled: false },
+  { id: "/wellness-talks", key: "sidebar.section.wellnessTalks", icon: HeartHandshake, type: "route" as const, emoji: null, iconColor: "text-violet-500 bg-violet-50", disabled: false },
   { id: "/afterlife", key: "sidebar.section.afterlife", icon: null as unknown as typeof Building2, type: "route" as const, emoji: "🕊️", iconColor: "text-purple-600 bg-purple-50", disabled: false },
   { id: "/clinic-owners", key: "sidebar.section.forClinics", icon: Stethoscope, type: "route" as const, emoji: null, iconColor: "text-teal-600 bg-teal-50", disabled: false },
 ];
@@ -69,11 +69,12 @@ export const SectionSidebar = () => {
     <Sheet open={open} onOpenChange={setOpen}>
       {location.pathname !== "/" && location.pathname !== "/index" && (
         <SheetTrigger asChild>
-          <div className="fixed top-1/2 right-0 z-40 animate-[sidebar-bob_3s_ease-in-out_infinite]">
-          <button
+          <div className={cn("fixed right-0 z-40", location.pathname === "/wellness-talks" ? "top-0 max-sm:z-[60] sm:top-1/2 sm:animate-[sidebar-bob_3s_ease-in-out_infinite]" : "top-1/2 animate-[sidebar-bob_3s_ease-in-out_infinite]")}>
+          <Button
+            variant="ghost"
             aria-label={t("sidebar.explore")}
             className={cn(
-              "group",
+              "group h-auto px-0",
               "flex flex-col items-center gap-1.5 md:gap-2",
               "py-3 pl-2.5 pr-1.5 md:py-4 md:pl-3 md:pr-2.5",
               "rounded-l-2xl rounded-r-none",
@@ -84,12 +85,13 @@ export const SectionSidebar = () => {
               "hover:pl-3 hover:pr-2 md:hover:pl-4 md:hover:pr-3 hover:shadow-[0_12px_32px_-6px_hsl(var(--primary)/0.7)]",
               "active:scale-[0.97]",
               "min-h-[100px] md:min-h-[120px] min-w-[40px] md:min-w-[44px]"
+              , location.pathname === "/wellness-talks" && "max-sm:h-12 max-sm:min-h-0 max-sm:w-10 max-sm:p-0 max-sm:rounded-none max-sm:bg-primary max-sm:hover:bg-primary/90 max-sm:hover:p-0"
             )}
           >
             {/* Subtle ambient glow — always on, very gentle */}
             <span className="pointer-events-none absolute inset-0 rounded-l-2xl bg-white/10 blur-md animate-[sidebar-glow_3s_ease-in-out_infinite]" />
 
-            <div className="relative z-10 flex flex-col items-center gap-1.5 md:gap-2">
+            <div className={cn("relative z-10 flex flex-col items-center gap-1.5 md:gap-2", location.pathname === "/wellness-talks" && "max-sm:[&>span]:hidden max-sm:[&>svg:last-child]:hidden")}>
               <Menu className="h-4 w-4 md:h-5 md:w-5" strokeWidth={2.5} />
               <span
                 className="text-[11px] md:text-[12px] font-semibold tracking-wider uppercase leading-none max-h-[120px] md:max-h-[140px] overflow-hidden text-ellipsis"
@@ -114,7 +116,7 @@ export const SectionSidebar = () => {
                 50% { transform: translateX(-2px); }
               }
             `}</style>
-          </button>
+          </Button>
           </div>
         </SheetTrigger>
       )}
