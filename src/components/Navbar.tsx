@@ -128,6 +128,12 @@ export const Navbar = ({ onRestartTour }: NavbarProps = {}) => {
                     <Heart className="h-4 w-4" />
                     <span className="text-sm font-medium">{t("nav.consultants")}</span>
                   </a>
+                  <Button asChild variant="ghost" className="h-auto justify-start whitespace-normal p-3 text-left">
+                    <a href="/wellness-talks" onClick={() => setMobileMenuOpen(false)}>
+                      <Heart className="h-4 w-4" />
+                      {t("sidebar.section.wellnessTalks")}
+                    </a>
+                  </Button>
                   {isStaff && (
                     <a 
                       href="/staff" 

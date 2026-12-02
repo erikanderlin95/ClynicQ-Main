@@ -1,5 +1,11 @@
 # ClynicQ roadmap
 
+## Community & Care consolidation
+- [x] Rename navigation and page heading in four languages; remove standalone Senior Daycare navigation without changing existing URLs.
+- [x] Add compact Senior Daycare and locked Disability Care & Support categories above existing events, blog and helplines.
+- [x] Add a return link from the existing Hovi Care / Senior Daycare page without changing provider information or contact actions.
+- [x] Verify mobile/desktop layouts, category navigation and locked state; run the frontend rule tests without backend changes.
+
 ## Live counter refinement
 - [x] Add a subtle indicator and exact-number transition only for changed live aggregates, respecting reduced motion and leaving mock figures static.
 - [x] Verify mobile/desktop display and changed, unchanged, mock and reduced-motion states without touching backend data or creating users.

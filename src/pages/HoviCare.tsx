@@ -3,6 +3,10 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { HeartHandshake, Users, Sparkles } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { Link } from "react-router-dom";
+import { ChevronLeft } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { COMMUNITY_CARE_ROUTE } from "@/config/communityCare";
 
 import hovicareLogo from "@/assets/partners/hovicare-logo.jpg.asset.json";
 import photoHero from "@/assets/hovicare/hovicare-1.jpg.asset.json";
@@ -13,9 +17,15 @@ import photoWalking from "@/assets/hovicare/hovicare-4.jpg.asset.json";
 const WHATSAPP = "https://wa.me/6580444649";
 
 const HoviCare = () => {
+  const { t } = useLanguage();
   return (
     <div className="min-h-screen bg-[#FCFDFE]">
       <Navbar />
+      <div className="max-w-5xl mx-auto px-4 pt-3">
+        <Button asChild variant="link" size="sm" className="h-auto p-0 whitespace-normal text-left">
+          <Link to={COMMUNITY_CARE_ROUTE}><ChevronLeft aria-hidden="true" />{t("communityCare.back")}</Link>
+        </Button>
+      </div>
 
       {/* Hero */}
       <section className="pt-14 pb-8 px-4 relative overflow-hidden">

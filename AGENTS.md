@@ -16,3 +16,4 @@
 - Home healthcare listings share a typed category-specific provider dictionary and renderer; localize provider details and suppress contact actions on placeholders so future providers can be added without inventing information.
 - Homepage counter counts up from 0 to the actual total each time it opens or the total changes, as one number element (real total in its accessible label), with reduced-motion support; it never shows a value above the real count.
 - The homepage counter is never hidden and renders instantly from the mock figure until the live aggregate responds (user decision; the mock also shows on the published site until the endpoint is connected).
+- Community care categories use the frontend-only communityCare config; active entries reuse existing care URLs and locked entries have no destination, preserving provider pages without backend dependencies.

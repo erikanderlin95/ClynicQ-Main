@@ -12,7 +12,6 @@ const sections = [
   { id: "marketplace", key: "sidebar.section.browseClinics", icon: Building2, type: "scroll" as const, emoji: null as string | null, iconColor: "text-sky-600 bg-sky-50", disabled: false },
   { id: "/explore-health", key: "sidebar.section.bmiCalculator", icon: Heart, type: "route" as const, emoji: null, iconColor: "text-rose-500 bg-rose-50", disabled: true },
   { id: "/wellness-talks", key: "sidebar.section.wellnessTalks", icon: Mic, type: "route" as const, emoji: null, iconColor: "text-violet-500 bg-violet-50", disabled: false },
-  { id: "/hovi-care", key: "sidebar.section.seniorDayCare", icon: null as unknown as typeof Building2, type: "route" as const, emoji: "🧓", iconColor: "text-[#C17A4D] bg-[#FFF3E8]", disabled: false },
   { id: "/afterlife", key: "sidebar.section.afterlife", icon: null as unknown as typeof Building2, type: "route" as const, emoji: "🕊️", iconColor: "text-purple-600 bg-purple-50", disabled: false },
   { id: "/clinic-owners", key: "sidebar.section.forClinics", icon: Stethoscope, type: "route" as const, emoji: null, iconColor: "text-teal-600 bg-teal-50", disabled: false },
 ];

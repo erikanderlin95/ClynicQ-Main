@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, Clock, ArrowRight, CheckCircle2, CalendarX } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 import {
   Dialog,
@@ -113,6 +114,7 @@ const hostSchema = z.object({
 });
 
 export const WellnessTalks = () => {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -193,14 +195,14 @@ export const WellnessTalks = () => {
   };
 
   return (
-    <section id="wellness-talks" className="pt-10 pb-12 md:pt-14 md:pb-16 bg-gradient-to-b from-background via-secondary/20 to-background border-t border-border/30">
+    <section id="wellness-talks" className="pt-5 pb-6 md:pt-6 md:pb-8 bg-gradient-to-b from-background via-secondary/20 to-background border-t border-border/30">
       <div className="container px-4 md:px-6">
         <div className="text-center mb-5 md:mb-6 max-w-2xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-2" style={{ color: "#000000" }}>
-            Community & Wellness
+          <h2 className="text-lg md:text-xl font-semibold text-foreground mb-2">
+            {t("communityCare.events.title")}
           </h2>
           <p className="text-[15px] text-muted-foreground">
-            Discover health talks, screenings, workshops and community initiatives happening near you.
+            {t("communityCare.events.subtitle")}
           </p>
         </div>
 
