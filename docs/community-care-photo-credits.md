@@ -9,4 +9,6 @@ Both images are generated assets rather than externally licensed photographs. Do
 
 Current assets are `senior-care-centre.webp.asset.json` and `special-needs-learning.webp.asset.json`, stored through Lovable Assets.
 
+The page header banner is `community-banner.webp` (pointer `community-banner.webp.asset.json`), also an original AI-generated, photograph-style illustration created with Lovable's image generation tool: a fictional multigenerational, multicultural Singapore neighbourhood park scene with public housing in the background. It is not a documentary photograph and must not be presented as a real location or as evidence of onboarded providers.
+
 Earlier illustrations (`singapore-senior.webp`, `singapore-support.webp`, `senior-activities.webp`, `inclusive-art.webp`) are no longer displayed. Their asset pointers remain for compatibility with earlier deployments; they were not deleted from CDN storage.

@@ -1,5 +1,9 @@
 # ClynicQ roadmap
 
+## Community & Care header banner
+- [x] Compact banner (about 134px on phone, 152px on desktop) with the title and subtitle inside it, warm multigenerational Singapore neighbourhood imagery and subtle turquoise accents.
+- [x] Cards and the dynamically sized Health Talks & Workshops section untouched.
+
 ## Health Talks & Workshops dynamic height
 - [x] Empty state is a compact, content-driven box with minimal padding; with events the section grows to fit the full poster and its details.
 - [x] Posters keep their own aspect ratio (no crop, stretch or fixed height) and stay responsive on phone and desktop.
