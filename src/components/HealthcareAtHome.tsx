@@ -16,7 +16,7 @@ const buttonStyles: Record<HomeHealthcareKind, string> = {
 export function HealthcareAtHome() {
   const { t } = useLanguage();
   return (
-    <section aria-labelledby="healthcare-at-home-heading" className="pt-6 md:pt-8">
+    <section id="healthcare-at-home" aria-labelledby="healthcare-at-home-heading" className="scroll-mt-20 pt-6 md:pt-8">
       <header className="mb-4 text-center">
         <h2 id="healthcare-at-home-heading" className="text-xl md:text-2xl font-bold text-foreground leading-snug">{t("homeHealth.heading")}</h2>
         <p className="mt-1 text-sm md:text-base text-muted-foreground">{t("homeHealth.description")}</p>

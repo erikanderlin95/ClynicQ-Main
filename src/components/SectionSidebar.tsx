@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Building2, Stethoscope, HeartHandshake, Heart, Menu, ChevronLeft, Mail, ChevronRight, Lock, Info, Facebook, Instagram, Youtube } from "lucide-react";
+import { Building2, Stethoscope, HeartHandshake, Home, Menu, ChevronLeft, Mail, ChevronRight, Lock, Info, Facebook, Instagram, Youtube } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -10,7 +10,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const sections = [
   { id: "marketplace", key: "sidebar.section.browseClinics", icon: Building2, type: "scroll" as const, emoji: null as string | null, iconColor: "text-sky-600 bg-sky-50", disabled: false },
-  { id: "/explore-health", key: "sidebar.section.bmiCalculator", icon: Heart, type: "route" as const, emoji: null, iconColor: "text-rose-500 bg-rose-50", disabled: true },
+  { id: "healthcare-at-home", key: "sidebar.section.bmiCalculator", icon: Home, type: "scroll" as const, emoji: null, iconColor: "text-rose-500 bg-rose-50", disabled: false },
   { id: "/wellness-talks", key: "sidebar.section.wellnessTalks", icon: HeartHandshake, type: "route" as const, emoji: null, iconColor: "text-violet-500 bg-violet-50", disabled: false },
   { id: "/afterlife", key: "sidebar.section.afterlife", icon: null as unknown as typeof Building2, type: "route" as const, emoji: "🕊️", iconColor: "text-purple-600 bg-purple-50", disabled: false },
   { id: "/clinic-owners", key: "sidebar.section.forClinics", icon: Stethoscope, type: "route" as const, emoji: null, iconColor: "text-teal-600 bg-teal-50", disabled: false },
@@ -46,6 +46,24 @@ export const SectionSidebar = () => {
     return () => window.removeEventListener("open-explore-sidebar", handler);
   }, []);
 
+  const scrollToSection = (id: string, attempts = 0) => {
+    const el = document.getElementById(id);
+    if (!el) {
+      if (attempts < 10) setTimeout(() => scrollToSection(id, attempts + 1), 150);
+      return;
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Listings above the target can grow after the scroll lands: re-apply briefly.
+    if (attempts === 0) {
+      setTimeout(() => scrollToSection(id, 1), 350);
+      setTimeout(() => scrollToSection(id, 2), 800);
+    }
+  };
+
+  const revealSection = (id: string) => {
+    window.dispatchEvent(new CustomEvent("clynicq-reveal-section", { detail: { id } }));
+  };
+
   const handleClick = (item: typeof sections[number]) => {
     if (item.disabled) return;
     setOpen(false);
@@ -56,12 +74,12 @@ export const SectionSidebar = () => {
     if (location.pathname !== "/") {
       navigate(`/#${item.id}`);
       setTimeout(() => {
-        const el = document.getElementById(item.id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        revealSection(item.id);
+        scrollToSection(item.id);
       }, 400);
     } else {
-      const el = document.getElementById(item.id);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      revealSection(item.id);
+      scrollToSection(item.id);
     }
   };
 

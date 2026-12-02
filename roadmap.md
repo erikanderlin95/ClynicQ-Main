@@ -144,3 +144,8 @@
 - [x] Shrink the "List Your Clinic" link to its text so the icon and arrow sit beside it in every language, instead of the icon and arrow being pushed to opposite screen edges in Tamil.
 - [x] Keep the arrow attached to the final word so it can never wrap onto a line of its own on narrow phones.
 - [x] Verify the link in English, Chinese, Malay and Tamil at 411px and 320px and on desktop: no clipping, link centred, and it still opens the clinic listing page.
+
+## House Call Services sidebar item
+- [x] Rename "Ask a Doctor" to "House Call Services" in all four languages and make the row jump to the "Need a Doctor or Care at Home?" section on the homepage.
+- [x] Use the home icon for that row and remove the house emoji from the label so only the doctor emoji remains.
+- [x] Verify the jump from another page and from the homepage with a restored category filter.

@@ -71,6 +71,15 @@ export const MarketplaceSection = ({ defaultCategory = "all", title, subtitle }:
     } catch {}
   }, [stateKey, activeCategory, searchText, filters, currentPage]);
 
+  // A sidebar shortcut to the home healthcare section must show it even when a restored filter hides it
+  useEffect(() => {
+    const reveal = (event: Event) => {
+      if ((event as CustomEvent).detail?.id === "healthcare-at-home") setActiveCategory("all");
+    };
+    window.addEventListener("clynicq-reveal-section", reveal);
+    return () => window.removeEventListener("clynicq-reveal-section", reveal);
+  }, []);
+
   useEffect(() => {
     const persist = (y: number) => {
       scrollYRef.current = y;
