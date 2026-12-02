@@ -55,7 +55,7 @@ export const ClinicConversion = () => {
               boxShadow: "0 10px 40px -15px rgba(55,48,163,0.35)",
             }}
           >
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
               <div>
                 <span
                   className="inline-block text-[10.5px] font-semibold tracking-[0.16em] uppercase mb-2 px-2.5 py-1 rounded-full"
@@ -106,27 +106,27 @@ export const ClinicConversion = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-1.5 md:gap-2 mt-3">
               {points.map((p, i) => {
                 const Icon = p.icon;
                 return (
                   <div
                     key={i}
-                    className="rounded-xl p-3 md:p-4 transition-all duration-300 hover:-translate-y-0.5"
+                    className="rounded-lg px-2.5 py-1.5 md:px-3 md:py-2 transition-all duration-300 hover:-translate-y-0.5"
                     style={{
                       background: "hsl(var(--background) / 0.7)",
                       border: "1px solid rgba(29,78,216,0.15)",
                       boxShadow: "0 1px 2px rgba(16,24,40,0.04), 0 4px 12px -8px rgba(29,78,216,0.10)",
                     }}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2">
                       <div
-                        className="h-8 w-8 md:h-9 md:w-9 rounded-lg flex items-center justify-center shrink-0"
+                        className="h-6 w-6 md:h-7 md:w-7 rounded-md flex items-center justify-center shrink-0"
                         style={{ background: iconGradient }}
                       >
-                        <Icon className="h-[16px] w-[16px] md:h-[18px] md:w-[18px] text-white" strokeWidth={2.25} />
+                        <Icon className="h-3.5 w-3.5 md:h-4 md:w-4 text-primary-foreground" strokeWidth={2.25} />
                       </div>
-                      <h3 className="text-[14px] md:text-[14.5px] font-semibold text-foreground leading-snug">
+                      <h3 className="text-[13px] font-semibold text-foreground leading-snug">
                         {p.title}
                       </h3>
                     </div>
@@ -134,7 +134,7 @@ export const ClinicConversion = () => {
                 );
               })}
             </div>
-            <p className="text-[12.5px] text-muted-foreground mt-5 max-w-3xl leading-relaxed">
+            <p className="text-[12.5px] text-muted-foreground mt-3 max-w-3xl leading-relaxed">
               Existing patients continue contacting your clinic directly. ClynicQ helps you reach and convert new patients who are still deciding where to seek care.
             </p>
           </div>
