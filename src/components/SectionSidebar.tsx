@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Building2, Stethoscope, HeartHandshake, Home, Menu, ChevronLeft, Mail, ChevronRight, Lock, Info, Facebook, Instagram, Youtube } from "lucide-react";
+import { Building2, Handshake, HeartHandshake, Home, Menu, ChevronLeft, Mail, ChevronRight, Lock, Info, Facebook, Instagram, Youtube } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -13,7 +13,7 @@ const sections = [
   { id: "healthcare-at-home", key: "sidebar.section.bmiCalculator", icon: Home, type: "scroll" as const, emoji: null, iconColor: "text-rose-500 bg-rose-50", disabled: false },
   { id: "/wellness-talks", key: "sidebar.section.wellnessTalks", icon: HeartHandshake, type: "route" as const, emoji: null, iconColor: "text-violet-500 bg-violet-50", disabled: false },
   { id: "/afterlife", key: "sidebar.section.afterlife", icon: null as unknown as typeof Building2, type: "route" as const, emoji: "🕊️", iconColor: "text-purple-600 bg-purple-50", disabled: false },
-  { id: "/clinic-owners", key: "sidebar.section.forClinics", icon: Stethoscope, type: "route" as const, emoji: null, iconColor: "text-teal-600 bg-teal-50", disabled: false },
+  { id: "/clinic-owners", key: "sidebar.section.forClinics", icon: Handshake, type: "route" as const, emoji: null, iconColor: "text-teal-600 bg-teal-50", disabled: false },
 ];
 
 const FIRST_VISIT_KEY = "clynicq_sidebar_hint_shown";

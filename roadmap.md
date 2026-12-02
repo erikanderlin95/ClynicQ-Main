@@ -149,3 +149,8 @@
 - [x] Rename "Ask a Doctor" to "House Call Services" in all four languages and make the row jump to the "Need a Doctor or Care at Home?" section on the homepage.
 - [x] Use the home icon for that row and remove the house emoji from the label so only the doctor emoji remains.
 - [x] Verify the jump from another page and from the homepage with a restored category filter.
+
+## Partner with Us sidebar row
+- [x] Rename "For Clinics" to "Partner with Us" in all four languages.
+- [x] Swap the stethoscope icon for the Lucide Handshake icon, keeping the teal icon colour and row styling.
+- [x] Verify the row still opens the clinic owners page.
