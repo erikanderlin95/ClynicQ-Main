@@ -7,8 +7,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Lock } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { COMMUNITY_CARE_SERVICES } from "@/config/communityCare";
-import seniorPhoto from "@/assets/community-care/senior-care-centre.webp.asset.json";
-import specialNeedsPhoto from "@/assets/community-care/special-needs-learning.webp.asset.json";
+import seniorPhoto from "@/assets/community-care/singapore-senior.webp.asset.json";
+import specialNeedsPhoto from "@/assets/community-care/special-needs-youth-adult.webp.asset.json";
 
 const WellnessTalksPage = () => {
   const { t } = useLanguage();
@@ -26,24 +26,24 @@ const WellnessTalksPage = () => {
             {COMMUNITY_CARE_SERVICES.map(service => {
               const content = (
                 <>
-                  <div className="w-[90px] h-[90px] sm:w-[100px] sm:h-[100px] shrink-0 overflow-hidden rounded-md bg-muted">
+                  <div className="w-[90px] h-[90px] sm:w-[100px] sm:h-[100px] shrink-0 overflow-hidden rounded-lg bg-muted ring-2 ring-background shadow-sm">
                     <img
                       src={service.available ? seniorPhoto.url : specialNeedsPhoto.url}
                       alt={t(service.available ? "communityCare.senior.photoAlt" : "communityCare.specialNeeds.photoAlt")}
                       width={100}
                       height={100}
                       loading="lazy"
-                      className={`w-full h-full object-cover ${service.available ? "" : "opacity-90"}`}
+                      className={"w-full h-full object-cover"}
                     />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 mb-1">
-                      <h3 className="font-semibold text-sm leading-snug min-w-0">{t(service.titleKey)}</h3>
-                      {service.available && <ArrowRight className="h-4 w-4 ml-auto shrink-0" aria-hidden="true" />}
+                      <h3 className={`font-bold text-[15px] leading-snug min-w-0 ${service.available ? "text-primary" : "text-foreground"}`}>{t(service.titleKey)}</h3>
+                      {service.available && <span className="ml-auto shrink-0 rounded-full bg-primary text-primary-foreground p-1"><ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>}
                     </div>
-                    <p className="text-[13px] leading-snug text-muted-foreground">{t(service.descriptionKey)}</p>
+                    <p className="text-[13px] leading-snug text-foreground/80">{t(service.descriptionKey)}</p>
                     {!service.available && (
-                      <span className="inline-flex items-center gap-1.5 mt-1 rounded px-1.5 py-0.5 text-[11px] font-medium bg-muted text-muted-foreground">
+                      <span className="inline-flex items-center gap-1.5 mt-1 rounded px-1.5 py-0.5 text-[11px] font-medium bg-accent text-accent-foreground">
                         <Lock className="h-3 w-3" aria-hidden="true" />{t("healthTools.locked")}
                       </span>
                     )}
@@ -51,11 +51,11 @@ const WellnessTalksPage = () => {
                 </>
               );
               return service.available && service.href ? (
-                <Button key={service.id} asChild variant="outline" className="flex items-center gap-2.5 h-full whitespace-normal p-2 overflow-hidden rounded-lg text-left bg-card text-secondary-foreground border-primary/25 hover:bg-secondary">
+                <Button key={service.id} asChild variant="outline" className="flex items-center gap-2.5 h-full whitespace-normal p-2 overflow-hidden rounded-lg text-left bg-gradient-to-br from-primary/10 via-card to-card text-secondary-foreground border-primary/30 shadow-sm hover:shadow-md hover:bg-primary/10 transition-shadow">
                   <Link to={service.href}>{content}</Link>
                 </Button>
               ) : (
-                <div key={service.id} aria-disabled="true" className="flex items-center gap-2.5 h-full p-2 overflow-hidden rounded-lg border border-border bg-muted/40 text-muted-foreground">{content}</div>
+                <div key={service.id} aria-disabled="true" className="flex items-center gap-2.5 h-full p-2 overflow-hidden rounded-lg border border-violet-200 bg-gradient-to-br from-violet-50 via-card to-card text-foreground shadow-sm">{content}</div>
               );
             })}
           </div>
