@@ -172,6 +172,7 @@ All colors MUST be HSL.
 
 @layer utilities {
   .partner-whatsapp-cta {
+    border-width: 2px;
     border-color: hsl(var(--social-whatsapp));
     background: transparent;
     color: hsl(var(--foreground));
