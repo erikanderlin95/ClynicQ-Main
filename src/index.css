@@ -38,6 +38,7 @@ All colors MUST be HSL.
     --social-facebook: 214 89% 52%;
     --social-instagram: 337 79% 57%;
     --social-youtube: 0 100% 50%;
+    --social-whatsapp: 142 70% 49%;
 
     --home-doctor: 217 91% 60%;
     --home-doctor-foreground: 0 0% 100%;
@@ -170,6 +171,18 @@ All colors MUST be HSL.
 }
 
 @layer utilities {
+  .partner-whatsapp-cta {
+    border-color: hsl(var(--social-whatsapp));
+    background: transparent;
+    color: hsl(var(--foreground));
+  }
+  .partner-whatsapp-cta:hover {
+    background: hsl(var(--social-whatsapp) / 0.1);
+  }
+  .partner-whatsapp-cta:focus-visible {
+    --tw-ring-color: hsl(var(--social-whatsapp));
+  }
+
   .visible-scrollbar {
     scrollbar-width: auto;
     scrollbar-color: hsl(var(--primary)) hsl(var(--muted));

@@ -1,6 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Smartphone, MessageSquareOff, Settings2, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { partnerWhatsAppUrl } from "@/lib/partnerContact";
 
 // Healthcare blue-led palette
 const BLUE = "#1d4ed8";
@@ -11,6 +14,8 @@ const PURPLE_SOFT = "#8b5cf6";
 
 export const ClinicConversion = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
+  const whatsappHref = partnerWhatsAppUrl();
 
   const points = [
     {
@@ -69,6 +74,7 @@ export const ClinicConversion = () => {
                   An additional patient access channel that helps more patients discover and connect with your clinic while continuing to use your existing clinic management system.
                 </p>
               </div>
+              <div className="flex w-full shrink-0 flex-col gap-3 md:w-72">
               <Button
                 size="lg"
                 className="shrink-0 gap-2 font-semibold shadow-md hover:shadow-lg transition-all hover:scale-[1.02]"
@@ -81,6 +87,23 @@ export const ClinicConversion = () => {
                 Register Your Clinic
                 <ArrowRight className="h-4 w-4" />
               </Button>
+              {whatsappHref && (
+                <div className="text-center">
+                  <h3 className="text-sm font-semibold text-foreground">
+                    {t("forClinics.whatsappHeading")}
+                  </h3>
+                  <p className="mt-1 text-xs leading-snug text-muted-foreground">
+                    {t("forClinics.whatsappDesc")}
+                  </p>
+                  <Button asChild variant="outline" className="partner-whatsapp-cta mt-2 h-auto min-h-11 w-full gap-2 whitespace-normal px-3 py-2 text-sm leading-snug">
+                    <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                      <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                      <span>{t("forClinics.whatsappButton")}</span>
+                    </a>
+                  </Button>
+                </div>
+              )}
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 mt-6">

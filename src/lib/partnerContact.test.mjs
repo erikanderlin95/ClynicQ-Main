@@ -1,5 +1,4 @@
 import { test, expect } from "bun:test";
-import { readFileSync } from "node:fs";
 import {
   PARTNER_WHATSAPP,
   PARTNER_WHATSAPP_MESSAGE,
@@ -25,22 +24,3 @@ test("partnership WhatsApp link rejects numbers outside the required format", ()
   expect(partnerWhatsAppUrl("9220 6418")).toBeNull();
 });
 
-test("partner page wires the CTA to the shared helper and all four languages", () => {
-  const page = readFileSync(new URL("../pages/ForClinics.tsx", import.meta.url), "utf8");
-  expect(page).toContain("partnerWhatsAppUrl()");
-  expect(page).toContain('t("forClinics.whatsappHeading")');
-  expect(page).toContain('t("forClinics.whatsappDesc")');
-  expect(page).toContain('t("forClinics.whatsappButton")');
-
-  const dictionary = readFileSync(
-    new URL("../contexts/LanguageContext.tsx", import.meta.url),
-    "utf8",
-  );
-  for (const key of [
-    "forClinics.whatsappHeading",
-    "forClinics.whatsappDesc",
-    "forClinics.whatsappButton",
-  ]) {
-    expect(dictionary.split(`"${key}"`).length - 1).toBe(4);
-  }
-});

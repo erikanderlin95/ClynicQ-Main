@@ -1,5 +1,5 @@
 // ClynicQ partnership WhatsApp line confirmed by the project owner; used by the
-// "Partner with Us" page as a secondary contact route next to the clinic form.
+// "Partner with Us" page below the registration button, outside the clinic form.
 export const PARTNER_WHATSAPP = "+6592206418";
 
 export const PARTNER_WHATSAPP_MESSAGE =
