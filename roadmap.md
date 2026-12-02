@@ -1,5 +1,8 @@
 # ClynicQ roadmap
 
+## Community & Care card polish
+- [x] Match both card titles to the dark heading colour, standardise description styling, swap the round arrow for a subtle right chevron, and make the Coming Soon badge neutral grey.
+
 ## Community & Care: Explore tab removed again
 - [x] Hide the floating Explore tab on the community page and drop the mobile right-edge reservation so content sits centered.
 
