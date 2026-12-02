@@ -9,7 +9,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { COMMUNITY_CARE_SERVICES } from "@/config/communityCare";
 import seniorPhoto from "@/assets/community-care/singapore-senior.webp.asset.json";
 import specialNeedsPhoto from "@/assets/community-care/special-needs-youth-adult.webp.asset.json";
-import communityBanner from "@/assets/community-care/community-banner.webp.asset.json";
+import communityBanner from "@/assets/community-care/community-multigen-banner-v2.webp.asset.json";
 
 const WellnessTalksPage = () => {
   const { t } = useLanguage();

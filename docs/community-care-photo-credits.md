@@ -9,6 +9,8 @@ Both images are generated assets rather than externally licensed photographs. Do
 
 Current assets are `senior-care-centre.webp.asset.json` and `special-needs-learning.webp.asset.json`, stored through Lovable Assets.
 
-The page header banner is `community-banner.webp` (pointer `community-banner.webp.asset.json`), also an original AI-generated, photograph-style illustration created with Lovable's image generation tool: a fictional multigenerational, multicultural Singapore neighbourhood park scene with public housing in the background. It is not a documentary photograph and must not be presented as a real location or as evidence of onboarded providers.
+The page header banner is now `community-multigen-banner-v2.webp` (pointer `community-multigen-banner-v2.webp.asset.json`), cropped from a user-supplied screenshot of a Channel News Asia photograph showing seniors and young children sharing refreshments at a community care centre with care staff present. The `channelnewsasia` watermark pill was removed by cropping the strip rather than painting over it, and the white rounded-corner artifact from the chat screenshot was patched with neighbouring background content. The underlying image is third-party news photography, not licensed stock, and no written permission from the rights holder is on file; it must not be presented as a photograph of a listed provider, and the on-page note identifies it as a third-party photograph.
+
+The earlier banner `community-banner.webp` (AI-generated illustration) is no longer displayed; its pointer remains for compatibility with earlier deployments.
 
 Earlier illustrations (`singapore-senior.webp`, `singapore-support.webp`, `senior-activities.webp`, `inclusive-art.webp`) are no longer displayed. Their asset pointers remain for compatibility with earlier deployments; they were not deleted from CDN storage.
