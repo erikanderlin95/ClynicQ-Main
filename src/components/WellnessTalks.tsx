@@ -198,12 +198,9 @@ export const WellnessTalks = () => {
     <section id="wellness-talks" className="pt-5 pb-6 md:pt-6 md:pb-8 bg-gradient-to-b from-background via-secondary/20 to-background border-t border-border/30">
       <div className="container px-4 md:px-6">
         <div className="text-center mb-5 md:mb-6 max-w-2xl mx-auto">
-          <h2 className="text-lg md:text-xl font-semibold text-foreground mb-2">
-            {t("communityCare.events.title")}
-          </h2>
-          <p className="text-[15px] text-muted-foreground">
+          <h2 className="text-base md:text-lg font-semibold leading-snug text-foreground">
             {t("communityCare.events.subtitle")}
-          </p>
+          </h2>
         </div>
 
         <div className="max-w-md mx-auto grid grid-cols-1 gap-4 md:gap-5">
