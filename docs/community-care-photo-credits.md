@@ -1,10 +1,10 @@
 # Community & Care photographs
 
-These category photographs are illustrative stock imagery, not photographs of onboarded providers. The page identifies them accordingly; they must not imply provider or subject endorsement, diagnoses or participation in a specific service.
+The current two category images are original AI-generated, photograph-style illustrations created with Lovable's image generation tool for this app, not licensed stock photographs or documentary photographs of real Singapore centres. They depict fictional multicultural Singapore-context group activities with staff present. The page explicitly identifies them as AI illustrations, not listed-provider images.
 
-Both photographs are used under the [Pexels License](https://www.pexels.com/license/), permitting free website use and modification. They are stored through Lovable Assets as compact WebP crops.
+- **Senior activities:** fictional seniors participating in supervised crafts and matching activities in a bright neighbourhood community-care room.
+- **Supported activities:** fictional adults taking part in structured sorting and craft activities with support workers in a welcoming community room. No diagnosis is attributed to any depicted individual.
 
-- **Senior activities:** Kampus Production, [Elderly People Playing a Game with Cards](https://www.pexels.com/photo/elderly-people-playing-a-game-with-cards-6838592/). Generic social activity imagery; no claim these people have dementia or attend a specific daycare provider.
-- **Inclusive creative activity:** cottonbro studio, [A Woman in Gray Sweater Sitting on Wheelchair Surrounded with Books and Paintings](https://www.pexels.com/photo/a-woman-in-gray-sweater-sitting-on-wheelchair-surrounded-with-books-and-paintings-6195666/). Generic inclusive art imagery; no claim about autism, diagnosis or enrolment in a specific care programme.
+Current assets are `singapore-senior.webp.asset.json` and `singapore-support.webp.asset.json`, stored through Lovable Assets. No third-party photograph was copied for these images. Do not describe these illustrations as documentary photography or evidence of onboarded providers. They are generated assets rather than externally licensed photographs.
 
-License terms prohibit offensive portrayals and implied endorsement. Photographs are not redistributed as standalone stock assets. Source pages identify both images as free stock photographs; the direct license-page fetch was blocked by its browser challenge, so license terms were cross-checked against published quotations of the Pexels license.
+The previous Pexels images are no longer displayed. Their asset pointers remain for compatibility with earlier deployments; they were not deleted from CDN storage.

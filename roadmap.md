@@ -1,5 +1,9 @@
 # ClynicQ roadmap
 
+## Compact Singapore-context care cards
+- [x] Replace the two category images with clearly identified fictional Singapore-context care activity scenes.
+- [x] Use compact left-photo/right-text cards and verify availability, links and mobile/desktop sizing without changing other sections.
+
 ## Community & Care photo refinements
 - [x] Replace sidebar microphone with HeartHandshake while preserving purple styling; remove redundant Senior Daycare return link.
 - [x] Add compact licensed illustrative care photos and remove the category section heading without changing category behavior.
