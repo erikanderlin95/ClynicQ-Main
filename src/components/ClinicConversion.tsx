@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Smartphone, MessageSquareOff, Settings2, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -16,23 +16,6 @@ export const ClinicConversion = () => {
   const navigate = useNavigate();
   const { t } = useLanguage();
   const whatsappHref = partnerWhatsAppUrl();
-
-  const points = [
-    {
-      icon: Smartphone,
-      title: "Reach More Patients",
-    },
-    {
-      icon: MessageSquareOff,
-      title: "Reduce Front Desk Work",
-    },
-    {
-      icon: Settings2,
-      title: "Works With Your Existing System",
-    },
-  ];
-
-  const iconGradient = `linear-gradient(135deg, ${BLUE}, ${TEAL})`;
 
   return (
     <section id="for-clinics" className="relative pt-12 md:pt-16 pb-6 md:pb-8 overflow-hidden">
@@ -106,34 +89,6 @@ export const ClinicConversion = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-1.5 md:gap-2 mt-3">
-              {points.map((p, i) => {
-                const Icon = p.icon;
-                return (
-                  <div
-                    key={i}
-                    className="rounded-lg px-2.5 py-1.5 md:px-3 md:py-2 transition-all duration-300 hover:-translate-y-0.5"
-                    style={{
-                      background: "hsl(var(--background) / 0.7)",
-                      border: "1px solid rgba(29,78,216,0.15)",
-                      boxShadow: "0 1px 2px rgba(16,24,40,0.04), 0 4px 12px -8px rgba(29,78,216,0.10)",
-                    }}
-                  >
-                    <div className="flex items-center gap-2">
-                      <div
-                        className="h-6 w-6 md:h-7 md:w-7 rounded-md flex items-center justify-center shrink-0"
-                        style={{ background: iconGradient }}
-                      >
-                        <Icon className="h-3.5 w-3.5 md:h-4 md:w-4 text-primary-foreground" strokeWidth={2.25} />
-                      </div>
-                      <h3 className="text-[13px] font-semibold text-foreground leading-snug">
-                        {p.title}
-                      </h3>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
             <p className="text-[12.5px] text-muted-foreground mt-3 max-w-3xl leading-relaxed">
               Existing patients continue contacting your clinic directly. ClynicQ helps you reach and convert new patients who are still deciding where to seek care.
             </p>
