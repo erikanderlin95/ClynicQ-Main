@@ -4,11 +4,11 @@ import { BlogSection } from "@/components/BlogSection";
 import { WellnessTalks } from "@/components/WellnessTalks";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Users, HeartHandshake, ArrowRight, Lock } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { COMMUNITY_CARE_SERVICES } from "@/config/communityCare";
-import seniorPhoto from "@/assets/community-care/singapore-senior.webp.asset.json";
-import disabilityPhoto from "@/assets/community-care/singapore-support.webp.asset.json";
+import seniorPhoto from "@/assets/community-care/senior-care-centre.webp.asset.json";
+import specialNeedsPhoto from "@/assets/community-care/special-needs-learning.webp.asset.json";
 
 const WellnessTalksPage = () => {
   const { t } = useLanguage();
@@ -22,42 +22,40 @@ const WellnessTalksPage = () => {
           <p className="text-sm md:text-[15px] leading-relaxed text-muted-foreground">{t("communityCare.subtitle")}</p>
         </header>
         <div className="max-w-3xl mx-auto">
-          <div className="grid auto-rows-fr grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {COMMUNITY_CARE_SERVICES.map(service => {
-              const Icon = service.available ? Users : HeartHandshake;
               const content = (
                 <>
-                  <div className="w-[100px] h-[110px] shrink-0 overflow-hidden rounded-md bg-muted">
+                  <div className="w-[90px] h-[90px] sm:w-[100px] sm:h-[100px] shrink-0 overflow-hidden rounded-md bg-muted">
                     <img
-                      src={service.available ? seniorPhoto.url : disabilityPhoto.url}
-                      alt={t(service.available ? "communityCare.senior.photoAlt" : "communityCare.disability.photoAlt")}
+                      src={service.available ? seniorPhoto.url : specialNeedsPhoto.url}
+                      alt={t(service.available ? "communityCare.senior.photoAlt" : "communityCare.specialNeeds.photoAlt")}
                       width={100}
-                      height={110}
+                      height={100}
                       loading="lazy"
                       className={`w-full h-full object-cover ${service.available ? "" : "opacity-90"}`}
                     />
                   </div>
-                  <div className="min-w-0 flex-1 py-0.5">
-                  <div className="flex items-center gap-1.5 mb-1.5">
-                    <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                    <h3 className="font-semibold text-sm leading-snug min-w-0">{t(service.titleKey)}</h3>
-                    {service.available && <ArrowRight className="h-4 w-4 ml-auto shrink-0" aria-hidden="true" />}
-                  </div>
-                  <p className="text-[13px] leading-snug text-muted-foreground">{t(service.descriptionKey)}</p>
-                  {!service.available && (
-                    <span className="inline-flex items-center gap-1.5 mt-1.5 rounded px-1.5 py-0.5 text-[11px] font-medium bg-muted text-muted-foreground">
-                      <Lock className="h-3 w-3" aria-hidden="true" />{t("healthTools.locked")}
-                    </span>
-                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 mb-1">
+                      <h3 className="font-semibold text-sm leading-snug min-w-0">{t(service.titleKey)}</h3>
+                      {service.available && <ArrowRight className="h-4 w-4 ml-auto shrink-0" aria-hidden="true" />}
+                    </div>
+                    <p className="text-[13px] leading-snug text-muted-foreground">{t(service.descriptionKey)}</p>
+                    {!service.available && (
+                      <span className="inline-flex items-center gap-1.5 mt-1 rounded px-1.5 py-0.5 text-[11px] font-medium bg-muted text-muted-foreground">
+                        <Lock className="h-3 w-3" aria-hidden="true" />{t("healthTools.locked")}
+                      </span>
+                    )}
                   </div>
                 </>
               );
               return service.available && service.href ? (
-                <Button key={service.id} asChild variant="outline" className="flex items-start gap-2.5 h-full min-h-[128px] whitespace-normal p-2 overflow-hidden rounded-lg text-left bg-card text-secondary-foreground border-primary/25 hover:bg-secondary">
+                <Button key={service.id} asChild variant="outline" className="flex items-center gap-2.5 h-full whitespace-normal p-2 overflow-hidden rounded-lg text-left bg-card text-secondary-foreground border-primary/25 hover:bg-secondary">
                   <Link to={service.href}>{content}</Link>
                 </Button>
               ) : (
-                <div key={service.id} aria-disabled="true" className="flex items-start gap-2.5 h-full min-h-[128px] p-2 overflow-hidden rounded-lg border border-border bg-muted/40 text-muted-foreground">{content}</div>
+                <div key={service.id} aria-disabled="true" className="flex items-center gap-2.5 h-full p-2 overflow-hidden rounded-lg border border-border bg-muted/40 text-muted-foreground">{content}</div>
               );
             })}
           </div>

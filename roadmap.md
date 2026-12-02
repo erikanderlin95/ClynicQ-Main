@@ -1,5 +1,11 @@
 # ClynicQ roadmap
 
+## Special Needs card rename and compact cards
+- [x] Rename Disability Care & Support to Special Needs Care & Support with the approved wording in all four languages.
+- [x] Make both cards compact: 90×90 photos on mobile, 100×100 on desktop, centred text, no icons beside titles, content-driven heights.
+- [x] Generate two visually distinct Singapore-context illustrations and keep the AI-illustration disclosure.
+- [x] Remove the floating Explore sidebar tab from the community page; verify the header back arrow and that the tab still works elsewhere.
+
 ## Compact Singapore-context care cards
 - [x] Replace the two category images with clearly identified fictional Singapore-context care activity scenes.
 - [x] Use compact left-photo/right-text cards and verify availability, links and mobile/desktop sizing without changing other sections.

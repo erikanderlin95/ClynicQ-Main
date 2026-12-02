@@ -10,9 +10,9 @@ export const COMMUNITY_CARE_SERVICES = [
     available: true,
   },
   {
-    id: "disability-support",
-    titleKey: "communityCare.disability.title",
-    descriptionKey: "communityCare.disability.description",
+    id: "special-needs-support",
+    titleKey: "communityCare.specialNeeds.title",
+    descriptionKey: "communityCare.specialNeeds.description",
     href: null,
     available: false,
   },

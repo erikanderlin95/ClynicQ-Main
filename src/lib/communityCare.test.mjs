@@ -7,10 +7,10 @@ test("Senior Daycare remains available at its existing URL", () => {
   expect(senior?.href).toBe("/senior-day-care");
 });
 
-test("Disability Care and Support is locked without a navigation destination", () => {
-  const disability = COMMUNITY_CARE_SERVICES.find(service => service.id === "disability-support");
-  expect(disability?.available).toBe(false);
-  expect(disability?.href).toBeNull();
+test("Special Needs Care and Support is locked without a navigation destination", () => {
+  const specialNeeds = COMMUNITY_CARE_SERVICES.find(service => service.id === "special-needs-support");
+  expect(specialNeeds?.available).toBe(false);
+  expect(specialNeeds?.href).toBeNull();
 });
 
 test("care pages return to the preserved community URL", () => {
