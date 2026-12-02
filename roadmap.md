@@ -1,5 +1,8 @@
 # ClynicQ roadmap
 
+## Community & Care: Explore tab removed again
+- [x] Hide the floating Explore tab on the community page and drop the mobile right-edge reservation so content sits centered.
+
 ## Community & Care back arrow, Explore tab and events header
 - [x] Header back arrow on /wellness-talks goes to the home page; senior-care aliases still return to /wellness-talks.
 - [x] Restore the floating Explore tab on the community page and reserve mobile right-edge space so it never covers card text.

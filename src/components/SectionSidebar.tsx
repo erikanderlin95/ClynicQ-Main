@@ -67,7 +67,7 @@ export const SectionSidebar = () => {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      {location.pathname !== "/" && location.pathname !== "/index" && (
+      {location.pathname !== "/" && location.pathname !== "/index" && location.pathname !== "/wellness-talks" && (
         <SheetTrigger asChild>
           <div className="fixed right-0 z-40 top-1/2 animate-[sidebar-bob_3s_ease-in-out_infinite]">
           <Button
