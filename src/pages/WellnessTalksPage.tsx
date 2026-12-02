@@ -15,7 +15,7 @@ const WellnessTalksPage = () => {
   return (
   <div className="min-h-screen bg-background flex flex-col">
     <Navbar />
-    <main className="flex-1">
+    <main className="flex-1 max-sm:pr-12">
       <section className="container px-4 py-6 md:px-6 md:py-8">
         <header className="mb-5 text-center max-w-2xl mx-auto">
           <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">{t("sidebar.section.wellnessTalks")}</h1>

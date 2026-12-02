@@ -199,7 +199,7 @@ export const WellnessTalks = () => {
       <div className="container px-4 md:px-6">
         <div className="text-center mb-5 md:mb-6 max-w-2xl mx-auto">
           <h2 className="text-base md:text-lg font-semibold leading-snug text-foreground">
-            {t("communityCare.events.subtitle")}
+            {t("communityCare.events.title")}
           </h2>
         </div>
 

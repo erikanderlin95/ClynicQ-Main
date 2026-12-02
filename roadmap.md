@@ -1,5 +1,10 @@
 # ClynicQ roadmap
 
+## Community & Care back arrow, Explore tab and events header
+- [x] Header back arrow on /wellness-talks goes to the home page; senior-care aliases still return to /wellness-talks.
+- [x] Restore the floating Explore tab on the community page and reserve mobile right-edge space so it never covers card text.
+- [x] Rename the events section header to "Health Talks & Workshops" in all four languages.
+
 ## Special Needs card rename and compact cards
 - [x] Rename Disability Care & Support to Special Needs Care & Support with the approved wording in all four languages.
 - [x] Make both cards compact: 90×90 photos on mobile, 100×100 on desktop, centred text, no icons beside titles, content-driven heights.

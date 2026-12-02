@@ -17,4 +17,4 @@
 - Homepage counter counts up from 0 to the actual total each time it opens or the total changes, as one number element (real total in its accessible label), with reduced-motion support; it never shows a value above the real count.
 - The homepage counter is never hidden and renders instantly from the mock figure until the live aggregate responds (user decision; the mock also shows on the published site until the endpoint is connected).
 - Community care categories use the frontend-only communityCare config; active entries reuse existing care URLs and locked entries have no destination, preserving provider pages without backend dependencies.
-- The community page renders no floating Explore sidebar tab and reserves no header space for one; the standard header back arrow is the only navigation back from senior-care URL aliases, avoiding duplicate navigation.
+- The community page shows the floating Explore sidebar tab like other pages and reserves mobile right-edge space for it; the header back arrow on /wellness-talks goes to the home page, while senior-care URL aliases return to /wellness-talks.

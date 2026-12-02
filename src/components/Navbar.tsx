@@ -43,6 +43,10 @@ export const Navbar = ({ onRestartTour }: NavbarProps = {}) => {
       navigate("/wellness-talks");
       return;
     }
+    if (location.pathname === "/wellness-talks") {
+      navigate("/");
+      return;
+    }
     if (window.history.length > 1) {
       navigate(-1);
     } else {
