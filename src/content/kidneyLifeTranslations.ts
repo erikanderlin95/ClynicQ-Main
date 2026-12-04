@@ -34,9 +34,6 @@ const en = {
   "kidneyLife.continue": "Continue",
   "kidneyLife.errFill": "Please fill in your name and mobile number",
   "kidneyLife.errMobile": "Please enter a valid mobile number",
-  "kidneyLife.readyTitle": "Continue on WhatsApp",
-  "kidneyLife.readyDesc": "A house-call message will open in WhatsApp for you to review and send. Your request is not confirmed until the clinic replies.",
-  "kidneyLife.whatsapp": "Continue to WhatsApp",
   "kidneyLife.whatsappPending": "The clinic's WhatsApp number is being confirmed. Please check back soon.",
 };
 type Dict = Record<keyof typeof en, string>;
@@ -74,9 +71,6 @@ const zh: Dict = {
   "kidneyLife.continue": "继续",
   "kidneyLife.errFill": "请填写您的姓名和手机号码",
   "kidneyLife.errMobile": "请输入有效的手机号码",
-  "kidneyLife.readyTitle": "通过 WhatsApp 继续",
-  "kidneyLife.readyDesc": "WhatsApp 将打开一条上门服务信息，供您查看并发送。在诊所回复之前，您的请求尚未确认。",
-  "kidneyLife.whatsapp": "继续前往 WhatsApp",
   "kidneyLife.whatsappPending": "诊所的 WhatsApp 号码正在确认中，请稍后再查看。",
 };
 const ms: Dict = {
@@ -113,9 +107,6 @@ const ms: Dict = {
   "kidneyLife.continue": "Teruskan",
   "kidneyLife.errFill": "Sila isi nama dan nombor telefon bimbit anda",
   "kidneyLife.errMobile": "Sila masukkan nombor telefon bimbit yang sah",
-  "kidneyLife.readyTitle": "Teruskan di WhatsApp",
-  "kidneyLife.readyDesc": "Mesej lawatan ke rumah akan dibuka di WhatsApp untuk anda semak dan hantar. Permintaan anda belum disahkan sehingga klinik membalas.",
-  "kidneyLife.whatsapp": "Teruskan ke WhatsApp",
   "kidneyLife.whatsappPending": "Nombor WhatsApp klinik sedang disahkan. Sila semak semula nanti.",
 };
 const ta: Dict = {
@@ -152,9 +143,6 @@ const ta: Dict = {
   "kidneyLife.continue": "தொடரவும்",
   "kidneyLife.errFill": "உங்கள் பெயர் மற்றும் கைபேசி எண்ணை நிரப்புங்கள்",
   "kidneyLife.errMobile": "சரியான கைபேசி எண்ணை உள்ளிடுங்கள்",
-  "kidneyLife.readyTitle": "WhatsApp-இல் தொடரவும்",
-  "kidneyLife.readyDesc": "நீங்கள் பார்த்து அனுப்ப ஒரு வீட்டு வருகைச் செய்தி WhatsApp-இல் திறக்கும். மருத்துவமனை பதிலளிக்கும் வரை உங்கள் கோரிக்கை உறுதிசெய்யப்படவில்லை.",
-  "kidneyLife.whatsapp": "WhatsApp-க்குத் தொடரவும்",
   "kidneyLife.whatsappPending": "மருத்துவமனையின் WhatsApp எண் உறுதிசெய்யப்படுகிறது. விரைவில் மீண்டும் பார்க்கவும்.",
 };
 registerArticleTranslations({ en, zh, ms, ta });

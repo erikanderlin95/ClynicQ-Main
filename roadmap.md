@@ -1,5 +1,9 @@
 # ClynicQ roadmap
 
+## House-call intake goes straight to WhatsApp
+- [x] Remove the "Continue on WhatsApp" confirmation screen; submitting the intake opens WhatsApp directly in a new tab and closes the form.
+- [x] Keep the confirmed number, the name-only message, validation, disclaimers and the four-language wording.
+
 ## Community & Care header banner
 - [x] Compact banner (about 134px on phone, 152px on desktop) with the title and subtitle inside it, warm multigenerational Singapore neighbourhood imagery and subtle turquoise accents.
 - [x] Cards and the dynamically sized Health Talks & Workshops section untouched.

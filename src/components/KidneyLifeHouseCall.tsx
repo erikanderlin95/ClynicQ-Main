@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { KIDNEY_LIFE_WHATSAPP, houseCallWhatsAppUrl } from "@/data/homeHealthcare";
 import logo from "@/assets/home-healthcare/kidney-life-logo.jpg.asset.json";
@@ -19,7 +18,6 @@ const validMobile = (m: string) => /^\+?[0-9]{8,15}$/.test(m.trim().replace(/[\s
 export function KidneyLifeHouseCall() {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
-  const [step, setStep] = useState<"form" | "ready">("form");
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
   const [notes, setNotes] = useState("");
@@ -27,11 +25,20 @@ export function KidneyLifeHouseCall() {
   const [consent, setConsent] = useState(false);
   const waUrl = houseCallWhatsAppUrl(KIDNEY_LIFE_WHATSAPP, name);
 
-  const reset = () => { setStep("form"); setName(""); setMobile(""); setNotes(""); setAgree(false); setConsent(false); };
+  const reset = () => { setName(""); setMobile(""); setNotes(""); setAgree(false); setConsent(false); };
   const submit = () => {
     if (!name.trim() || !mobile.trim()) return toast.error(t("kidneyLife.errFill"));
     if (!validMobile(mobile)) return toast.error(t("kidneyLife.errMobile"));
-    setStep("ready");
+    if (!waUrl) return toast.error(t("kidneyLife.whatsappPending"));
+    // User-initiated handoff: opens WhatsApp in a new tab without navigating away from the app.
+    const link = document.createElement("a");
+    link.href = waUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setOpen(false);
   };
 
   return (
@@ -54,65 +61,48 @@ export function KidneyLifeHouseCall() {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-sm max-h-[90vh] overflow-y-auto">
-          {step === "form" ? <>
-            <DialogHeader>
-              <DialogTitle className="text-base">{t("kidneyLife.formTitle")}</DialogTitle>
-              <DialogDescription className="text-xs">{t("kidneyLife.formDesc")}</DialogDescription>
-            </DialogHeader>
-            <div className="space-y-3">
-              <div>
-                <Label htmlFor="hc-name" className="text-xs font-medium">{t("kidneyLife.name")} <span className="text-muted-foreground font-normal">{t("kidneyLife.nameHint")}</span> *</Label>
-                <Input id="hc-name" value={name} onChange={e => setName(e.target.value)} placeholder={t("kidneyLife.namePh")} className="mt-1 h-9 text-sm" />
-              </div>
-              <div>
-                <Label htmlFor="hc-mobile" className="text-xs font-medium">{t("kidneyLife.mobile")} *</Label>
-                <Input id="hc-mobile" type="tel" value={mobile} onChange={e => setMobile(e.target.value)} placeholder="e.g. +6591234567" className="mt-1 h-9 text-sm" />
-                <p className="text-[10px] text-muted-foreground mt-0.5">{t("kidneyLife.mobileHint")}</p>
-              </div>
-              <div>
-                <Label htmlFor="hc-notes" className="text-xs font-medium">{t("kidneyLife.notes")}</Label>
-                <Textarea id="hc-notes" value={notes} onChange={e => setNotes(e.target.value)} placeholder={t("kidneyLife.notesPh")} className="mt-1 text-sm min-h-[60px]" />
-              </div>
-              <div className="p-2.5 rounded-md bg-muted/50 border border-border/40 space-y-1.5">
-                <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">{t("kidneyLife.note")}</p>
-                <ul className="space-y-1 text-[11px] text-muted-foreground list-disc pl-3.5">
-                  {[1, 2, 3, 4].map(i => <li key={i}>{t(`kidneyLife.note${i}`)}</li>)}
-                </ul>
-              </div>
-              <div className="flex items-start gap-2">
-                <Checkbox id="hc-agree" checked={agree} onCheckedChange={c => setAgree(c === true)} className="mt-0.5" />
-                <Label htmlFor="hc-agree" className="text-[11px] font-medium cursor-pointer leading-tight">{t("kidneyLife.agree")}</Label>
-              </div>
-              <div className="space-y-1.5">
-                <div className="flex items-start gap-2">
-                  <Checkbox id="hc-consent" checked={consent} onCheckedChange={c => setConsent(c === true)} className="mt-0.5" />
-                  <Label htmlFor="hc-consent" className="text-[11px] font-medium cursor-pointer leading-tight">
-                    {t("kidneyLife.consent")}{" "}<a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline text-primary">{t("kidneyLife.privacy")}</a>.
-                  </Label>
-                </div>
-                <p className="text-[10px] text-muted-foreground leading-tight">{t("kidneyLife.emergency")}</p>
-              </div>
+          <DialogHeader>
+            <DialogTitle className="text-base">{t("kidneyLife.formTitle")}</DialogTitle>
+            <DialogDescription className="text-xs">{t("kidneyLife.formDesc")}</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <div>
+              <Label htmlFor="hc-name" className="text-xs font-medium">{t("kidneyLife.name")} <span className="text-muted-foreground font-normal">{t("kidneyLife.nameHint")}</span> *</Label>
+              <Input id="hc-name" value={name} onChange={e => setName(e.target.value)} placeholder={t("kidneyLife.namePh")} className="mt-1 h-9 text-sm" />
             </div>
-            <DialogFooter className="gap-2 pt-1">
-              <Button variant="outline" size="sm" onClick={() => setOpen(false)}>{t("kidneyLife.cancel")}</Button>
-              <Button size="sm" onClick={submit} disabled={!agree || !consent} className="bg-home-kidney text-home-kidney-foreground hover:bg-home-kidney/90 font-bold">{t("kidneyLife.continue")}</Button>
-            </DialogFooter>
-          </> : <>
-            <DialogHeader>
-              <DialogTitle className="text-base">{t("kidneyLife.readyTitle")}</DialogTitle>
-              <DialogDescription className="text-xs">{t("kidneyLife.readyDesc")}</DialogDescription>
-            </DialogHeader>
-            {waUrl ? (
-              <Button asChild className="w-full h-10 bg-home-care text-home-care-foreground hover:bg-home-care/90 font-semibold">
-                <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}><WhatsAppIcon className="h-4 w-4" />{t("kidneyLife.whatsapp")}</a>
-              </Button>
-            ) : (
-              <>
-                <Button disabled className="w-full h-10 font-semibold"><WhatsAppIcon className="h-4 w-4" />{t("kidneyLife.whatsapp")}</Button>
-                <p className="text-xs text-muted-foreground text-center">{t("kidneyLife.whatsappPending")}</p>
-              </>
-            )}
-          </>}
+            <div>
+              <Label htmlFor="hc-mobile" className="text-xs font-medium">{t("kidneyLife.mobile")} *</Label>
+              <Input id="hc-mobile" type="tel" value={mobile} onChange={e => setMobile(e.target.value)} placeholder="e.g. +6591234567" className="mt-1 h-9 text-sm" />
+              <p className="text-[10px] text-muted-foreground mt-0.5">{t("kidneyLife.mobileHint")}</p>
+            </div>
+            <div>
+              <Label htmlFor="hc-notes" className="text-xs font-medium">{t("kidneyLife.notes")}</Label>
+              <Textarea id="hc-notes" value={notes} onChange={e => setNotes(e.target.value)} placeholder={t("kidneyLife.notesPh")} className="mt-1 text-sm min-h-[60px]" />
+            </div>
+            <div className="p-2.5 rounded-md bg-muted/50 border border-border/40 space-y-1.5">
+              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">{t("kidneyLife.note")}</p>
+              <ul className="space-y-1 text-[11px] text-muted-foreground list-disc pl-3.5">
+                {[1, 2, 3, 4].map(i => <li key={i}>{t(`kidneyLife.note${i}`)}</li>)}
+              </ul>
+            </div>
+            <div className="flex items-start gap-2">
+              <Checkbox id="hc-agree" checked={agree} onCheckedChange={c => setAgree(c === true)} className="mt-0.5" />
+              <Label htmlFor="hc-agree" className="text-[11px] font-medium cursor-pointer leading-tight">{t("kidneyLife.agree")}</Label>
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex items-start gap-2">
+                <Checkbox id="hc-consent" checked={consent} onCheckedChange={c => setConsent(c === true)} className="mt-0.5" />
+                <Label htmlFor="hc-consent" className="text-[11px] font-medium cursor-pointer leading-tight">
+                  {t("kidneyLife.consent")}{" "}<a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline text-primary">{t("kidneyLife.privacy")}</a>.
+                </Label>
+              </div>
+              <p className="text-[10px] text-muted-foreground leading-tight">{t("kidneyLife.emergency")}</p>
+            </div>
+          </div>
+          <DialogFooter className="gap-2 pt-1">
+            <Button variant="outline" size="sm" onClick={() => setOpen(false)}>{t("kidneyLife.cancel")}</Button>
+            <Button size="sm" onClick={submit} disabled={!agree || !consent} className="bg-home-kidney text-home-kidney-foreground hover:bg-home-kidney/90 font-bold">{t("kidneyLife.continue")}</Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </article>
