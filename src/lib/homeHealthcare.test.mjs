@@ -33,12 +33,14 @@ test("Kidney Life Centre is the house-call doctor and uses the intake form", () 
   expect(HOME_HEALTHCARE_PROVIDERS.doctor[0].id).toBe("kidney-life-centre");
   expect(HOME_HEALTHCARE_PROVIDERS.doctor[0].houseCallIntake).toBe(true);
 });
-test("house-call WhatsApp message only carries the patient name", () => {
+test("house-call WhatsApp message carries the name and forwards notes when given", () => {
   expect(houseCallWhatsAppUrl("91234567", " Tan Ah Kow ")).toBe("https://wa.me/6591234567?text=" + encodeURIComponent("Hi, I'd like to request a house call.\nName: Tan Ah Kow"));
+  expect(houseCallWhatsAppUrl("91234567", "Tan", "   ")).toBe("https://wa.me/6591234567?text=" + encodeURIComponent("Hi, I'd like to request a house call.\nName: Tan"));
+  expect(houseCallWhatsAppUrl("91234567", "Tan", " Needs help rising from bed ")).toBe("https://wa.me/6591234567?text=" + encodeURIComponent("Hi, I'd like to request a house call.\nName: Tan\nNotes: Needs help rising from bed"));
   expect(houseCallWhatsAppUrl("", "Tan")).toBeNull();
 });
 test("completed Kidney Life intake hands off to the confirmed Singapore WhatsApp number", () => {
-  const url = new URL(houseCallWhatsAppUrl(KIDNEY_LIFE_WHATSAPP, " Test Patient "));
+  const url = new URL(houseCallWhatsAppUrl(KIDNEY_LIFE_WHATSAPP, " Test Patient ", " Prefers morning visits"));
   expect(url.origin + url.pathname).toBe("https://wa.me/6589098062");
-  expect(url.searchParams.get("text")).toBe("Hi, I'd like to request a house call.\nName: Test Patient");
+  expect(url.searchParams.get("text")).toBe("Hi, I'd like to request a house call.\nName: Test Patient\nNotes: Prefers morning visits");
 });

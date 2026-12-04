@@ -17,11 +17,14 @@ export interface HomeHealthcareProvider {
 // Kidney Life Centre business WhatsApp confirmed by the project owner; used after intake completion.
 export const KIDNEY_LIFE_WHATSAPP = "+6589098062";
 
-export function houseCallWhatsAppUrl(number: string, patientName: string) {
+export function houseCallWhatsAppUrl(number: string, patientName: string, notes = "") {
   if (!/^\+?[0-9]{8,15}$/.test(number)) return null;
   const digits = number.replace(/^\+/, "");
   const to = digits.length === 8 ? `65${digits}` : digits;
-  const text = encodeURIComponent(`Hi, I'd like to request a house call.\nName: ${patientName.trim()}`);
+  const lines = [`Hi, I'd like to request a house call.`, `Name: ${patientName.trim()}`];
+  const detail = notes.trim();
+  if (detail) lines.push(`Notes: ${detail}`);
+  const text = encodeURIComponent(lines.join("\n"));
   return `https://wa.me/${to}?text=${text}`;
 }
 

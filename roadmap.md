@@ -1,5 +1,8 @@
 # ClynicQ roadmap
 
+## House-call notes forwarded to WhatsApp
+- [x] Include the intake form's notes in the WhatsApp message when filled in; leave the message name-only when notes are blank.
+
 ## House-call intake goes straight to WhatsApp
 - [x] Remove the "Continue on WhatsApp" confirmation screen; submitting the intake opens WhatsApp directly in a new tab and closes the form.
 - [x] Keep the confirmed number, the name-only message, validation, disclaimers and the four-language wording.

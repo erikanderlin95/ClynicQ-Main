@@ -23,7 +23,7 @@ export function KidneyLifeHouseCall() {
   const [notes, setNotes] = useState("");
   const [agree, setAgree] = useState(false);
   const [consent, setConsent] = useState(false);
-  const waUrl = houseCallWhatsAppUrl(KIDNEY_LIFE_WHATSAPP, name);
+  const waUrl = houseCallWhatsAppUrl(KIDNEY_LIFE_WHATSAPP, name, notes);
 
   const reset = () => { setName(""); setMobile(""); setNotes(""); setAgree(false); setConsent(false); };
   const submit = () => {
