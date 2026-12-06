@@ -465,7 +465,7 @@ export const MarketplaceSection = ({ defaultCategory = "all", title, subtitle }:
             );
           })()}
 
-          {activeCategory === "all" && <HealthcareAtHome />}
+          <HealthcareAtHome />
 
         </div>
       </div>

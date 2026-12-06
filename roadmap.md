@@ -166,3 +166,7 @@
 - [x] Add a secondary WhatsApp CTA below the Register Your Clinic button with the approved heading, description and "Chat with Us on WhatsApp" label.
 - [x] Link to +65 9220 6418 with the prefilled partnership enquiry, official WhatsApp icon and a green outlined button that stays visually secondary.
 - [x] Verify in English, Chinese, Malay and Tamil on phone and desktop: readable, one-line label, and no text under the floating side tab.
+
+## House-call section shows for every clinic category
+- [x] Render "Need a Doctor or Care at Home?" below the clinic listing for all categories, not only "All"
+- [x] Verify in preview after clicking Dental and TCM chips on phone and desktop
