@@ -81,7 +81,7 @@ export function NursingProviderCard({ provider, profile = false, expanded = fals
                 </li>
               ))}
             </ul>
-            <a href={provider.website} target="_blank" rel="noopener noreferrer" className="mt-2 block text-center text-[13px] font-medium underline salo-accent">{k("website")}</a>
+            {provider.id !== "salo" && <a href={provider.website} target="_blank" rel="noopener noreferrer" className="mt-2 block text-center text-[13px] font-medium underline salo-accent">{k("website")}</a>}
           </div>
         </div>
         <p className="mt-2 text-xs leading-snug text-muted-foreground">{k("cardDisclaimer")}</p>
