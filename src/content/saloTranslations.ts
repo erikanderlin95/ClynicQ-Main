@@ -1,5 +1,6 @@
 import { registerArticleTranslations } from "./translationRegistry";
 const en = {
+  "salo.tagProcedures": "Nursing Procedures",
   "nursing.viewServices": "View Services", "nursing.hideServices": "Hide Services",
   "salo.summary": "Compassionate nursing and palliative care at home, supporting your loved ones with comfort, dignity and personalised care.",
   "salo.cardDisclaimer": "Care arrangements are subject to SALO's assessment and confirmation.",
@@ -44,6 +45,7 @@ const en = {
 };
 type Dict = Record<keyof typeof en, string>;
 const zh: Dict = {
+  "salo.tagProcedures": "护理操作",
   "nursing.viewServices": "查看服务", "nursing.hideServices": "隐藏服务",
   "salo.summary": "富有同理心的居家护理与舒缓护理，以舒适、尊严与个性化照护支持您的挚爱。",
   "salo.cardDisclaimer": "护理安排须经 SALO 评估和确认。",
@@ -58,6 +60,7 @@ const zh: Dict = {
   "salo.services": "护理与照护服务", "salo.palliative": "舒缓护理支持", "salo.palliativeDesc": "为需要居家舒缓护理的患者提供护理支持，关注舒适与尊严。", "salo.private": "私人居家护理", "salo.privateDesc": "提供个性化居家护理，包括12小时私人护理班次、个人护理与日常生活支持。", "salo.respite": "暂托护理", "salo.respiteDesc": "灵活的居家照护让家庭照护者休息，提供陪伴、日常生活协助与专业护理支持。", "salo.training": "照护者培训", "salo.trainingDesc": "日常生活支持、基础居家护理以及失智症与舒缓护理情绪支持的实操培训。", "salo.advanced": "进阶护理操作", "salo.advancedDesc": "包括导管护理、静脉输液与气管切开护理。请与 SALO 商讨是否适合。", "salo.website": "SALO 官方网站", "salo.source": "服务资料来自 SALO 官方网站。", "salo.back": "返回居家护理与照护", "salo.seoTitle": "SALOHealth Management | 新加坡居家护理与舒缓护理 | ClynicQ", "salo.seoDescription": "了解 SALO 在新加坡的居家护理、居家舒缓护理、私人护理、暂托护理与照护者培训。通过 WhatsApp 咨询。",
 };
 const ms: Dict = {
+  "salo.tagProcedures": "Prosedur Kejururawatan",
   "nursing.viewServices": "Lihat Perkhidmatan", "nursing.hideServices": "Sembunyikan Perkhidmatan",
   "salo.summary": "Penjagaan kejururawatan dan paliatif penuh belas ihsan di rumah, menyokong orang tersayang anda dengan keselesaan, maruah dan penjagaan peribadi.",
   "salo.cardDisclaimer": "Aturan penjagaan tertakluk kepada penilaian dan pengesahan SALO.",
@@ -71,6 +74,7 @@ const ms: Dict = {
   "salo.services": "Perkhidmatan Kejururawatan & Penjagaan", "salo.palliative": "Sokongan kejururawatan paliatif", "salo.palliativeDesc": "Sokongan kejururawatan untuk pesakit yang memerlukan penjagaan paliatif di rumah, dengan tumpuan pada keselesaan dan maruah.", "salo.private": "Kejururawatan peribadi di rumah", "salo.privateDesc": "Kejururawatan peribadi di rumah dengan syif 12 jam dan sokongan penjagaan diri serta kehidupan harian.", "salo.respite": "Penjagaan rehat", "salo.respiteDesc": "Penjagaan fleksibel di rumah untuk memberi penjaga keluarga rehat, dengan teman, bantuan harian dan kejururawatan mahir.", "salo.training": "Latihan penjaga", "salo.trainingDesc": "Latihan praktikal dalam sokongan harian, kejururawatan asas dan sokongan emosi bagi demensia dan penjagaan paliatif.", "salo.advanced": "Prosedur kejururawatan lanjutan", "salo.advancedDesc": "Termasuk penjagaan kateter, infusi intravena dan penjagaan trakeostomi. Bincangkan kesesuaian dengan SALO.", "salo.website": "Laman Web Rasmi SALO", "salo.source": "Maklumat perkhidmatan daripada laman web rasmi SALO.", "salo.back": "Kembali ke Kejururawatan & Penjagaan di Rumah", "salo.seoTitle": "SALOHealth Management | Kejururawatan di Rumah & Paliatif Singapura | ClynicQ", "salo.seoDescription": "Terokai kejururawatan di rumah, penjagaan paliatif, kejururawatan peribadi, penjagaan rehat dan latihan penjaga SALO di Singapura. Tanya melalui WhatsApp.",
 };
 const ta: Dict = {
+  "salo.tagProcedures": "செவிலியர் நடைமுறைகள்",
   "nursing.viewServices": "சேவைகளைப் பார்க்கவும்", "nursing.hideServices": "சேவைகளை மறைக்கவும்",
   "salo.summary": "வீட்டில் ஆறுதலான செவிலியர் மற்றும் நோய்த்தணிப்பு பராமரிப்பு; உஙகளின அன்பவரகக ஆறுதல், கண்ணியம் மற்றும் தனிப்பயனான பராமரிப்பு மூலம் ஆதரிககிறோம்.",
   "salo.cardDisclaimer": "பராமரிப்பு ஏற்பாடுகள் SALO-வின் மதிப்பீடு மற்றும் உறுதிப்படுத்தலுக்கு உட்பட்டவை.",

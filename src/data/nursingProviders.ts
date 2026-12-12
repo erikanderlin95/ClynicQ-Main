@@ -26,7 +26,7 @@ export const NURSING_PROVIDERS: NursingProvider[] = [{
   logoUrl: saloLogo.url,
   route: SALO.route,
   website: SALO.website,
-  tags: ["tagPalliative", "tagNursing", "tagRespite"],
+  tags: ["tagPalliative", "tagNursing", "tagRespite", "tagProcedures"],
   services: SALO.services.map(id => ({ id, icon: saloIcons[id] })),
   whatsAppUrl: saloWhatsAppUrl,
 }];
