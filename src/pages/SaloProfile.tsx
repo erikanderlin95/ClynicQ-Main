@@ -45,17 +45,9 @@ export default function SaloProfile() {
             <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-snug">{t("salo.name")}</h1>
             <p className="mt-1 text-sm md:text-base salo-accent font-medium">{t("salo.service")}</p>
           </header>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pr-10 md:pr-0">
             <SaloProvider profile />
           </div>
-          <p className="mt-4 max-w-xl pr-10 md:pr-0 text-sm text-foreground leading-relaxed">{t("salo.description")}</p>
-          <section className="mt-5 max-w-xl pr-10 md:pr-0" aria-labelledby="salo-services">
-            <h2 id="salo-services" className="text-lg font-semibold text-foreground">{t("salo.services")}</h2>
-            <dl className="mt-2 divide-y divide-border">
-              {SALO.services.map(service => <div key={service} className="py-2"><dt className="text-sm font-semibold text-foreground">{t(`salo.${service}`)}</dt><dd className="mt-0.5 text-sm text-muted-foreground leading-snug">{t(`salo.${service}Desc`)}</dd></div>)}
-            </dl>
-            <p className="mt-2 text-xs text-muted-foreground">{t("salo.source")} <a href={SALO.website} target="_blank" rel="noopener noreferrer" className="underline salo-accent">{t("salo.website")}</a></p>
-          </section>
         </main>
         <Footer />
       </div>

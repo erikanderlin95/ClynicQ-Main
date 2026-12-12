@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { toast } from "sonner";
@@ -25,6 +24,10 @@ export function NursingProviderCard({ provider, profile = false, expanded = fals
   const { t } = useLanguage();
   const k = (field: string) => t(`${provider.keyPrefix}.${field}`);
   const panelId = `${provider.id}-services`;
+  // Listings control expansion so only one provider is open; standalone (profile) cards manage their own.
+  const [selfOpen, setSelfOpen] = useState(false);
+  const isOpen = onToggle ? expanded : selfOpen;
+  const toggle = onToggle ?? (() => setSelfOpen(v => !v));
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
@@ -61,30 +64,27 @@ export function NursingProviderCard({ provider, profile = false, expanded = fals
         <ul className="mt-2 flex flex-wrap justify-center gap-1.5">
           {provider.tags.map(key => <li key={key} className="salo-tag rounded-full px-2.5 py-0.5 text-[11px] leading-snug font-medium">{k(key)}</li>)}
         </ul>
-        {profile ? <p className="mt-2 text-xs leading-snug text-muted-foreground">{k("cardDisclaimer")}</p> : (
-          <>
-            <button type="button" onClick={onToggle} aria-expanded={expanded} aria-controls={panelId} className="salo-profile-link mt-2 inline-flex items-center gap-1 text-[13px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-              {t(expanded ? "nursing.hideServices" : "nursing.viewServices")}
-              <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
-            </button>
-            <div id={panelId} className={`grid text-left transition-[grid-template-rows,opacity] duration-300 ease-out ${expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`} {...(!expanded ? { inert: "" } : {})}>
-              <div className="min-h-0 overflow-hidden">
-                <Accordion type="single" collapsible className="mt-2 rounded-xl border salo-services">
-                  {provider.services.map(({ id, icon: Icon }) => (
-                    <AccordionItem key={id} value={id} className="last:border-b-0">
-                      <AccordionTrigger className="gap-2 px-3 py-2.5 text-sm font-semibold text-foreground hover:no-underline">
-                        <span className="flex min-w-0 flex-1 items-center gap-2"><span className="salo-tag flex h-7 w-7 shrink-0 items-center justify-center rounded-full"><Icon className="h-3.5 w-3.5" aria-hidden="true" /></span><span className="text-left leading-snug">{k(id)}</span></span>
-                      </AccordionTrigger>
-                      <AccordionContent className="px-3 pb-2.5 pl-12 text-[13px] leading-snug text-muted-foreground">{k(`${id}Desc`)}</AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-                <a href={provider.website} target="_blank" rel="noopener noreferrer" className="mt-2 block text-center text-[13px] font-medium underline salo-accent">{k("website")}</a>
-              </div>
-            </div>
-            <p className="mt-2 text-xs leading-snug text-muted-foreground">{k("cardDisclaimer")}</p>
-          </>
-        )}
+        <button type="button" onClick={toggle} aria-expanded={isOpen} aria-controls={panelId} className="salo-profile-link mt-2 inline-flex items-center gap-1 text-[13px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          {t(isOpen ? "nursing.hideServices" : "nursing.viewServices")}
+          <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+        </button>
+        <div id={panelId} className={`grid text-left transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`} {...(!isOpen ? { inert: "" } : {})}>
+          <div className="min-h-0 overflow-hidden">
+            <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+              {provider.services.map(({ id, icon: Icon }) => (
+                <li key={id} className="nursing-tile flex gap-2.5 rounded-xl p-2.5">
+                  <span className="nursing-tile-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full"><Icon className="h-3.5 w-3.5" aria-hidden="true" /></span>
+                  <div className="min-w-0">
+                    <p className="text-[13px] font-bold leading-snug text-foreground">{k(id)}</p>
+                    <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{k(`${id}Desc`)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <a href={provider.website} target="_blank" rel="noopener noreferrer" className="mt-2 block text-center text-[13px] font-medium underline salo-accent">{k("website")}</a>
+          </div>
+        </div>
+        <p className="mt-2 text-xs leading-snug text-muted-foreground">{k("cardDisclaimer")}</p>
         <Button onClick={() => { reset(); setOpen(true); }} className="salo-cta mt-2 w-full min-h-9 h-auto py-2 whitespace-normal text-sm leading-snug font-semibold">
           <WhatsAppIcon className="salo-whatsapp h-4 w-4 shrink-0" />
           {k("request")}

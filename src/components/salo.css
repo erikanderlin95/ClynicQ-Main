@@ -7,3 +7,6 @@
 .salo-cta { background: hsl(var(--salo-highlight)); color: hsl(var(--foreground)); }
 .salo-cta:hover { background: hsl(var(--salo-highlight) / .9); color: hsl(var(--foreground)); }
 .salo-cta .salo-whatsapp { color: inherit; }
+
+.nursing-tile { background: hsl(var(--muted) / 0.55); }
+.nursing-tile-icon { background: hsl(var(--background)); color: hsl(var(--salo-accent) / 0.85); }
