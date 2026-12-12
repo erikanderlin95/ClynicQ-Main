@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { MapPin, Clock, Stethoscope, Info } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
@@ -45,20 +45,22 @@ export function SaloProvider({ profile = false }: { profile?: boolean }) {
   };
 
   return (
-    <article className="salo-provider salo-card overflow-hidden rounded-xl border bg-card text-card-foreground md:col-span-2 md:max-w-xl">
-      <img src={logo.url} alt={t("salo.logoAlt")} className="h-16 w-full object-contain salo-logo px-2 py-0" loading="lazy" />
-      <div className="p-2.5 md:p-3">
-        {!profile && <Link to={SALO.route} className="block text-sm font-semibold text-foreground underline underline-offset-2 mb-1" aria-label={t("salo.details")}>{t("salo.name")}</Link>}
-        <ul className="space-y-0.5 text-[13px] leading-snug text-foreground">
-          <li className="flex gap-2"><Stethoscope className="h-4 w-4 mt-0.5 shrink-0 salo-accent" aria-hidden="true" />{t("salo.service")}</li>
-          <li className="flex gap-2"><MapPin className="h-4 w-4 mt-0.5 shrink-0 salo-accent" aria-hidden="true" />{t("salo.coverage")}</li>
-          <li className="flex gap-2"><Clock className="h-4 w-4 mt-0.5 shrink-0 salo-accent" aria-hidden="true" />{t("salo.availability")}</li>
-        </ul>
-        <div className="mt-2 rounded-lg border salo-note p-2 text-[11px] leading-snug text-foreground">
-          <p className="flex gap-1.5"><Info className="h-3.5 w-3.5 mt-0.5 shrink-0 salo-accent" aria-hidden="true" /><span>{t("salo.disclaimer")}</span></p>
-          <p className="mt-1 pl-5 text-muted-foreground">{t("salo.enrolment")}</p>
+    <article className="salo-provider salo-card overflow-hidden rounded-lg border bg-card text-card-foreground md:col-span-2 md:max-w-xl">
+      <div className="p-3">
+        <div className="flex items-center gap-3">
+          <img src={logo.url} alt={t("salo.logoAlt")} className="h-14 w-14 md:h-16 md:w-16 shrink-0 object-contain salo-logo" loading="lazy" />
+          <div className="min-w-0">
+            {profile ? <h2 className="text-sm md:text-base font-semibold text-foreground leading-snug">{t("salo.name")}</h2> : <Link to={SALO.route} className="block text-sm md:text-base font-semibold text-foreground leading-snug hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={t("salo.details")}>{t("salo.name")}</Link>}
+            <p className="mt-0.5 text-xs leading-snug salo-accent">{t("salo.service")}</p>
+          </div>
         </div>
+        <p className="mt-2 text-[13px] text-foreground leading-snug">{t("salo.summary")}</p>
+        <ul className="mt-2 flex flex-wrap gap-1.5">
+          {["tagPalliative", "tagNursing", "tagRespite"].map(key => <li key={key} className="salo-tag rounded px-2 py-1 text-[10px] leading-snug font-medium">{t(`salo.${key}`)}</li>)}
+        </ul>
+        <p className="mt-2 text-[11px] leading-snug text-muted-foreground">{t("salo.cardDisclaimer")}</p>
         <Button onClick={() => { reset(); setOpen(true); }} className="mt-2 w-full min-h-9 h-auto py-2 whitespace-normal text-sm leading-snug salo-cta font-semibold">
+          <WhatsAppIcon className="salo-whatsapp h-4 w-4 shrink-0" />
           {t("salo.request")}
         </Button>
       </div>

@@ -177,3 +177,8 @@
 - [x] Add official service information, supplied logo and SALO accents to its dedicated profile.
 - [x] Forward completed intake details directly to WhatsApp +65 8868 1573 without storing patient data.
 - [x] Add public profile search metadata and sitemap entry; verify phone/desktop enquiry and navigation.
+
+## SALO visual refinement
+- [x] Compact left-logo layout, un-underlined profile link, compassionate summary, subtle service tags and single muted disclaimer.
+- [x] Warm golden-yellow WhatsApp CTA, warm neutral border and soft shadow shared by the listing and profile.
+- [x] Verify phone/desktop and all four languages; retain existing intake, validation, navigation and WhatsApp destination.
