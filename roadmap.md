@@ -194,3 +194,8 @@
 - [x] Logo about 25% smaller, provider name unchanged, vertical spacing tightened, tagline line removed.
 - [x] Description replaced with the supplied sentence in all four languages; tags, disclaimer, profile link and Speak to SALO button retained.
 - [x] Verify phone/desktop and all four languages, enquiry handoff and profile navigation; Kidney Life Centre untouched.
+
+## SALO card centred again
+- [x] Remove the right-side reserved padding that pushed the card left on both the listing and SALO's profile page.
+- [x] Keep the card centred with equal margins and cap its phone width so the floating Explore tab stays clear of all content.
+- [x] Verify centring, tab clearance, expanded services, enquiry handoff and tests.

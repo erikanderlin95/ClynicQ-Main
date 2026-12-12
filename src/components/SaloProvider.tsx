@@ -53,7 +53,7 @@ export function NursingProviderCard({ provider, profile = false, expanded = fals
   };
 
   return (
-    <article className="salo-provider salo-card mx-auto w-full overflow-hidden rounded-2xl border bg-card text-card-foreground md:col-span-2 md:max-w-xl">
+    <article className="salo-provider salo-card mx-auto w-full overflow-hidden rounded-2xl border bg-card text-card-foreground max-w-[calc(100vw-6.5rem)] md:col-span-2 md:max-w-xl">
       <div className="px-4 py-4 text-center sm:px-6">
         <img src={provider.logoUrl} alt={k("logoAlt")} className="mx-auto h-auto w-[90px] object-contain salo-logo" loading="lazy" />
         {profile

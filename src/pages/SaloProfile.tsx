@@ -45,7 +45,7 @@ export default function SaloProfile() {
             <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-snug">{t("salo.name")}</h1>
             <p className="mt-1 text-sm md:text-base salo-accent font-medium">{t("salo.service")}</p>
           </header>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pr-10 md:pr-0">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <SaloProvider profile />
           </div>
         </main>
