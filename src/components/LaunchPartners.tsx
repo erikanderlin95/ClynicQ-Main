@@ -9,11 +9,13 @@ import partnerTealC from "@/assets/partners/partner-teal-c.jpg?w=600&format=webp
 import partner123sg from "@/assets/partners/partner-123sg.jpg?w=600&format=webp&quality=90";
 import hovicare from "@/assets/partners/hovicare-logo.jpg";
 import newPartner from "@/assets/partners/launch-partner-new.jpg.asset.json";
+import saloLogo from "@/assets/home-healthcare/salo-logo-trimmed.jpg.asset.json";
 
 type PartnerLogo = { name: string; src: string; href?: string; size?: "small" | "large" };
 
 const firstRowLogos: PartnerLogo[] = [
   { name: "Hovi Care", src: hovicare, href: "https://hovicare.sg/elderly-care-services/home-care-services/?gad_source=1&gad_campaignid=23448463320&gbraid=0AAAAADJrQKbzI7c5qY_RBIgbo5sx6CxVZ&gclid=CjwKCAjw7p_UBhBlEiwAhpIs7-jRY2A8gzezdp9urdeC9pThYmHdAvvXzu80y6VfFjMnnQ45e31TeBoCgtAQAvD_BwE" },
+  { name: "SALO", src: saloLogo.url, href: "https://www.salo.sg/" },
   { name: "Everest Clinic", src: everest, size: "small" },
   { name: "Macquarie Chiropractic", src: macquarie },
   { name: "I-Health", src: ihealth, size: "large" },
@@ -104,8 +106,8 @@ export const LaunchPartners = () => {
             </a>
           </div>
 
-          {/* 5-logo row — PanHealth + Hovi Care + original first row */}
-          <div className="grid grid-cols-5 gap-x-3 gap-y-5 sm:gap-x-5 sm:gap-y-5 md:gap-x-6 md:gap-y-6 max-w-[420px] sm:max-w-[720px] md:max-w-[880px] mx-auto mt-3">
+          {/* First partner row — SALO beside Hovi Care */}
+          <div className="grid grid-cols-6 gap-x-2 gap-y-5 sm:gap-x-5 sm:gap-y-5 md:gap-x-6 md:gap-y-6 max-w-[420px] sm:max-w-[720px] md:max-w-[880px] mx-auto mt-3 [&_a]:max-w-full [&_img]:max-w-full">
             {firstRowLogos.map((logo) => (
               <LogoCell key={logo.name} logo={logo} />
             ))}
