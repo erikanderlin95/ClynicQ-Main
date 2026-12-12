@@ -2,6 +2,8 @@
 .salo-logo { background: hsl(var(--background)); }
 .salo-accent { color: hsl(var(--salo-accent)); }
 .salo-tag { background: hsl(var(--salo-soft)); color: hsl(var(--salo-accent)); }
+.salo-profile-link { color: hsl(var(--salo-accent)); text-decoration: none; }
+.salo-profile-link:hover { text-decoration: underline; }
 .salo-cta { background: hsl(var(--salo-highlight)); color: hsl(var(--foreground)); }
 .salo-cta:hover { background: hsl(var(--salo-highlight) / .9); color: hsl(var(--foreground)); }
 .salo-cta .salo-whatsapp { color: inherit; }

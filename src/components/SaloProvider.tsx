@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SALO, saloWhatsAppUrl } from "@/data/salo";
-import logo from "@/assets/home-healthcare/salo-logo.jpg.asset.json";
+import logo from "@/assets/home-healthcare/salo-logo-trimmed.jpg.asset.json";
 import "@/content/kidneyLifeTranslations";
 import "@/content/saloTranslations";
 import "./salo.css";
@@ -45,21 +45,21 @@ export function SaloProvider({ profile = false }: { profile?: boolean }) {
   };
 
   return (
-    <article className="salo-provider salo-card overflow-hidden rounded-lg border bg-card text-card-foreground md:col-span-2 md:max-w-xl">
-      <div className="p-3">
-        <div className="flex items-center gap-3">
-          <img src={logo.url} alt={t("salo.logoAlt")} className="h-14 w-14 md:h-16 md:w-16 shrink-0 object-contain salo-logo" loading="lazy" />
-          <div className="min-w-0">
-            {profile ? <h2 className="text-sm md:text-base font-semibold text-foreground leading-snug">{t("salo.name")}</h2> : <Link to={SALO.route} className="block text-sm md:text-base font-semibold text-foreground leading-snug hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={t("salo.details")}>{t("salo.name")}</Link>}
-            <p className="mt-0.5 text-xs leading-snug salo-accent">{t("salo.service")}</p>
-          </div>
-        </div>
-        <p className="mt-2 text-[13px] text-foreground leading-snug">{t("salo.summary")}</p>
-        <ul className="mt-2 flex flex-wrap gap-1.5">
-          {["tagPalliative", "tagNursing", "tagRespite"].map(key => <li key={key} className="salo-tag rounded px-2 py-1 text-[10px] leading-snug font-medium">{t(`salo.${key}`)}</li>)}
+    <article className="salo-provider salo-card mx-auto w-full max-w-[calc(100vw-6.5rem)] overflow-hidden rounded-2xl border bg-card text-card-foreground sm:max-w-md md:col-span-2">
+      <div className="px-4 py-5 text-center sm:px-6">
+        <img src={logo.url} alt={t("salo.logoAlt")} className="mx-auto h-auto w-[120px] object-contain salo-logo" loading="lazy" />
+        {profile
+          ? <h2 className="mt-3 text-[22px] font-bold text-foreground leading-snug">{t("salo.name")}</h2>
+          : <Link to={SALO.route} className="mt-3 block text-[22px] font-bold text-foreground leading-snug hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={t("salo.details")}>{t("salo.name")}</Link>}
+        <p className="mt-1 text-base font-medium leading-snug salo-accent">{t("salo.service")}</p>
+        <p className="mt-3 text-sm font-semibold leading-snug text-foreground">{t("salo.tagline")}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t("salo.summary")}</p>
+        <ul className="mt-3 flex flex-wrap justify-center gap-1.5">
+          {["tagPalliative", "tagNursing", "tagRespite"].map(key => <li key={key} className="salo-tag rounded-full px-2.5 py-1 text-[11px] leading-snug font-medium">{t(`salo.${key}`)}</li>)}
         </ul>
-        <p className="mt-2 text-[11px] leading-snug text-muted-foreground">{t("salo.cardDisclaimer")}</p>
-        <Button onClick={() => { reset(); setOpen(true); }} className="mt-2 w-full min-h-9 h-auto py-2 whitespace-normal text-sm leading-snug salo-cta font-semibold">
+        <p className="mt-3 text-xs leading-snug text-muted-foreground">{t("salo.cardDisclaimer")}</p>
+        {!profile && <Link to={SALO.route} className="salo-profile-link mt-2 inline-flex text-[13px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={t("salo.details")}>{t("salo.viewProfile")}</Link>}
+        <Button onClick={() => { reset(); setOpen(true); }} className="salo-cta mt-2.5 w-full min-h-10 h-auto py-2.5 whitespace-normal text-sm leading-snug font-semibold">
           <WhatsAppIcon className="salo-whatsapp h-4 w-4 shrink-0" />
           {t("salo.request")}
         </Button>

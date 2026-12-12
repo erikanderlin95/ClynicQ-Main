@@ -182,3 +182,9 @@
 - [x] Compact left-logo layout, un-underlined profile link, compassionate summary, subtle service tags and single muted disclaimer.
 - [x] Warm golden-yellow WhatsApp CTA, warm neutral border and soft shadow shared by the listing and profile.
 - [x] Verify phone/desktop and all four languages; retain existing intake, validation, navigation and WhatsApp destination.
+
+## SALO centred card presentation
+- [x] Centre the SALO card with equal margins, logo at top centre at 120px wide with the white border trimmed, and all content centre-aligned.
+- [x] Larger type: provider name 22px bold, specialisation 16px medium; reassuring tagline and summary; centred cream service tags; muted disclaimer.
+- [x] "View Provider Profile" link above the golden-yellow "Speak to SALO" button; existing intake and +65 8868 1573 handoff unchanged.
+- [x] Keep the card clear of the floating Explore button at every language and screen size.

@@ -14,8 +14,8 @@ export default function HomeHealthcareListing({ kind }: { kind: HomeHealthcareKi
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className={`container max-w-5xl ${kind === "care" ? "pl-4 pr-14" : "px-4"} md:px-6 py-4 md:py-8`}>
-        <header className="mb-5">
+      <main className="container max-w-5xl px-4 md:px-6 py-4 md:py-8">
+        <header className={`mb-5 ${kind === "care" ? "pr-10 md:pr-0" : ""}`}>
           <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-snug">{t(`homeHealth.${kind}.page`)}</h1>
           <p className="mt-1 text-sm md:text-base text-muted-foreground">{t(`homeHealth.${kind}.description`)}</p>
         </header>

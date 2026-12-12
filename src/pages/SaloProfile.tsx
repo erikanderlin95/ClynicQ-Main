@@ -40,16 +40,16 @@ export default function SaloProfile() {
       </Helmet>
       <div className="min-h-screen bg-background">
         <Navbar backTo="/home-care" />
-        <main className="salo-provider container max-w-5xl pl-4 pr-14 md:px-6 py-4 md:py-8">
-          <header className="mb-5">
+        <main className="salo-provider container max-w-5xl px-4 md:px-6 py-4 md:py-8">
+          <header className="mb-5 pr-10 md:pr-0">
             <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-snug">{t("salo.name")}</h1>
             <p className="mt-1 text-sm md:text-base salo-accent font-medium">{t("salo.service")}</p>
           </header>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <SaloProvider profile />
           </div>
-          <p className="mt-4 max-w-xl text-sm text-foreground leading-relaxed">{t("salo.description")}</p>
-          <section className="mt-5 max-w-xl" aria-labelledby="salo-services">
+          <p className="mt-4 max-w-xl pr-10 md:pr-0 text-sm text-foreground leading-relaxed">{t("salo.description")}</p>
+          <section className="mt-5 max-w-xl pr-10 md:pr-0" aria-labelledby="salo-services">
             <h2 id="salo-services" className="text-lg font-semibold text-foreground">{t("salo.services")}</h2>
             <dl className="mt-2 divide-y divide-border">
               {SALO.services.map(service => <div key={service} className="py-2"><dt className="text-sm font-semibold text-foreground">{t(`salo.${service}`)}</dt><dd className="mt-0.5 text-sm text-muted-foreground leading-snug">{t(`salo.${service}Desc`)}</dd></div>)}
