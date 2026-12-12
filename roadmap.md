@@ -188,3 +188,9 @@
 - [x] Larger type: provider name 22px bold, specialisation 16px medium; reassuring tagline and summary; centred cream service tags; muted disclaimer.
 - [x] "View Provider Profile" link above the golden-yellow "Speak to SALO" button; existing intake and +65 8868 1573 handoff unchanged.
 - [x] Keep the card clear of the floating Explore button at every language and screen size.
+
+## SALO card matched to Kidney Life Centre
+- [x] Match Kidney Life Centre's card width and side margins while keeping the SALO card and its content centred.
+- [x] Logo about 25% smaller, provider name unchanged, vertical spacing tightened, tagline line removed.
+- [x] Description replaced with the supplied sentence in all four languages; tags, disclaimer, profile link and Speak to SALO button retained.
+- [x] Verify phone/desktop and all four languages, enquiry handoff and profile navigation; Kidney Life Centre untouched.
