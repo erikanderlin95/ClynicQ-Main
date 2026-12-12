@@ -6,10 +6,13 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { HOME_HEALTHCARE_PROVIDERS, providerContacts, type HomeHealthcareKind } from "@/data/homeHealthcare";
 import "@/content/homeHealthcareTranslations";
 import { KidneyLifeHouseCall } from "@/components/KidneyLifeHouseCall";
-import { SaloProvider } from "@/components/SaloProvider";
+import { useState } from "react";
+import { NursingProviderCard } from "@/components/SaloProvider";
+import { nursingProvider } from "@/data/nursingProviders";
 
 export default function HomeHealthcareListing({ kind }: { kind: HomeHealthcareKind }) {
   const { t } = useLanguage();
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const Icon = kind === "doctor" ? Stethoscope : HeartHandshake;
   return (
     <div className="min-h-screen bg-background">
@@ -19,10 +22,11 @@ export default function HomeHealthcareListing({ kind }: { kind: HomeHealthcareKi
           <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-snug">{t(`homeHealth.${kind}.page`)}</h1>
           <p className="mt-1 text-sm md:text-base text-muted-foreground">{t(`homeHealth.${kind}.description`)}</p>
         </header>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${kind === "care" ? "pr-10 md:pr-0" : ""}`}>
           {HOME_HEALTHCARE_PROVIDERS[kind].map(provider => {
             if (provider.houseCallIntake) return <KidneyLifeHouseCall key={provider.id} />;
-            if (provider.id === "salo") return <SaloProvider key={provider.id} />;
+            const nursing = nursingProvider(provider.id);
+            if (nursing) return <NursingProviderCard key={provider.id} provider={nursing} expanded={expandedId === nursing.id} onToggle={() => setExpandedId(id => id === nursing.id ? null : nursing.id)} />;
             const contacts = providerContacts(provider);
             const fields = [
               ["homeHealth.services", provider.serviceKeys?.map(key => t(key)).join(" · ")],

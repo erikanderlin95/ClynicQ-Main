@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { toast } from "sonner";
@@ -9,8 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { SALO, saloWhatsAppUrl } from "@/data/salo";
-import logo from "@/assets/home-healthcare/salo-logo-trimmed.jpg.asset.json";
+import { nursingProvider, type NursingProvider } from "@/data/nursingProviders";
 import "@/content/kidneyLifeTranslations";
 import "@/content/saloTranslations";
 import "./salo.css";
@@ -18,15 +19,19 @@ import "./salo.css";
 const validMobile = (m: string) => /^\+?[0-9]{8,15}$/.test(m.trim().replace(/[\s-]/g, ""));
 
 // Mirrors the Book Appointment intake; nothing is stored — details only prefill the WhatsApp message.
-export function SaloProvider({ profile = false }: { profile?: boolean }) {
+interface CardProps { provider: NursingProvider; profile?: boolean; expanded?: boolean; onToggle?: () => void; }
+
+export function NursingProviderCard({ provider, profile = false, expanded = false, onToggle }: CardProps) {
   const { t } = useLanguage();
+  const k = (field: string) => t(`${provider.keyPrefix}.${field}`);
+  const panelId = `${provider.id}-services`;
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
   const [notes, setNotes] = useState("");
   const [agree, setAgree] = useState(false);
   const [consent, setConsent] = useState(false);
-  const waUrl = saloWhatsAppUrl(name, mobile, notes);
+  const waUrl = provider.whatsAppUrl(name, mobile, notes);
 
   const reset = () => { setName(""); setMobile(""); setNotes(""); setAgree(false); setConsent(false); };
   const submit = () => {
@@ -47,28 +52,50 @@ export function SaloProvider({ profile = false }: { profile?: boolean }) {
   return (
     <article className="salo-provider salo-card mx-auto w-full overflow-hidden rounded-2xl border bg-card text-card-foreground md:col-span-2 md:max-w-xl">
       <div className="px-4 py-4 text-center sm:px-6">
-        <img src={logo.url} alt={t("salo.logoAlt")} className="mx-auto h-auto w-[90px] object-contain salo-logo" loading="lazy" />
+        <img src={provider.logoUrl} alt={k("logoAlt")} className="mx-auto h-auto w-[90px] object-contain salo-logo" loading="lazy" />
         {profile
-          ? <h2 className="mt-2 text-[22px] font-bold text-foreground leading-snug">{t("salo.name")}</h2>
-          : <Link to={SALO.route} className="mt-2 block text-[22px] font-bold text-foreground leading-snug hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={t("salo.details")}>{t("salo.name")}</Link>}
-        <p className="mt-0.5 text-base font-medium leading-snug salo-accent">{t("salo.service")}</p>
-        <p className="mt-2 text-sm leading-snug text-muted-foreground">{t("salo.summary")}</p>
+          ? <h2 className="mt-2 text-[22px] font-bold text-foreground leading-snug">{k("name")}</h2>
+          : <Link to={provider.route} className="mt-2 block text-[22px] font-bold text-foreground leading-snug hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={k("details")}>{k("name")}</Link>}
+        <p className="mt-0.5 text-base font-medium leading-snug salo-accent">{k("service")}</p>
+        <p className="mt-2 text-sm leading-snug text-muted-foreground">{k("summary")}</p>
         <ul className="mt-2 flex flex-wrap justify-center gap-1.5">
-          {["tagPalliative", "tagNursing", "tagRespite"].map(key => <li key={key} className="salo-tag rounded-full px-2.5 py-0.5 text-[11px] leading-snug font-medium">{t(`salo.${key}`)}</li>)}
+          {provider.tags.map(key => <li key={key} className="salo-tag rounded-full px-2.5 py-0.5 text-[11px] leading-snug font-medium">{k(key)}</li>)}
         </ul>
-        <p className="mt-2 text-xs leading-snug text-muted-foreground">{t("salo.cardDisclaimer")}</p>
-        {!profile && <Link to={SALO.route} className="salo-profile-link mt-1.5 inline-flex text-[13px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={t("salo.details")}>{t("salo.viewProfile")}</Link>}
+        {profile ? <p className="mt-2 text-xs leading-snug text-muted-foreground">{k("cardDisclaimer")}</p> : (
+          <>
+            <button type="button" onClick={onToggle} aria-expanded={expanded} aria-controls={panelId} className="salo-profile-link mt-2 inline-flex items-center gap-1 text-[13px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              {t(expanded ? "nursing.hideServices" : "nursing.viewServices")}
+              <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
+            </button>
+            <div id={panelId} className={`grid text-left transition-[grid-template-rows,opacity] duration-300 ease-out ${expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`} {...(!expanded ? { inert: "" } : {})}>
+              <div className="min-h-0 overflow-hidden">
+                <Accordion type="single" collapsible className="mt-2 rounded-xl border salo-services">
+                  {provider.services.map(({ id, icon: Icon }) => (
+                    <AccordionItem key={id} value={id} className="last:border-b-0">
+                      <AccordionTrigger className="gap-2 px-3 py-2.5 text-sm font-semibold text-foreground hover:no-underline">
+                        <span className="flex min-w-0 flex-1 items-center gap-2"><span className="salo-tag flex h-7 w-7 shrink-0 items-center justify-center rounded-full"><Icon className="h-3.5 w-3.5" aria-hidden="true" /></span><span className="text-left leading-snug">{k(id)}</span></span>
+                      </AccordionTrigger>
+                      <AccordionContent className="px-3 pb-2.5 pl-12 text-[13px] leading-snug text-muted-foreground">{k(`${id}Desc`)}</AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+                <a href={provider.website} target="_blank" rel="noopener noreferrer" className="mt-2 block text-center text-[13px] font-medium underline salo-accent">{k("website")}</a>
+              </div>
+            </div>
+            <p className="mt-2 text-xs leading-snug text-muted-foreground">{k("cardDisclaimer")}</p>
+          </>
+        )}
         <Button onClick={() => { reset(); setOpen(true); }} className="salo-cta mt-2 w-full min-h-9 h-auto py-2 whitespace-normal text-sm leading-snug font-semibold">
           <WhatsAppIcon className="salo-whatsapp h-4 w-4 shrink-0" />
-          {t("salo.request")}
+          {k("request")}
         </Button>
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="salo-provider max-w-sm max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-base">{t("salo.formTitle")}</DialogTitle>
-            <DialogDescription className="text-xs">{t("salo.formDesc")}</DialogDescription>
+            <DialogTitle className="text-base">{k("formTitle")}</DialogTitle>
+            <DialogDescription className="text-xs">{k("formDesc")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div>
@@ -87,7 +114,7 @@ export function SaloProvider({ profile = false }: { profile?: boolean }) {
             <div className="p-2.5 rounded-md bg-muted/50 border border-border/40 space-y-1.5">
               <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">{t("kidneyLife.note")}</p>
               <ul className="space-y-1 text-[11px] text-muted-foreground list-disc pl-3.5">
-                {[1, 2, 3, 4].map(i => <li key={i}>{t(`salo.note${i}`)}</li>)}
+                {[1, 2, 3, 4].map(i => <li key={i}>{k(`note${i}`)}</li>)}
               </ul>
             </div>
             <div className="flex items-start gap-2">
@@ -98,7 +125,7 @@ export function SaloProvider({ profile = false }: { profile?: boolean }) {
               <div className="flex items-start gap-2">
                 <Checkbox id="salo-consent" checked={consent} onCheckedChange={c => setConsent(c === true)} className="mt-0.5" />
                 <Label htmlFor="salo-consent" className="text-[11px] font-medium cursor-pointer leading-tight">
-                  {t("salo.consent")}{" "}<a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline text-primary">{t("kidneyLife.privacy")}</a>.
+                  {k("consent")}{" "}<a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline text-primary">{t("kidneyLife.privacy")}</a>.
                 </Label>
               </div>
               <p className="text-[10px] text-muted-foreground leading-tight">{t("kidneyLife.emergency")}</p>
@@ -112,4 +139,9 @@ export function SaloProvider({ profile = false }: { profile?: boolean }) {
       </Dialog>
     </article>
   );
+}
+
+/** SALO's profile block; listings render NursingProviderCard from NURSING_PROVIDERS. */
+export function SaloProvider({ profile = false }: { profile?: boolean }) {
+  return <NursingProviderCard provider={nursingProvider("salo")!} profile={profile} />;
 }

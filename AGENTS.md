@@ -20,3 +20,4 @@
 - The homepage counter is never hidden and renders instantly from the mock figure until the live aggregate responds (user decision; the mock also shows on the published site until the endpoint is connected).
 - Community care categories use the frontend-only communityCare config; active entries reuse existing care URLs and locked entries have no destination, preserving provider pages without backend dependencies.
 - The community page renders no floating Explore sidebar tab; the header back arrow on /wellness-talks goes to the home page, while senior-care URL aliases return to /wellness-talks.
+- Nursing provider cards render from NURSING_PROVIDERS config through NursingProviderCard, with the listing owning a single expanded-provider id; new providers add config and translations only.
