@@ -6,6 +6,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { HOME_HEALTHCARE_PROVIDERS, providerContacts, type HomeHealthcareKind } from "@/data/homeHealthcare";
 import "@/content/homeHealthcareTranslations";
 import { KidneyLifeHouseCall } from "@/components/KidneyLifeHouseCall";
+import { SaloProvider } from "@/components/SaloProvider";
 
 export default function HomeHealthcareListing({ kind }: { kind: HomeHealthcareKind }) {
   const { t } = useLanguage();
@@ -13,7 +14,7 @@ export default function HomeHealthcareListing({ kind }: { kind: HomeHealthcareKi
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="container max-w-5xl px-4 md:px-6 py-4 md:py-8">
+      <main className={`container max-w-5xl ${kind === "care" ? "pl-4 pr-14" : "px-4"} md:px-6 py-4 md:py-8`}>
         <header className="mb-5">
           <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-snug">{t(`homeHealth.${kind}.page`)}</h1>
           <p className="mt-1 text-sm md:text-base text-muted-foreground">{t(`homeHealth.${kind}.description`)}</p>
@@ -21,6 +22,7 @@ export default function HomeHealthcareListing({ kind }: { kind: HomeHealthcareKi
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {HOME_HEALTHCARE_PROVIDERS[kind].map(provider => {
             if (provider.houseCallIntake) return <KidneyLifeHouseCall key={provider.id} />;
+            if (provider.id === "salo") return <SaloProvider key={provider.id} />;
             const contacts = providerContacts(provider);
             const fields = [
               ["homeHealth.services", provider.serviceKeys?.map(key => t(key)).join(" · ")],

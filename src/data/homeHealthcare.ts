@@ -12,6 +12,7 @@ export interface HomeHealthcareProvider {
   whatsapp?: string;
   /** Uses the Book Appointment-style intake that hands off to WhatsApp. */
   houseCallIntake?: boolean;
+  profileUrl?: string;
 }
 
 // Kidney Life Centre business WhatsApp confirmed by the project owner; used after intake completion.
@@ -35,13 +36,13 @@ export const HOME_HEALTHCARE_ROUTES: Record<HomeHealthcareKind, string> = {
 
 export const HOME_HEALTHCARE_ENABLED: Record<HomeHealthcareKind, boolean> = {
   doctor: true,
-  care: false,
+  care: true,
 };
 
 // Add verified provider records and their localized details here; never invent missing information.
 export const HOME_HEALTHCARE_PROVIDERS: Record<HomeHealthcareKind, HomeHealthcareProvider[]> = {
   doctor: [{ id: "kidney-life-centre", nameKey: "kidneyLife.clinic", houseCallIntake: true }],
-  care: [{ id: "care-placeholder", nameKey: "homeHealth.care.provider", placeholder: true }],
+  care: [{ id: "salo", nameKey: "salo.name", profileUrl: "/home-care/salo", whatsapp: "+6588681573" }],
 };
 
 export function providerContacts(provider: HomeHealthcareProvider) {

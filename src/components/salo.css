@@ -1,0 +1,6 @@
+.salo-card { border-color: hsl(var(--salo-accent) / .3); }
+.salo-logo { background: hsl(var(--background)); }
+.salo-accent { color: hsl(var(--salo-accent)); }
+.salo-note { border-color: hsl(var(--salo-accent) / .25); background: hsl(var(--salo-soft)); }
+.salo-cta { background: hsl(var(--salo-highlight)); color: hsl(var(--salo-accent)); }
+.salo-cta:hover { background: hsl(var(--salo-highlight) / .9); color: hsl(var(--salo-accent)); }

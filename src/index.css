@@ -47,6 +47,9 @@ All colors MUST be HSL.
     --kidney: 345 71% 25%;
     --kidney-foreground: 0 0% 100%;
     --kidney-soft: 345 60% 96%;
+    --salo-accent: 180 93% 17%;
+    --salo-highlight: 63 94% 50%;
+    --salo-soft: 180 35% 96%;
 
     --radius: 0.75rem;
     
@@ -117,6 +120,8 @@ All colors MUST be HSL.
     --kidney: 345 55% 45%;
     --kidney-foreground: 0 0% 100%;
     --kidney-soft: 345 30% 15%;
+    --salo-accent: 180 55% 75%;
+    --salo-soft: 180 30% 15%;
 
     --destructive: 0 62.8% 50%;
     --destructive-foreground: 0 0% 100%;

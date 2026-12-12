@@ -1,8 +1,8 @@
 import { test, expect } from "bun:test";
 import { HOME_HEALTHCARE_ROUTES, HOME_HEALTHCARE_ENABLED, HOME_HEALTHCARE_PROVIDERS, KIDNEY_LIFE_WHATSAPP, providerContacts, houseCallWhatsAppUrl } from "../data/homeHealthcare.ts";
 
-test("only Home Nursing and Care is locked while doctor access remains enabled", () => {
-  expect(HOME_HEALTHCARE_ENABLED.care).toBe(false);
+test("Home Nursing and Care is available with SALO while doctor access remains enabled", () => {
+  expect(HOME_HEALTHCARE_ENABLED.care).toBe(true);
   expect(HOME_HEALTHCARE_ENABLED.doctor).toBe(true);
 });
 
@@ -10,14 +10,14 @@ test("home healthcare categories have separate requested listing URLs", () => {
   expect(HOME_HEALTHCARE_ROUTES.doctor).toBe("/house-call-doctors");
   expect(HOME_HEALTHCARE_ROUTES.care).toBe("/home-care");
 });
-test("unconfirmed providers are explicitly placeholders without invented contact details", () => {
-  for (const kind of ["care"]) {
-    expect(HOME_HEALTHCARE_PROVIDERS[kind]).toHaveLength(1);
-    const provider = HOME_HEALTHCARE_PROVIDERS[kind][0];
-    expect(provider.placeholder).toBe(true);
-    expect(provider.feesKey).toBeUndefined();
-    expect(providerContacts(provider)).toEqual([]);
-  }
+test("SALO is listed only under Home Nursing and Care with its dedicated profile", () => {
+  expect(HOME_HEALTHCARE_PROVIDERS.care).toHaveLength(1);
+  expect(HOME_HEALTHCARE_PROVIDERS.care[0].id).toBe("salo");
+  expect(HOME_HEALTHCARE_PROVIDERS.care[0].profileUrl).toBe("/home-care/salo");
+  expect(HOME_HEALTHCARE_PROVIDERS.doctor.some(p => p.id === "salo")).toBe(false);
+});
+test("placeholders never offer contact actions", () => {
+  expect(providerContacts({ id: "placeholder", nameKey: "pending", placeholder: true, whatsapp: "+6588681573" })).toEqual([]);
 });
 test("provider records accommodate booking, call and WhatsApp options", () => {
   expect(providerContacts({id:"verified",nameKey:"verified.name",bookingUrl:"https://example.com/book",phone:"+6591234567",whatsapp:"91234567"})).toEqual([

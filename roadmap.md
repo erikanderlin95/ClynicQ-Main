@@ -170,3 +170,10 @@
 ## House-call section shows for every clinic category
 - [x] Render "Need a Doctor or Care at Home?" below the clinic listing for all categories, not only "All"
 - [x] Verify in preview after clicking Dental and TCM chips on phone and desktop
+
+## SALO home nursing provider
+- [x] Add SALO under existing Home Nursing & Care and enable access without renaming the category.
+- [x] Match the Kidney Life Centre card, profile navigation and intake layout without editing its component or functionality.
+- [x] Add official service information, supplied logo and SALO accents to its dedicated profile.
+- [x] Forward completed intake details directly to WhatsApp +65 8868 1573 without storing patient data.
+- [x] Add public profile search metadata and sitemap entry; verify phone/desktop enquiry and navigation.

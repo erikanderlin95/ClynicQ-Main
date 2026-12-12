@@ -27,9 +27,10 @@ import clynicqLogoAsset from "@/assets/clynicq-logo.jpg.asset.json";
 
 interface NavbarProps {
   onRestartTour?: () => void;
+  backTo?: string;
 }
 
-export const Navbar = ({ onRestartTour }: NavbarProps = {}) => {
+export const Navbar = ({ onRestartTour, backTo }: NavbarProps = {}) => {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -39,6 +40,10 @@ export const Navbar = ({ onRestartTour }: NavbarProps = {}) => {
 
   const showBack = location.pathname !== "/";
   const handleBack = () => {
+    if (backTo) {
+      navigate(backTo);
+      return;
+    }
     if (location.pathname === "/senior-day-care" || location.pathname === "/hovi-care") {
       navigate("/wellness-talks");
       return;
