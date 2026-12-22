@@ -4,7 +4,7 @@ import AfterlifeCard from "@/components/AfterlifeCard";
 import AfterlifeBroCard from "@/components/AfterlifeBroCard";
 import { Sparkles } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import drKhwajaAsif from "@/assets/dr-khwaja-asif.jpg.asset.json";
+import { CCOD_DOCTOR } from "@/data/ccod";
 
 
 const AfterlifeServicesPage = () => {
@@ -53,43 +53,30 @@ const AfterlifeServicesPage = () => {
         </div>
       </section>
 
-      {/* 24/7 CCOD Doctor — above provider cards */}
+      {/* CCOD Doctor — above provider cards */}
       <section className="py-3 px-4">
         <div className="max-w-[380px] mx-auto w-full">
           <div className="rounded-lg border border-[#E8DDF0] bg-white/90 shadow-[0_4px_20px_rgba(45,27,78,0.06)] p-4 overflow-hidden">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F0E6F8] text-[#7A6093] text-[11px] font-semibold">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#25D366]/70 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#25D366]" />
-                </span>
-                24/7
-              </span>
-              <h2 className="text-[17px] font-bold text-[#2D1B4E]">👨‍⚕️ {t("afterlife.ccod.title")}</h2>
-            </div>
+            <h2 className="mb-3 text-[17px] font-bold text-[#2D1B4E]">{t("afterlife.ccod.title")}</h2>
 
             <p className="text-[13px] text-[#7A6B8A] leading-snug mb-4">
               {t("afterlife.ccod.desc")}
             </p>
 
             <div className="flex items-center gap-2">
-              <div className="w-14 h-14 rounded-xl overflow-hidden ring-2 ring-[#E8DDF0] shrink-0 bg-[#F5EEF8]">
-                <img
-                  src={drKhwajaAsif.url}
-                  alt={t("afterlife.ccod.doctorName")}
-                  className="w-full h-full object-cover"
-                />
+              <div className="flex w-14 h-14 items-center justify-center rounded-xl overflow-hidden ring-2 ring-[#E8DDF0] shrink-0 bg-[#F5EEF8]">
+                <span className="text-3xl leading-none" aria-hidden="true">👨‍⚕️</span>
               </div>
               <div className="min-w-0">
                 <p className="text-[15px] font-semibold text-[#2D1B4E] truncate">
-                  {t("afterlife.ccod.doctorName")}
+                  {t(CCOD_DOCTOR.nameKey)}
                 </p>
                 <p className="text-[13px] text-[#8A7A9A] truncate">
-                  {t("afterlife.ccod.clinicName")}
+                  {t(CCOD_DOCTOR.clinicKey)}
                 </p>
               </div>
               <a
-                href="https://wa.me/6597713608"
+                href={CCOD_DOCTOR.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t("afterlife.ccod.whatsappAria")}

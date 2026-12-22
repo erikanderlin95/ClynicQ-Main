@@ -24,6 +24,7 @@ export interface HouseCallProvider extends HomeHealthcareProvider {
   imageUrl: string;
   imageAltKey: string;
   imageStyle: "logo" | "photo";
+  theme: "turquoise" | "kidney";
   showName?: boolean;
   disclaimerKey: string;
   enrolmentKey?: string;
@@ -45,6 +46,7 @@ export const HOUSE_CALL_PROVIDERS: HouseCallProvider[] = [
     imageUrl: mobileDoctorPhoto.url,
     imageAltKey: "mobileDoctor.photoAlt",
     imageStyle: "photo",
+    theme: "turquoise",
     showName: true,
     disclaimerKey: "mobileDoctor.disclaimer",
     consentKey: "mobileDoctor.consent",
@@ -60,6 +62,7 @@ export const HOUSE_CALL_PROVIDERS: HouseCallProvider[] = [
     imageUrl: kidneyLifeLogo.url,
     imageAltKey: "kidneyLife.logoAlt",
     imageStyle: "logo",
+    theme: "kidney",
     disclaimerKey: "kidneyLife.disclaimer",
     enrolmentKey: "kidneyLife.enrolment",
     consentKey: "kidneyLife.consent",

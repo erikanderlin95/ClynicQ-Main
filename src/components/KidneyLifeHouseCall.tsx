@@ -25,6 +25,9 @@ export function HouseCallProviderCard({ provider }: { provider: HouseCallProvide
   const [consent, setConsent] = useState(false);
   const waUrl = houseCallWhatsAppUrl(provider.whatsapp, name, notes);
   const fieldId = (field: string) => `${provider.id}-${field}`;
+  const turquoise = provider.theme === "turquoise";
+  const iconColour = turquoise ? "text-primary" : "text-home-kidney";
+  const buttonColour = turquoise ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-home-kidney text-home-kidney-foreground hover:bg-home-kidney/90";
 
   const reset = () => { setName(""); setMobile(""); setNotes(""); setAgree(false); setConsent(false); };
   const submit = () => {
@@ -43,20 +46,20 @@ export function HouseCallProviderCard({ provider }: { provider: HouseCallProvide
   };
 
   return (
-    <article className="mx-auto flex min-h-[446px] w-full max-w-[calc(100vw-6.5rem)] flex-col overflow-hidden rounded-2xl border border-home-kidney/30 bg-card text-card-foreground md:col-span-2 md:max-w-xl">
-      <img src={provider.imageUrl} alt={t(provider.imageAltKey)} className={`h-28 w-full object-contain px-2 py-0 ${provider.imageStyle === "logo" ? "bg-home-kidney" : "bg-muted"}`} loading="lazy" />
+    <article className={`mx-auto flex w-full max-w-[calc(100vw-6.5rem)] flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground md:col-span-2 md:max-w-xl ${turquoise ? "border-primary/30" : "border-home-kidney/30"}`}>
+      <img src={provider.imageUrl} alt={t(provider.imageAltKey)} className={`h-28 w-full object-contain px-2 py-0 ${provider.imageStyle === "logo" ? "bg-home-kidney" : turquoise ? "bg-primary/5" : "bg-muted"}`} loading="lazy" />
       <div className="flex flex-1 flex-col p-4 sm:px-6">
         {provider.showName && <h2 className="mb-2 text-center text-[20px] font-bold leading-snug text-foreground">{t(provider.nameKey)}</h2>}
         <ul className="space-y-0.5 text-[13px] leading-snug text-foreground">
-          {provider.serviceKeys?.map(key => <li key={key} className="flex gap-2"><Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-home-kidney" aria-hidden="true" />{t(key)}</li>)}
-          <li className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-home-kidney" aria-hidden="true" />{t(provider.coverageKey!)}</li>
-          <li className="flex gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-home-kidney" aria-hidden="true" />{t(provider.hoursKey!)}</li>
+          {provider.serviceKeys?.map(key => <li key={key} className="flex gap-2"><Stethoscope className={`mt-0.5 h-4 w-4 shrink-0 ${iconColour}`} aria-hidden="true" />{t(key)}</li>)}
+          <li className="flex gap-2"><MapPin className={`mt-0.5 h-4 w-4 shrink-0 ${iconColour}`} aria-hidden="true" />{t(provider.coverageKey!)}</li>
+          <li className="flex gap-2"><Clock className={`mt-0.5 h-4 w-4 shrink-0 ${iconColour}`} aria-hidden="true" />{t(provider.hoursKey!)}</li>
         </ul>
-        <div className="mb-2 mt-2 rounded-lg border border-home-kidney/25 bg-home-kidney-soft p-2 text-[11px] leading-snug text-foreground">
-          <p className="flex gap-1.5"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-home-kidney" aria-hidden="true" /><span>{t(provider.disclaimerKey)}</span></p>
+        <div className={`mt-2 rounded-lg border p-2 text-[11px] leading-snug text-foreground ${turquoise ? "border-primary/25 bg-primary/5" : "border-home-kidney/25 bg-home-kidney-soft"}`}>
+          <p className="flex gap-1.5"><Info className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${iconColour}`} aria-hidden="true" /><span>{t(provider.disclaimerKey)}</span></p>
           {provider.enrolmentKey && <p className="mt-1 pl-5 text-muted-foreground">{t(provider.enrolmentKey)}</p>}
         </div>
-        <Button onClick={() => { reset(); setOpen(true); }} className="mt-auto h-9 w-full bg-home-kidney font-semibold text-home-kidney-foreground hover:bg-home-kidney/90">
+        <Button onClick={() => { reset(); setOpen(true); }} className={`mt-2 h-9 w-full font-semibold ${buttonColour}`}>
           {t("kidneyLife.request")}
         </Button>
       </div>
@@ -103,7 +106,7 @@ export function HouseCallProviderCard({ provider }: { provider: HouseCallProvide
           </div>
           <DialogFooter className="gap-2 pt-1">
             <Button variant="outline" size="sm" onClick={() => setOpen(false)}>{t("kidneyLife.cancel")}</Button>
-            <Button size="sm" onClick={submit} disabled={!agree || !consent} className="bg-home-kidney font-bold text-home-kidney-foreground hover:bg-home-kidney/90">{t("kidneyLife.continue")}</Button>
+            <Button size="sm" onClick={submit} disabled={!agree || !consent} className={`font-bold ${buttonColour}`}>{t("kidneyLife.continue")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -22,7 +22,7 @@ export default function HomeHealthcareListing({ kind }: { kind: HomeHealthcareKi
           <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-snug">{t(`homeHealth.${kind}.page`)}</h1>
           <p className="mt-1 text-sm md:text-base text-muted-foreground">{t(`homeHealth.${kind}.description`)}</p>
         </header>
-        <div className="grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {HOME_HEALTHCARE_PROVIDERS[kind].map(provider => {
             const houseCall = houseCallProvider(provider.id);
             if (houseCall) return <HouseCallProviderCard key={houseCall.id} provider={houseCall} />;

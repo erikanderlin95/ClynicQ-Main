@@ -1,9 +1,19 @@
 # ClynicQ roadmap
 
+## Compact house-call cards and turquoise Mobile Doctor theme
+- [x] Remove excess internal whitespace and close the vertical gaps on both house-call cards while retaining their centred width.
+- [x] Change only The Mobile Doctor card above Kidney Life to the app's turquoise theme; keep Kidney Life's existing branding.
+- [x] Verify phone/desktop layouts, translations and both WhatsApp handoffs after the spacing and colour changes.
+
+## CCOD doctor replacement
+- [x] Replace the CCOD provider with Dr Chua Boon Ling of Family GP Medical Clinic and a doctor emoji.
+- [x] Point CCOD WhatsApp enquiries to +65 9876 4520 and verify the link.
+- [x] Remove CCOD 24/7 wording from the page and sidebar in all four languages without changing emergency SOS wording.
+
 ## The Mobile Doctor house-call provider
 - [x] Add The Mobile Doctor above Kidney Life with the supplied photo, 09:00–midnight hours and islandwide coverage in four languages.
 - [x] Reuse the completed house-call intake and forward requests to WhatsApp +65 9876 4520 without storing patient data.
-- [x] Match both house-call cards to SALO's compact width, height and spacing; verify phone/desktop layout and the floating Explore tab.
+- [x] Match both house-call cards to SALO's centred width; verify phone/desktop layout and the floating Explore tab.
 
 ## House-call notes forwarded to WhatsApp
 - [x] Include the intake form's notes in the WhatsApp message when filled in; leave the message name-only when notes are blank.
