@@ -1,3 +1,6 @@
+import kidneyLifeLogo from "@/assets/home-healthcare/kidney-life-logo.jpg.asset.json";
+import mobileDoctorPhoto from "@/assets/home-healthcare/the-mobile-doctor.jpg.asset.json";
+
 export type HomeHealthcareKind = "doctor" | "care";
 export interface HomeHealthcareProvider {
   id: string;
@@ -15,8 +18,55 @@ export interface HomeHealthcareProvider {
   profileUrl?: string;
 }
 
-// Kidney Life Centre business WhatsApp confirmed by the project owner; used after intake completion.
+export interface HouseCallProvider extends HomeHealthcareProvider {
+  houseCallIntake: true;
+  whatsapp: string;
+  imageUrl: string;
+  imageAltKey: string;
+  imageStyle: "logo" | "photo";
+  showName?: boolean;
+  disclaimerKey: string;
+  enrolmentKey?: string;
+  consentKey: string;
+}
+
+// Business WhatsApp destinations confirmed by the project owner; used only after intake completion.
 export const KIDNEY_LIFE_WHATSAPP = "+6589098062";
+export const MOBILE_DOCTOR_WHATSAPP = "+6598764520";
+
+export const HOUSE_CALL_PROVIDERS: HouseCallProvider[] = [
+  {
+    id: "the-mobile-doctor",
+    nameKey: "mobileDoctor.name",
+    coverageKey: "mobileDoctor.coverage",
+    hoursKey: "mobileDoctor.availability",
+    houseCallIntake: true,
+    whatsapp: MOBILE_DOCTOR_WHATSAPP,
+    imageUrl: mobileDoctorPhoto.url,
+    imageAltKey: "mobileDoctor.photoAlt",
+    imageStyle: "photo",
+    showName: true,
+    disclaimerKey: "mobileDoctor.disclaimer",
+    consentKey: "mobileDoctor.consent",
+  },
+  {
+    id: "kidney-life-centre",
+    nameKey: "kidneyLife.clinic",
+    serviceKeys: ["kidneyLife.service"],
+    coverageKey: "kidneyLife.coverage",
+    hoursKey: "kidneyLife.availability",
+    houseCallIntake: true,
+    whatsapp: KIDNEY_LIFE_WHATSAPP,
+    imageUrl: kidneyLifeLogo.url,
+    imageAltKey: "kidneyLife.logoAlt",
+    imageStyle: "logo",
+    disclaimerKey: "kidneyLife.disclaimer",
+    enrolmentKey: "kidneyLife.enrolment",
+    consentKey: "kidneyLife.consent",
+  },
+];
+
+export const houseCallProvider = (id: string) => HOUSE_CALL_PROVIDERS.find(provider => provider.id === id);
 
 export function houseCallWhatsAppUrl(number: string, patientName: string, notes = "") {
   if (!/^\+?[0-9]{8,15}$/.test(number)) return null;
@@ -41,7 +91,7 @@ export const HOME_HEALTHCARE_ENABLED: Record<HomeHealthcareKind, boolean> = {
 
 // Add verified provider records and their localized details here; never invent missing information.
 export const HOME_HEALTHCARE_PROVIDERS: Record<HomeHealthcareKind, HomeHealthcareProvider[]> = {
-  doctor: [{ id: "kidney-life-centre", nameKey: "kidneyLife.clinic", houseCallIntake: true }],
+  doctor: HOUSE_CALL_PROVIDERS,
   care: [{ id: "salo", nameKey: "salo.name", profileUrl: "/home-care/salo", whatsapp: "+6588681573" }],
 };
 

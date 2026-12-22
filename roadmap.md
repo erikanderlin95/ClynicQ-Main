@@ -1,5 +1,10 @@
 # ClynicQ roadmap
 
+## The Mobile Doctor house-call provider
+- [x] Add The Mobile Doctor above Kidney Life with the supplied photo, 09:00–midnight hours and islandwide coverage in four languages.
+- [x] Reuse the completed house-call intake and forward requests to WhatsApp +65 9876 4520 without storing patient data.
+- [x] Match both house-call cards to SALO's compact width, height and spacing; verify phone/desktop layout and the floating Explore tab.
+
 ## House-call notes forwarded to WhatsApp
 - [x] Include the intake form's notes in the WhatsApp message when filled in; leave the message name-only when notes are blank.
 

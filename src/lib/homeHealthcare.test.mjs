@@ -1,5 +1,5 @@
 import { test, expect } from "bun:test";
-import { HOME_HEALTHCARE_ROUTES, HOME_HEALTHCARE_ENABLED, HOME_HEALTHCARE_PROVIDERS, KIDNEY_LIFE_WHATSAPP, providerContacts, houseCallWhatsAppUrl } from "../data/homeHealthcare.ts";
+import { HOME_HEALTHCARE_ROUTES, HOME_HEALTHCARE_ENABLED, HOME_HEALTHCARE_PROVIDERS, KIDNEY_LIFE_WHATSAPP, MOBILE_DOCTOR_WHATSAPP, providerContacts, houseCallWhatsAppUrl } from "../data/homeHealthcare.ts";
 
 test("Home Nursing and Care is available with SALO while doctor access remains enabled", () => {
   expect(HOME_HEALTHCARE_ENABLED.care).toBe(true);
@@ -29,9 +29,9 @@ test("provider records accommodate booking, call and WhatsApp options", () => {
 test("phone options reject numbers outside the required format", () => {
   expect(providerContacts({id:"invalid",nameKey:"invalid.name",phone:"123",whatsapp:"9123 abc"})).toEqual([]);
 });
-test("Kidney Life Centre is the house-call doctor and uses the intake form", () => {
-  expect(HOME_HEALTHCARE_PROVIDERS.doctor[0].id).toBe("kidney-life-centre");
-  expect(HOME_HEALTHCARE_PROVIDERS.doctor[0].houseCallIntake).toBe(true);
+test("The Mobile Doctor appears above Kidney Life and both use the intake form", () => {
+  expect(HOME_HEALTHCARE_PROVIDERS.doctor.map(provider => provider.id)).toEqual(["the-mobile-doctor", "kidney-life-centre"]);
+  expect(HOME_HEALTHCARE_PROVIDERS.doctor.every(provider => provider.houseCallIntake)).toBe(true);
 });
 test("house-call WhatsApp message carries the name and forwards notes when given", () => {
   expect(houseCallWhatsAppUrl("91234567", " Tan Ah Kow ")).toBe("https://wa.me/6591234567?text=" + encodeURIComponent("Hi, I'd like to request a house call.\nName: Tan Ah Kow"));
@@ -43,4 +43,11 @@ test("completed Kidney Life intake hands off to the confirmed Singapore WhatsApp
   const url = new URL(houseCallWhatsAppUrl(KIDNEY_LIFE_WHATSAPP, " Test Patient ", " Prefers morning visits"));
   expect(url.origin + url.pathname).toBe("https://wa.me/6589098062");
   expect(url.searchParams.get("text")).toBe("Hi, I'd like to request a house call.\nName: Test Patient\nNotes: Prefers morning visits");
+});
+test("completed Mobile Doctor intake hands off only to the confirmed Singapore WhatsApp number", () => {
+  const provider = HOME_HEALTHCARE_PROVIDERS.doctor[0];
+  const url = new URL(houseCallWhatsAppUrl(provider.whatsapp, " Test Patient ", " Prefers evening visits"));
+  expect(MOBILE_DOCTOR_WHATSAPP).toBe("+6598764520");
+  expect(url.origin + url.pathname).toBe("https://wa.me/6598764520");
+  expect(url.searchParams.get("text")).toBe("Hi, I'd like to request a house call.\nName: Test Patient\nNotes: Prefers evening visits");
 });
