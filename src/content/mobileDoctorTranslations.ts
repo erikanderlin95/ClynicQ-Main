@@ -1,6 +1,8 @@
 import { registerArticleTranslations } from "./translationRegistry";
 
 const en = {
+  "mobileDoctor.viewServicesReviews": "View Services and Reviews",
+  "mobileDoctor.hideServicesReviews": "Hide Services and Reviews",
   "mobileDoctor.introduction": "Dr Chua Boon Ling operates from FamilyGP Medical Clinic in Pasir Ris and provides islandwide house call services.",
   "mobileDoctor.consultations": "General medical consultations at home",
   "mobileDoctor.consultationsDesc": "Medical consultations in the comfort of your home.",
@@ -20,6 +22,8 @@ const en = {
 };
 type Dict = Record<keyof typeof en, string>;
 const zh: Dict = {
+  "mobileDoctor.viewServicesReviews": "查看服务与评价",
+  "mobileDoctor.hideServicesReviews": "收起服务与评价",
   "mobileDoctor.introduction": "Dr Chua Boon Ling 医生在巴西立的 FamilyGP Medical Clinic 执业，并提供全岛上门医疗服务。",
   "mobileDoctor.consultations": "上门普通医疗咨询",
   "mobileDoctor.consultationsDesc": "在家中舒适地接受医疗咨询。",
@@ -38,6 +42,8 @@ const zh: Dict = {
   "mobileDoctor.consent": "我同意 ClynicQ 为协助处理我的上门服务请求而收集、使用和披露我的个人资料。我理解我的资料可能在必要时与 The Mobile Doctor 共享，并将按照以下政策处理：",
 };
 const ms: Dict = {
+  "mobileDoctor.viewServicesReviews": "Lihat Perkhidmatan dan Ulasan",
+  "mobileDoctor.hideServicesReviews": "Sembunyikan Perkhidmatan dan Ulasan",
   "mobileDoctor.introduction": "Dr Chua Boon Ling berkhidmat di FamilyGP Medical Clinic di Pasir Ris dan menyediakan lawatan doktor ke rumah di seluruh pulau.",
   "mobileDoctor.consultations": "Konsultasi perubatan am di rumah",
   "mobileDoctor.consultationsDesc": "Konsultasi perubatan dalam keselesaan rumah anda.",
@@ -56,6 +62,8 @@ const ms: Dict = {
   "mobileDoctor.consent": "Saya bersetuju ClynicQ mengumpul, menggunakan dan mendedahkan data peribadi saya bagi memudahkan permintaan lawatan ke rumah saya. Saya faham maklumat saya mungkin dikongsi dengan The Mobile Doctor jika perlu, dan akan dikendalikan menurut",
 };
 const ta: Dict = {
+  "mobileDoctor.viewServicesReviews": "சேவைகள் மற்றும் விமர்சனங்களைக் காண்க",
+  "mobileDoctor.hideServicesReviews": "சேவைகள் மற்றும் விமர்சனங்களை மறைக்கவும்",
   "mobileDoctor.introduction": "டாக்டர் Chua Boon Ling பாசிர் ரிஸில் உள்ள FamilyGP Medical Clinic-இல் பணியாற்றுகிறார்; தீவு முழுவதும் வீட்டு மருத்துவ சேவைகளை வழங்குகிறார்.",
   "mobileDoctor.consultations": "வீட்டில் பொது மருத்துவ ஆலோசனைகள்",
   "mobileDoctor.consultationsDesc": "உங்கள் வீட்டின் வசதியில் மருத்துவ ஆலோசனைகள்.",
