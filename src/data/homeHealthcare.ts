@@ -1,5 +1,6 @@
 import kidneyLifeLogo from "@/assets/home-healthcare/kidney-life-logo.jpg.asset.json";
 import mobileDoctorPhoto from "@/assets/home-healthcare/the-mobile-doctor.jpg.asset.json";
+import { Stethoscope, ClipboardCheck, FileCheck2, type LucideIcon } from "lucide-react";
 
 export type HomeHealthcareKind = "doctor" | "care";
 export interface HomeHealthcareProvider {
@@ -29,6 +30,14 @@ export interface HouseCallProvider extends HomeHealthcareProvider {
   disclaimerKey: string;
   enrolmentKey?: string;
   consentKey: string;
+  details?: {
+    introductionKey: string;
+    services: { titleKey: string; descriptionKey: string; icon: LucideIcon }[];
+    rateKey: string;
+    schemesKey: string;
+    reviewsUrl: string;
+    reviewsKey: string;
+  };
 }
 
 // Business WhatsApp destinations confirmed by the project owner; used only after intake completion.
@@ -50,6 +59,18 @@ export const HOUSE_CALL_PROVIDERS: HouseCallProvider[] = [
     showName: true,
     disclaimerKey: "mobileDoctor.disclaimer",
     consentKey: "mobileDoctor.consent",
+    details: {
+      introductionKey: "mobileDoctor.introduction",
+      services: [
+        { titleKey: "mobileDoctor.consultations", descriptionKey: "mobileDoctor.consultationsDesc", icon: Stethoscope },
+        { titleKey: "mobileDoctor.assessments", descriptionKey: "mobileDoctor.assessmentsDesc", icon: ClipboardCheck },
+        { titleKey: "mobileDoctor.ccod", descriptionKey: "mobileDoctor.ccodDesc", icon: FileCheck2 },
+      ],
+      rateKey: "mobileDoctor.rate",
+      schemesKey: "mobileDoctor.schemes",
+      reviewsUrl: "https://share.google/Xn9EjaZAbbvfaskBU",
+      reviewsKey: "mobileDoctor.reviews",
+    },
   },
   {
     id: "kidney-life-centre",

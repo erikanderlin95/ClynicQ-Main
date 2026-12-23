@@ -1,6 +1,16 @@
 import { registerArticleTranslations } from "./translationRegistry";
 
 const en = {
+  "mobileDoctor.introduction": "Dr Chua Boon Ling operates from FamilyGP Medical Clinic in Pasir Ris and provides islandwide house call services.",
+  "mobileDoctor.consultations": "General medical consultations at home",
+  "mobileDoctor.consultationsDesc": "Medical consultations in the comfort of your home.",
+  "mobileDoctor.assessments": "Accredited severe disability assessments",
+  "mobileDoctor.assessmentsDesc": "Assessments for ElderShield, CareShield Life, MOH Disability Benefit and IDAPE.",
+  "mobileDoctor.ccod": "Certificate of Cause of Death (CCOD)",
+  "mobileDoctor.ccodDesc": "Certificate of Cause of Death services.",
+  "mobileDoctor.rate": "Rate: $350 per house call",
+  "mobileDoctor.schemes": "Eligible schemes may cover house call fees.",
+  "mobileDoctor.reviews": "Google reviews: Housecall Doctor, The Mobile Doctor in Singapore",
   "mobileDoctor.name": "House Call Doctor, The Mobile Doctor",
   "mobileDoctor.coverage": "Islandwide",
   "mobileDoctor.availability": "09:00–midnight",
@@ -10,6 +20,16 @@ const en = {
 };
 type Dict = Record<keyof typeof en, string>;
 const zh: Dict = {
+  "mobileDoctor.introduction": "Dr Chua Boon Ling 医生在巴西立的 FamilyGP Medical Clinic 执业，并提供全岛上门医疗服务。",
+  "mobileDoctor.consultations": "上门普通医疗咨询",
+  "mobileDoctor.consultationsDesc": "在家中舒适地接受医疗咨询。",
+  "mobileDoctor.assessments": "认证重度残疾评估",
+  "mobileDoctor.assessmentsDesc": "适用于 ElderShield、CareShield Life、MOH Disability Benefit 和 IDAPE 的评估。",
+  "mobileDoctor.ccod": "死因证明书（CCOD）",
+  "mobileDoctor.ccodDesc": "提供死因证明书服务。",
+  "mobileDoctor.rate": "费用：每次上门 $350",
+  "mobileDoctor.schemes": "符合资格的计划可能涵盖上门服务费用。",
+  "mobileDoctor.reviews": "Google 评价：新加坡 Housecall Doctor, The Mobile Doctor",
   "mobileDoctor.name": "上门医生，The Mobile Doctor",
   "mobileDoctor.coverage": "全岛",
   "mobileDoctor.availability": "09:00–午夜",
@@ -18,6 +38,16 @@ const zh: Dict = {
   "mobileDoctor.consent": "我同意 ClynicQ 为协助处理我的上门服务请求而收集、使用和披露我的个人资料。我理解我的资料可能在必要时与 The Mobile Doctor 共享，并将按照以下政策处理：",
 };
 const ms: Dict = {
+  "mobileDoctor.introduction": "Dr Chua Boon Ling berkhidmat di FamilyGP Medical Clinic di Pasir Ris dan menyediakan lawatan doktor ke rumah di seluruh pulau.",
+  "mobileDoctor.consultations": "Konsultasi perubatan am di rumah",
+  "mobileDoctor.consultationsDesc": "Konsultasi perubatan dalam keselesaan rumah anda.",
+  "mobileDoctor.assessments": "Penilaian ketidakupayaan teruk yang diakreditasi",
+  "mobileDoctor.assessmentsDesc": "Penilaian untuk ElderShield, CareShield Life, MOH Disability Benefit dan IDAPE.",
+  "mobileDoctor.ccod": "Sijil Punca Kematian (CCOD)",
+  "mobileDoctor.ccodDesc": "Perkhidmatan Sijil Punca Kematian.",
+  "mobileDoctor.rate": "Kadar: $350 setiap lawatan ke rumah",
+  "mobileDoctor.schemes": "Skim yang layak mungkin menanggung bayaran lawatan ke rumah.",
+  "mobileDoctor.reviews": "Ulasan Google: Housecall Doctor, The Mobile Doctor di Singapura",
   "mobileDoctor.name": "Doktor Lawatan Rumah, The Mobile Doctor",
   "mobileDoctor.coverage": "Seluruh pulau",
   "mobileDoctor.availability": "09:00–tengah malam",
@@ -26,6 +56,16 @@ const ms: Dict = {
   "mobileDoctor.consent": "Saya bersetuju ClynicQ mengumpul, menggunakan dan mendedahkan data peribadi saya bagi memudahkan permintaan lawatan ke rumah saya. Saya faham maklumat saya mungkin dikongsi dengan The Mobile Doctor jika perlu, dan akan dikendalikan menurut",
 };
 const ta: Dict = {
+  "mobileDoctor.introduction": "டாக்டர் Chua Boon Ling பாசிர் ரிஸில் உள்ள FamilyGP Medical Clinic-இல் பணியாற்றுகிறார்; தீவு முழுவதும் வீட்டு மருத்துவ சேவைகளை வழங்குகிறார்.",
+  "mobileDoctor.consultations": "வீட்டில் பொது மருத்துவ ஆலோசனைகள்",
+  "mobileDoctor.consultationsDesc": "உங்கள் வீட்டின் வசதியில் மருத்துவ ஆலோசனைகள்.",
+  "mobileDoctor.assessments": "அங்கீகரிக்கப்பட்ட கடுமையான இயலாமை மதிப்பீடுகள்",
+  "mobileDoctor.assessmentsDesc": "ElderShield, CareShield Life, MOH Disability Benefit மற்றும் IDAPE திட்டங்களுக்கான மதிப்பீடுகள்.",
+  "mobileDoctor.ccod": "இறப்புக்கான காரணச் சான்றிதழ் (CCOD)",
+  "mobileDoctor.ccodDesc": "இறப்புக்கான காரணச் சான்றிதழ் சேவைகள்.",
+  "mobileDoctor.rate": "கட்டணம்: ஒரு வீட்டு வருகைக்கு $350",
+  "mobileDoctor.schemes": "தகுதியுள்ள திட்டங்கள் வீட்டு வருகைக் கட்டணங்களை ஈடுகட்டலாம்.",
+  "mobileDoctor.reviews": "Google விமர்சனங்கள்: சிங்கப்பூரில் Housecall Doctor, The Mobile Doctor",
   "mobileDoctor.name": "வீட்டுக்கு வரும் மருத்துவர், The Mobile Doctor",
   "mobileDoctor.coverage": "தீவு முழுவதும்",
   "mobileDoctor.availability": "09:00–நள்ளிரவு",

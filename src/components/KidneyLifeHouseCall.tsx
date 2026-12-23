@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MapPin, Clock, Stethoscope, Info } from "lucide-react";
+import { MapPin, Clock, Stethoscope, Info, ChevronDown, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
@@ -11,6 +11,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { houseCallWhatsAppUrl, type HouseCallProvider } from "@/data/homeHealthcare";
 import "@/content/kidneyLifeTranslations";
 import "@/content/mobileDoctorTranslations";
+import "@/content/saloTranslations";
 
 const validMobile = (m: string) => /^\+?[0-9]{8,15}$/.test(m.trim().replace(/[\s-]/g, ""));
 
@@ -18,6 +19,7 @@ const validMobile = (m: string) => /^\+?[0-9]{8,15}$/.test(m.trim().replace(/[\s
 export function HouseCallProviderCard({ provider }: { provider: HouseCallProvider }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
   const [notes, setNotes] = useState("");
@@ -55,6 +57,26 @@ export function HouseCallProviderCard({ provider }: { provider: HouseCallProvide
           <li className="flex gap-2"><MapPin className={`mt-0.5 h-4 w-4 shrink-0 ${iconColour}`} aria-hidden="true" />{t(provider.coverageKey!)}</li>
           <li className="flex gap-2"><Clock className={`mt-0.5 h-4 w-4 shrink-0 ${iconColour}`} aria-hidden="true" />{t(provider.hoursKey!)}</li>
         </ul>
+        {provider.details && <>
+          <button type="button" onClick={() => setServicesOpen(value => !value)} aria-expanded={servicesOpen} aria-controls={`${provider.id}-services`} className={`mt-2 inline-flex items-center justify-center gap-1 text-[13px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${iconColour}`}>
+            {t(servicesOpen ? "nursing.hideServices" : "nursing.viewServices")}
+            <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 motion-reduce:transition-none ${servicesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+          </button>
+          <div id={`${provider.id}-services`} className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${servicesOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`} {...(!servicesOpen ? { inert: "" } : {})}>
+            <div className="min-h-0 overflow-hidden">
+              <p className="mt-2 text-xs leading-snug text-muted-foreground">{t(provider.details.introductionKey)}</p>
+              <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                {provider.details.services.map(({ titleKey, descriptionKey, icon: Icon }) => <li key={titleKey} className="flex gap-2.5 rounded-xl bg-muted/50 p-2.5">
+                  <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 ${iconColour}`}><Icon className="h-3.5 w-3.5" aria-hidden="true" /></span>
+                  <div className="min-w-0"><p className="text-[13px] font-bold leading-snug">{t(titleKey)}</p><p className="mt-0.5 text-xs leading-snug text-muted-foreground">{t(descriptionKey)}</p></div>
+                </li>)}
+              </ul>
+              <p className="mt-2 text-[13px] font-bold">{t(provider.details.rateKey)}</p>
+              <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{t(provider.details.schemesKey)}</p>
+              <a href={provider.details.reviewsUrl} target="_blank" rel="noopener noreferrer" className={`mt-2 flex items-center justify-center gap-1 text-center text-xs font-medium underline ${iconColour}`}>{t(provider.details.reviewsKey)}<ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /></a>
+            </div>
+          </div>
+        </>}
         <div className={`mt-2 rounded-lg border p-2 text-[11px] leading-snug text-foreground ${turquoise ? "border-primary/25 bg-primary/5" : "border-home-kidney/25 bg-home-kidney-soft"}`}>
           <p className="flex gap-1.5"><Info className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${iconColour}`} aria-hidden="true" /><span>{t(provider.disclaimerKey)}</span></p>
           {provider.enrolmentKey && <p className="mt-1 pl-5 text-muted-foreground">{t(provider.enrolmentKey)}</p>}

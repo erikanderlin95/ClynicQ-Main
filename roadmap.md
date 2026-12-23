@@ -1,5 +1,9 @@
 # ClynicQ roadmap
 
+## The Mobile Doctor expandable services
+- [x] Add supplied Dr Chua clinic details, service tiles, $350 rate and Google review link in four languages using the SALO-style expansion.
+- [x] Verify collapsed/expanded phone and desktop layout, review destination and unchanged intake.
+
 ## Compact house-call cards and turquoise Mobile Doctor theme
 - [x] Remove excess internal whitespace and close the vertical gaps on both house-call cards while retaining their centred width.
 - [x] Change only The Mobile Doctor card above Kidney Life to the app's turquoise theme; keep Kidney Life's existing branding.
