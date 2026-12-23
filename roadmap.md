@@ -6,7 +6,9 @@
 - [x] Verify phone/desktop layouts, translations and both WhatsApp handoffs after the spacing and colour changes.
 
 ## CCOD doctor replacement
-- [x] Replace the CCOD provider with Dr Chua Boon Ling of Family GP Medical Clinic and a doctor emoji.
+- [x] Replace the CCOD provider with Dr Chua Boon Ling of Family GP Medical Clinic.
+- [x] Present the doctor with a professional stethoscope icon on a white frame with a neutral border.
+- [x] Keep the CCOD card centred and clear of the floating Explore tab on phones.
 - [x] Point CCOD WhatsApp enquiries to +65 9876 4520 and verify the link.
 - [x] Remove CCOD 24/7 wording from the page and sidebar in all four languages without changing emergency SOS wording.
 

@@ -2,7 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import AfterlifeCard from "@/components/AfterlifeCard";
 import AfterlifeBroCard from "@/components/AfterlifeBroCard";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Stethoscope } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CCOD_DOCTOR } from "@/data/ccod";
 
@@ -55,7 +55,7 @@ const AfterlifeServicesPage = () => {
 
       {/* CCOD Doctor — above provider cards */}
       <section className="py-3 px-4">
-        <div className="max-w-[380px] mx-auto w-full">
+        <div className="max-w-[calc(100vw-6.5rem)] md:max-w-[380px] mx-auto w-full">
           <div className="rounded-lg border border-[#E8DDF0] bg-white/90 shadow-[0_4px_20px_rgba(45,27,78,0.06)] p-4 overflow-hidden">
             <h2 className="mb-3 text-[17px] font-bold text-[#2D1B4E]">{t("afterlife.ccod.title")}</h2>
 
@@ -64,8 +64,8 @@ const AfterlifeServicesPage = () => {
             </p>
 
             <div className="flex items-center gap-2">
-              <div className="flex w-14 h-14 items-center justify-center rounded-xl overflow-hidden ring-2 ring-[#E8DDF0] shrink-0 bg-[#F5EEF8]">
-                <span className="text-3xl leading-none" aria-hidden="true">👨‍⚕️</span>
+              <div className="flex w-14 h-14 items-center justify-center rounded-xl overflow-hidden border border-border shrink-0 bg-card">
+                <Stethoscope className="h-7 w-7 text-primary" aria-hidden="true" />
               </div>
               <div className="min-w-0">
                 <p className="text-[15px] font-semibold text-[#2D1B4E] truncate">
