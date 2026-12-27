@@ -55,7 +55,7 @@ const AfterlifeServicesPage = () => {
 
       {/* CCOD Doctor — above provider cards */}
       <section className="py-3 px-4">
-        <div className="max-w-[calc(100vw-6.5rem)] md:max-w-[380px] mx-auto w-full">
+        <div className="mx-auto w-[calc(100%_-_2cm)] max-w-[calc(380px_-_2cm)]">
           <div className="rounded-lg border border-[#E8DDF0] bg-white/90 shadow-[0_4px_20px_rgba(45,27,78,0.06)] p-4 overflow-hidden">
             <h2 className="mb-3 text-[17px] font-bold text-[#2D1B4E]">{t("afterlife.ccod.title")}</h2>
 
@@ -67,11 +67,11 @@ const AfterlifeServicesPage = () => {
               <div className="flex w-14 h-14 items-center justify-center rounded-xl overflow-hidden border border-border shrink-0 bg-card">
                 <Stethoscope className="h-7 w-7 text-primary" aria-hidden="true" />
               </div>
-              <div className="min-w-0">
-                <p className="text-[15px] font-semibold text-[#2D1B4E] truncate">
+              <div className="min-w-0 flex-1">
+                <p className="text-[15px] font-semibold text-[#2D1B4E] break-words">
                   {t(CCOD_DOCTOR.nameKey)}
                 </p>
-                <p className="text-[13px] text-[#8A7A9A] truncate">
+                <p className="text-[13px] text-[#8A7A9A] break-words">
                   {t(CCOD_DOCTOR.clinicKey)}
                 </p>
               </div>
@@ -98,7 +98,7 @@ const AfterlifeServicesPage = () => {
 
       {/* Provider cards — centered column layout */}
       <section className="py-3 px-4">
-        <div className="max-w-[380px] mx-auto w-full space-y-3">
+        <div className="mx-auto w-[calc(100%_-_2cm)] max-w-[calc(380px_-_2cm)] space-y-3">
           {/* Afterlife Bro partner card */}
           <AfterlifeBroCard />
 

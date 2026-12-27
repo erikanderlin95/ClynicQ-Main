@@ -22,10 +22,10 @@ const AfterlifeBroCard = () => {
 
       {/* Text */}
       <div className="min-w-0 flex-1">
-        <p className="text-[15px] sm:text-base font-bold text-[#2D1B4E] truncate">
+        <p className="text-[15px] sm:text-base font-bold text-[#2D1B4E] break-words">
           The Afterlife Bro
         </p>
-        <p className="text-[12px] sm:text-[13px] text-[#7A6B8A] truncate">
+        <p className="text-[12px] sm:text-[13px] text-[#7A6B8A] break-words">
           Independent Afterlife Consultant
         </p>
       </div>

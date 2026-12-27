@@ -46,11 +46,11 @@ const AfterlifeCard = ({ slug, name, subtitle, description }: AfterlifeCardProps
         </div>
 
         <Button
-          className="self-start mt-0.5 ml-[76px] sm:ml-[104px] px-3 sm:px-4 h-7 bg-gradient-to-r from-[#9B7DB8] to-[#8A6BAA] hover:from-[#8A6BAA] hover:to-[#7A5B9A] text-white font-medium text-[12px] sm:text-[13px] shadow-[0_2px_6px_rgba(155,125,184,0.22)] hover:shadow-[0_4px_12px_rgba(155,125,184,0.32)] transition-all active:scale-[0.97] rounded-md"
+          className="self-start mt-0.5 ml-[76px] sm:ml-[104px] max-w-[calc(100%_-_76px)] sm:max-w-[calc(100%_-_104px)] whitespace-normal px-3 sm:px-4 h-auto min-h-7 py-1 bg-gradient-to-r from-[#9B7DB8] to-[#8A6BAA] hover:from-[#8A6BAA] hover:to-[#7A5B9A] text-white font-medium text-[12px] sm:text-[13px] shadow-[0_2px_6px_rgba(155,125,184,0.22)] hover:shadow-[0_4px_12px_rgba(155,125,184,0.32)] transition-all active:scale-[0.97] rounded-md"
           onClick={() => navigate(`/afterlife/${slug}`)}
         >
           {t("afterlife.card.cta")}
-          <ArrowRight className="ml-1 h-3 w-3 sm:h-3.5 sm:w-3.5" />
+          <ArrowRight className="ml-1 h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
         </Button>
       </CardContent>
     </Card>

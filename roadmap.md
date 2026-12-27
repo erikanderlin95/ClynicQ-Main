@@ -1,5 +1,9 @@
 # ClynicQ roadmap
 
+## Matching narrower Afterlife cards
+- [x] Give CCOD, Afterlife Bro and Nirvana the same centred width, 2 cm narrower than the previous Afterlife Bro card.
+- [x] Verify phone and desktop sizing, readable content and existing links.
+
 ## The Mobile Doctor expandable services
 - [x] Add supplied Dr Chua clinic details, service tiles, $350 rate and Google review link in four languages using the SALO-style expansion.
 - [x] Verify collapsed/expanded phone and desktop layout, review destination and unchanged intake.
