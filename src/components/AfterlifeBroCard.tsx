@@ -1,34 +1,37 @@
 import afterlifeBroLogo from "@/assets/afterlifebro-logo.png";
-
-const BRAND_COLOR = "#4F8669";
+import { ChevronRight } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import "@/content/afterlifePageTranslations";
 
 const AfterlifeBroCard = () => {
+  const { t } = useLanguage();
   return (
     <a
       href="https://www.afterlifebro.com"
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center gap-3 w-full rounded-lg border border-[#4F8669]/50 bg-white p-3 sm:p-4 shadow-[0_2px_12px_rgba(79,134,105,0.08)] hover:shadow-[0_4px_16px_rgba(79,134,105,0.14)] hover:border-[#4F8669]/70 transition-all duration-300 active:scale-[0.99]"
-      aria-label="Visit The Afterlife Bro"
+      className="afterlife-service-card afterlife-consultant group flex items-start gap-3 w-full h-full p-3.5 sm:p-4 transition-shadow duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99]"
+      aria-label={t("afterlife.ui.broVisit")}
     >
       {/* Logo */}
-      <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl overflow-hidden shrink-0 ring-1 ring-[#4F8669]/25">
+      <div className="afterlife-logo h-12 w-12 sm:h-14 sm:w-14 rounded-xl overflow-hidden shrink-0 border bg-card">
         <img
           src={afterlifeBroLogo}
-          alt="The Afterlife Bro mascot"
+          alt={t("afterlife.ui.broAlt")}
           className="w-full h-full object-contain"
         />
       </div>
 
       {/* Text */}
       <div className="min-w-0 flex-1">
-        <p className="text-[15px] sm:text-base font-bold text-[#2D1B4E] break-words">
-          The Afterlife Bro
+        <p className="afterlife-heading text-[15px] sm:text-base font-bold break-words">
+          {t("afterlife.ui.broName")}
         </p>
-        <p className="text-[12px] sm:text-[13px] text-[#7A6B8A] break-words">
-          Independent Afterlife Consultant
+        <p className="afterlife-copy mt-1 text-[12px] sm:text-[13px] leading-snug break-words">
+          {t("afterlife.ui.broDesc")}
         </p>
       </div>
+      <ChevronRight className="h-4 w-4 shrink-0 self-center text-muted-foreground" aria-hidden="true" />
     </a>
   );
 };

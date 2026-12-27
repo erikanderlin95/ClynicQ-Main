@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 import nirvanaLogoAsset from "@/assets/nirvana-logo.png.asset.json";
+import "@/content/afterlifePageTranslations";
 
 interface AfterlifeCardProps {
   slug: string;
@@ -18,27 +19,27 @@ const AfterlifeCard = ({ slug, name, subtitle, description }: AfterlifeCardProps
   const { t } = useLanguage();
 
   return (
-    <Card className="group hover:shadow-[0_10px_28px_rgba(45,27,78,0.10)] hover:-translate-y-0.5 transition-all duration-300 border border-gray-200/80 hover:border-gray-300/80 shadow-[0_2px_12px_rgba(45,27,78,0.04)] bg-white overflow-hidden w-full">
-      <CardContent className="p-3 sm:p-4 flex flex-col gap-2 sm:gap-2.5">
+    <Card className="afterlife-service-card afterlife-memorial group hover:shadow-md transition-shadow duration-200 overflow-hidden w-full h-full">
+      <CardContent className="p-3.5 sm:p-4 flex flex-col gap-2 sm:gap-2.5">
         {/* Logo left, text right — logo top-aligned with the text */}
         <div className="flex items-start gap-3 sm:gap-4">
-          <div className="h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-xl overflow-hidden shrink-0 ring-1 ring-[#C9A84C]/25 shadow-[0_2px_8px_rgba(201,168,76,0.10)] bg-white">
+          <div className="afterlife-logo h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-xl overflow-hidden shrink-0 border bg-card">
             <img
               src={nirvanaLogoAsset.url}
-              alt="Nirvana Joyful Life logo"
-              className="w-full h-full object-contain bg-white"
+              alt={t("afterlife.ui.nirvanaAlt")}
+              className="w-full h-full object-contain bg-card"
             />
           </div>
 
           <div className="min-w-0 flex-1">
-            <h3 className="text-[15px] sm:text-base font-bold text-[#2D1B4E]">
+            <h3 className="afterlife-heading text-[15px] sm:text-base font-bold">
               {name}
             </h3>
             {subtitle && (
-              <p className="text-[12px] sm:text-[13px] text-[#8A7A9A]">{subtitle}</p>
+              <p className="afterlife-copy text-[12px] sm:text-[13px]">{subtitle}</p>
             )}
             {description && (
-              <p className="mt-0.5 text-[12px] sm:text-[13px] text-[#7A6B8A] leading-snug">
+              <p className="afterlife-copy mt-0.5 text-[12px] sm:text-[13px] leading-snug">
                 {description}
               </p>
             )}
@@ -46,7 +47,7 @@ const AfterlifeCard = ({ slug, name, subtitle, description }: AfterlifeCardProps
         </div>
 
         <Button
-          className="self-start mt-0.5 ml-[76px] sm:ml-[104px] max-w-[calc(100%_-_76px)] sm:max-w-[calc(100%_-_104px)] whitespace-normal px-3 sm:px-4 h-auto min-h-7 py-1 bg-gradient-to-r from-[#9B7DB8] to-[#8A6BAA] hover:from-[#8A6BAA] hover:to-[#7A5B9A] text-white font-medium text-[12px] sm:text-[13px] shadow-[0_2px_6px_rgba(155,125,184,0.22)] hover:shadow-[0_4px_12px_rgba(155,125,184,0.32)] transition-all active:scale-[0.97] rounded-md"
+          className="afterlife-explore self-start mt-0.5 ml-[76px] sm:ml-[88px] max-w-[calc(100%_-_76px)] sm:max-w-[calc(100%_-_88px)] whitespace-normal px-3 h-auto min-h-8 py-1.5 font-medium text-[12px] sm:text-[13px] transition-colors active:scale-[0.97] rounded-lg"
           onClick={() => navigate(`/afterlife/${slug}`)}
         >
           {t("afterlife.card.cta")}

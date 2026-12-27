@@ -2,6 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Afterlife presentation tokens are scoped: other pages keep their own themes. */
+@layer components {
+  .afterlife-page {
+    --afterlife-ivory: 40 45% 98%;
+    --afterlife-lavender: 275 35% 96%;
+    --afterlife-edge: 275 24% 86%;
+    --afterlife-heading: 267 30% 24%;
+    --afterlife-copy: 267 12% 43%;
+    --afterlife-gold: 40 36% 54%;
+    --afterlife-purple: 270 25% 43%;
+    --afterlife-sage: 151 24% 43%;
+  }
+  .afterlife-page main { background: hsl(var(--afterlife-ivory)); }
+  .afterlife-page .afterlife-banner { border-color: hsl(var(--afterlife-edge)); }
+  .afterlife-page .afterlife-banner-title { background: hsl(var(--afterlife-lavender)); }
+  .afterlife-page .afterlife-heading { color: hsl(var(--afterlife-heading)); }
+  .afterlife-page .afterlife-copy { color: hsl(var(--afterlife-copy)); }
+  .afterlife-page .afterlife-eyebrow { color: hsl(var(--afterlife-purple)); }
+  .afterlife-page .afterlife-divider { background: hsl(var(--afterlife-gold)); }
+  .afterlife-page .afterlife-narrow { width: calc(100% - 2cm); max-width: calc(380px - 2cm); }
+  .afterlife-page .afterlife-service-card {
+    border: 1px solid hsl(var(--afterlife-edge));
+    border-radius: 1rem;
+    background: hsl(var(--card));
+    box-shadow: 0 3px 14px hsl(var(--afterlife-heading) / 0.055);
+    border-top-width: 3px;
+  }
+  .afterlife-page .afterlife-doctor { border-top-color: hsl(var(--primary) / 0.7); }
+  .afterlife-page .afterlife-consultant { border-top-color: hsl(var(--afterlife-sage) / 0.65); }
+  .afterlife-page .afterlife-memorial { border-top-color: hsl(var(--afterlife-gold) / 0.7); }
+  .afterlife-page .afterlife-logo { border-color: hsl(var(--afterlife-gold) / 0.25); }
+  .afterlife-page .afterlife-doctor-details { background: hsl(var(--primary) / 0.045); }
+  .afterlife-page .afterlife-whatsapp { background: hsl(var(--secondary)); color: hsl(var(--secondary-foreground)); border: 1px solid hsl(var(--primary) / 0.35); }
+  .afterlife-page .afterlife-whatsapp:hover { background: hsl(var(--primary) / 0.12); }
+  .afterlife-page .afterlife-whatsapp svg { color: hsl(var(--social-whatsapp)); }
+  .afterlife-page .afterlife-explore { background: hsl(var(--afterlife-purple)); color: hsl(var(--primary-foreground)); }
+  .afterlife-page .afterlife-explore:hover { background: hsl(var(--afterlife-purple) / 0.9); }
+}
+
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
 All colors MUST be HSL.
 */
