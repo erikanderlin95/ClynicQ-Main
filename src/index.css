@@ -36,10 +36,8 @@
   .afterlife-page .afterlife-whatsapp:hover { background: hsl(var(--social-whatsapp) / 0.85); }
   @media (max-width: 767px) {
     .afterlife-page .afterlife-service-card { padding-right: 3rem; }
-    .afterlife-page .afterlife-memorial > div { padding-right: 0; }
   }
-  .afterlife-page .afterlife-explore { background: hsl(var(--afterlife-purple)); color: hsl(var(--primary-foreground)); }
-  .afterlife-page .afterlife-explore:hover { background: hsl(var(--afterlife-purple) / 0.9); }
+  .afterlife-page .afterlife-gold-chevron { color: hsl(var(--afterlife-gold)); }
 }
 
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 

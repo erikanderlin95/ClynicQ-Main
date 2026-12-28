@@ -1,7 +1,5 @@
-import { useNavigate } from "react-router-dom";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ChevronRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 import nirvanaLogoAsset from "@/assets/nirvana-logo.png.asset.json";
@@ -15,14 +13,11 @@ interface AfterlifeCardProps {
 }
 
 const AfterlifeCard = ({ slug, name, subtitle, description }: AfterlifeCardProps) => {
-  const navigate = useNavigate();
   const { t } = useLanguage();
 
   return (
-    <Card className="afterlife-service-card afterlife-memorial group hover:shadow-md transition-shadow duration-200 overflow-hidden w-full h-full">
-      <CardContent className="p-3.5 sm:p-4 flex flex-col gap-2 sm:gap-2.5">
+    <Link to={`/afterlife/${slug}`} aria-label={`${name} — ${t("afterlife.card.cta")}`} className="afterlife-service-card afterlife-memorial group flex items-start gap-3 w-full h-full p-3.5 sm:p-4 transition-shadow duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99]">
         {/* Logo left, text right — logo top-aligned with the text */}
-        <div className="flex items-start gap-3 sm:gap-4">
           <div className="afterlife-logo h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-xl overflow-hidden shrink-0 border bg-card">
             <img
               src={nirvanaLogoAsset.url}
@@ -44,17 +39,8 @@ const AfterlifeCard = ({ slug, name, subtitle, description }: AfterlifeCardProps
               </p>
             )}
           </div>
-        </div>
-
-        <Button
-          className="afterlife-explore self-start mt-0.5 ml-[76px] sm:ml-[88px] max-w-[calc(100%_-_76px)] sm:max-w-[calc(100%_-_88px)] whitespace-normal px-3 h-auto min-h-8 py-1.5 font-medium text-[12px] sm:text-[13px] transition-colors active:scale-[0.97] rounded-lg"
-          onClick={() => navigate(`/afterlife/${slug}`)}
-        >
-          {t("afterlife.card.cta")}
-          <ArrowRight className="ml-1 h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
-        </Button>
-      </CardContent>
-    </Card>
+        <ChevronRight className="afterlife-gold-chevron h-4 w-4 shrink-0 self-center" aria-hidden="true" />
+    </Link>
   );
 };
 
