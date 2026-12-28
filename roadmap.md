@@ -1,5 +1,10 @@
 # ClynicQ roadmap
 
+## Afterlife header-aligned cards
+- [x] Align every provider card with the garden header in a single column.
+- [x] Restore the compact circular WhatsApp button beside the CCOD doctor's details.
+- [x] Check four-language phone, tablet and desktop layouts and unchanged navigation.
+
 ## Afterlife & CCOD visual redesign
 - [x] Create a realistic still garden banner with translated image disclosure, matching the Community & Care structure.
 - [x] Coordinate all three cards with compact spacing, retained narrower widths, logos and existing actions; keep CCOD first.
