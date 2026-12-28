@@ -1,9 +1,9 @@
 # ClynicQ roadmap
 
 ## Afterlife & CCOD visual redesign
-- [ ] Create a realistic still garden banner with translated image disclosure, matching the Community & Care structure.
-- [ ] Coordinate all three cards with compact spacing, retained narrower widths, logos and existing actions; keep CCOD first.
-- [ ] Verify mobile, tablet, desktop, translations and partner/contact navigation without changing other pages.
+- [x] Create a realistic still garden banner with translated image disclosure, matching the Community & Care structure.
+- [x] Coordinate all three cards with compact spacing, retained narrower widths, logos and existing actions; keep CCOD first.
+- [x] Verify mobile, tablet, desktop, translations and partner/contact navigation without changing other pages.
 
 ## Matching narrower Afterlife cards
 - [x] Give CCOD, Afterlife Bro and Nirvana the same centred width, 2 cm narrower than the previous Afterlife Bro card.

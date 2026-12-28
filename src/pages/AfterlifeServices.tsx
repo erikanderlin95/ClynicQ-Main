@@ -17,7 +17,7 @@ const AfterlifeServicesPage = () => {
       <Navbar />
       <main className="flex-1 px-4 py-4 md:px-6 md:py-6">
         <header className="afterlife-banner mx-auto max-w-3xl overflow-hidden rounded-xl border shadow-sm">
-          <img src={garden.url} alt={t("afterlife.ui.gardenAlt")} width={1792} height={1008} className="block h-[132px] w-full object-cover object-center md:h-[170px]" fetchPriority="high" />
+          <img src={garden.url} alt={t("afterlife.ui.gardenAlt")} width={1792} height={1008} className="block h-[132px] w-full object-cover object-center md:h-[170px]" />
           <div className="afterlife-banner-title px-4 py-3 text-center md:py-4">
             <p className="afterlife-eyebrow mb-1 text-[10px] font-semibold tracking-wider">{t("afterlife.ui.partners")}</p>
             <h1 className="afterlife-heading text-2xl font-bold md:text-3xl">{t("afterlife.title")}</h1>
