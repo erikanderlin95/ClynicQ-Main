@@ -1,3 +1,4 @@
+import { hasPreviousAppPage } from "@/lib/backNavigation";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -115,7 +116,7 @@ const Booking = () => {
             )}
           </div>
 
-          <Button variant="ghost" size="sm" onClick={() => navigate(`/clinic/${id}`)} className="text-xs">
+          <Button variant="ghost" size="sm" onClick={() => hasPreviousAppPage(window.history.state) ? navigate(-1) : navigate("/", { replace: true })} className="text-xs">
             <ArrowLeft className="mr-1.5 h-3.5 w-3.5" />
             Back to Clinic
           </Button>

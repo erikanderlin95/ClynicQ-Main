@@ -1,3 +1,5 @@
+import { useMarketingConsent } from "@/components/MarketingConsent";
+import { appendMarketingToWhatsApp } from "@/lib/marketingConsent";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -34,16 +36,17 @@ export function NursingProviderCard({ provider, profile = false, expanded = fals
   const [notes, setNotes] = useState("");
   const [agree, setAgree] = useState(false);
   const [consent, setConsent] = useState(false);
+  const marketing = useMarketingConsent("home_nursing");
   const waUrl = provider.whatsAppUrl(name, mobile, notes);
 
-  const reset = () => { setName(""); setMobile(""); setNotes(""); setAgree(false); setConsent(false); };
-  const submit = () => {
+  const reset = () => { setName(""); setMobile(""); setNotes(""); setAgree(false); setConsent(false); marketing.reset(); };
+  const submit = async () => {
     if (!name.trim() || !mobile.trim()) return toast.error(t("kidneyLife.errFill"));
     if (!validMobile(mobile)) return toast.error(t("kidneyLife.errMobile"));
     if (!waUrl) return toast.error(t("kidneyLife.whatsappPending"));
     // User-initiated handoff: opens WhatsApp in a new tab without navigating away from the app.
     const link = document.createElement("a");
-    link.href = waUrl;
+    link.href = appendMarketingToWhatsApp(waUrl, await marketing.save(mobile));
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     document.body.appendChild(link);
@@ -131,6 +134,7 @@ export function NursingProviderCard({ provider, profile = false, expanded = fals
               <p className="text-[10px] text-muted-foreground leading-tight">{t("kidneyLife.emergency")}</p>
             </div>
           </div>
+          {marketing.field}
           <DialogFooter className="gap-2 pt-1">
             <Button variant="outline" size="sm" onClick={() => setOpen(false)}>{t("kidneyLife.cancel")}</Button>
             <Button size="sm" onClick={submit} disabled={!agree || !consent} className="salo-cta font-bold">{t("kidneyLife.continue")}</Button>

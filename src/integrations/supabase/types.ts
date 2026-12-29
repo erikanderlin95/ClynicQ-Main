@@ -507,6 +507,73 @@ export type Database = {
           },
         ]
       }
+      marketing_consent_events: {
+        Row: {
+          consent_status: boolean
+          contact_key: string
+          event_type: string
+          id: string
+          language: string
+          recorded_at: string
+          source: string
+          withdrawal_token_hash: string | null
+          wording: string
+          wording_version: string
+        }
+        ComputedFields: never
+        Insert: {
+          consent_status: boolean
+          contact_key: string
+          event_type?: string
+          id?: string
+          language: string
+          recorded_at?: string
+          source: string
+          withdrawal_token_hash?: string | null
+          wording: string
+          wording_version: string
+        }
+        Update: {
+          consent_status?: boolean
+          contact_key?: string
+          event_type?: string
+          id?: string
+          language?: string
+          recorded_at?: string
+          source?: string
+          withdrawal_token_hash?: string | null
+          wording?: string
+          wording_version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketing_consent_events_contact_key_fkey"
+            columns: ["contact_key"]
+            isOneToOne: false
+            referencedRelation: "marketing_preferences"
+            referencedColumns: ["contact_key"]
+          },
+        ]
+      }
+      marketing_preferences: {
+        Row: {
+          consent_status: boolean
+          contact_key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          consent_status?: boolean
+          contact_key: string
+          updated_at?: string
+        }
+        Update: {
+          consent_status?: boolean
+          contact_key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           address: string | null
@@ -906,6 +973,22 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      record_marketing_choice: {
+        Args: {
+          p_contact: string
+          p_language: string
+          p_source: string
+          p_status: boolean
+          p_token_hash: string
+          p_version: string
+          p_wording: string
+        }
+        Returns: undefined
+      }
+      withdraw_marketing_consent: {
+        Args: { p_token_hash: string }
         Returns: boolean
       }
     }

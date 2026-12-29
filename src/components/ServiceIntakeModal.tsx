@@ -1,3 +1,5 @@
+import { useMarketingConsent } from "@/components/MarketingConsent";
+import { appendMarketingToWhatsApp } from "@/lib/marketingConsent";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -63,6 +65,7 @@ export const ServiceIntakeModal = ({
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [caseId, setCaseId] = useState("");
+  const marketing = useMarketingConsent("service_intake");
 
   const prefix = serviceType === "speaker" ? "CQ-SPK" : "CQ-ALS";
 
@@ -73,6 +76,7 @@ export const ServiceIntakeModal = ({
     setNotes("");
     setDisclaimerAgreed(false);
     setPdpaConsent(false);
+    marketing.reset();
     setSubmitted(false);
     setSubmitting(false);
     setCaseId("");
@@ -105,6 +109,7 @@ export const ServiceIntakeModal = ({
         redirect_type: "whatsapp",
       });
       if (error) throw error;
+      await marketing.save(phone);
       setCaseId(newCaseId);
       setSubmitted(true);
     } catch (err: any) {
@@ -122,7 +127,7 @@ export const ServiceIntakeModal = ({
     const url = whatsappNumber
       ? `https://wa.me/${whatsappNumber}?text=${message}`
       : `https://wa.me/?text=${message}`;
-    window.open(url, "_blank");
+    window.open(appendMarketingToWhatsApp(url, marketing.handoff), "_blank");
   };
 
   const handleOpenChange = (value: boolean) => {
@@ -196,6 +201,7 @@ export const ServiceIntakeModal = ({
               </Label>
             </div>
 
+            {marketing.field}
             <Button
               className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold h-10"
               onClick={handleSubmit}

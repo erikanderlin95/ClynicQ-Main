@@ -1,3 +1,5 @@
+import { useMarketingConsent } from "@/components/MarketingConsent";
+import { appendMarketingToWhatsApp } from "@/lib/marketingConsent";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
@@ -56,6 +58,7 @@ export const JoinQueueIntakeDialog = ({
   const [pdpaConsent, setPdpaConsent] = useState(false);
   const [joinError, setJoinError] = useState("");
   const [joinLoading, setJoinLoading] = useState(false);
+  const marketing = useMarketingConsent("live_queue_profile");
 
   const reset = () => {
     setPatientName("");
@@ -64,6 +67,7 @@ export const JoinQueueIntakeDialog = ({
     setVisitReason("");
     setDisclaimerAgreed(false);
     setPdpaConsent(false);
+    marketing.reset();
     setJoinError("");
   };
 
@@ -103,6 +107,7 @@ export const JoinQueueIntakeDialog = ({
       const payload = response ?? error;
       if (status !== 200 || payload?.error) {
         if (payload?.code === "ALREADY_IN_QUEUE") {
+          await marketing.save(mobileNumber);
           if (payload.entry) {
             localStorage.setItem(`queue_mobile_${clinicId}`, sanitizedMobile);
       if (patientNric.trim()) localStorage.setItem(`queue_nric_${clinicId}`, patientNric.trim().toUpperCase());
@@ -124,6 +129,7 @@ export const JoinQueueIntakeDialog = ({
       }
 
 
+      await marketing.save(mobileNumber);
       const createdEntry = response.entry;
       notifySuccessfulQueueJoin(createdEntry.id);
       localStorage.setItem(`queue_mobile_${clinicId}`, sanitizedMobile);
@@ -260,6 +266,7 @@ export const JoinQueueIntakeDialog = ({
               </p>
             </div>
 
+            {marketing.field}
             {joinError && <p className="text-xs text-destructive font-medium">{joinError}</p>}
 
             <DialogFooter className="gap-2 pt-1">

@@ -1,3 +1,4 @@
+import { useMarketingConsent } from "@/components/MarketingConsent";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, Clock, ArrowRight, CheckCircle2, CalendarX } from "lucide-react";
@@ -118,6 +119,7 @@ export const WellnessTalks = () => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const marketing = useMarketingConsent("event_reservation");
   const [activeTalk, setActiveTalk] = useState<FeaturedTalk | null>(null);
   const [form, setForm] = useState({
     name: "",
@@ -144,6 +146,7 @@ export const WellnessTalks = () => {
   const openReserve = (talk: FeaturedTalk) => {
     setActiveTalk(talk);
     setSubmitted(false);
+    marketing.reset();
     setForm({ name: "", phone: "", email: "", attendees: "1", notes: "" });
     setReservePdpaConsent(false);
     setOpen(true);
@@ -164,7 +167,7 @@ export const WellnessTalks = () => {
     setHostOpen(true);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const result = reserveSchema.safeParse(form);
     if (!result.success) {
@@ -175,6 +178,7 @@ export const WellnessTalks = () => {
       toast.error("Please provide consent to proceed");
       return;
     }
+    await marketing.save(form.phone, form.email || undefined);
     setSubmitted(true);
     toast.success("Reservation request received");
   };
@@ -418,6 +422,7 @@ export const WellnessTalks = () => {
                 </div>
               </div>
 
+              {marketing.field}
               <DialogFooter className="gap-2">
                 <Button type="button" variant="outline" onClick={() => setOpen(false)}>
                   Cancel

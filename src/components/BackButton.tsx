@@ -1,3 +1,4 @@
+import { hasPreviousAppPage } from "@/lib/backNavigation";
 import { useNavigate, useLocation } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
 
@@ -12,11 +13,8 @@ export const BackButton = () => {
   if (location.pathname === "/") return null;
 
   const handleBack = () => {
-    if (window.history.length > 1) {
-      navigate(-1);
-    } else {
-      navigate("/");
-    }
+    if (hasPreviousAppPage(window.history.state)) navigate(-1);
+    else navigate("/", { replace: true });
   };
 
   return (

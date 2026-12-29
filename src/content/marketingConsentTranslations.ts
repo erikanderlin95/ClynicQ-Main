@@ -1,0 +1,41 @@
+import { registerArticleTranslations } from "./translationRegistry";
+registerArticleTranslations({
+ en: {
+  "marketing.wording": "I agree to receive updates, offers and promotions from ClynicQ, clinics and participating service providers via WhatsApp, SMS or email.",
+  "marketing.optional": "Optional. You may unsubscribe anytime.",
+  "marketing.withdraw": "Withdraw marketing consent", "marketing.saved": "Marketing choice recorded. Keep your private withdrawal link.",
+  "marketing.failed": "Marketing choice could not be saved. No marketing permission was recorded; your service request can continue.",
+  "marketing.yes": "Marketing consent: I explicitly agree to the following:", "marketing.no": "Marketing consent: I do not agree to receive marketing. This does not affect my service request.",
+  "marketing.title": "Marketing preferences", "marketing.info": "Marketing is optional and separate from service messages. We record your choice, timestamp, intake source, language and wording version. Declining or withdrawing does not affect access to services.",
+  "marketing.instructions": "Use the private withdrawal link provided after your intake or in your WhatsApp message. You can also paste that link below. Do not share it: anyone with the link can withdraw consent for your contact details.",
+  "marketing.linkLabel": "Private withdrawal link", "marketing.confirm": "Withdraw consent", "marketing.done": "Your ClynicQ marketing consent has been withdrawn. Your services are unchanged.",
+  "marketing.error": "Could not withdraw consent. Check your private link and try again.", "marketing.partnerNote": "For marketing sent independently by a clinic or provider, also ask that sender to stop. In a WhatsApp conversation, explicitly say whether you agree; a service enquiry alone is not marketing consent.",
+ },
+ zh: {
+  "marketing.wording": "我同意通过 WhatsApp、短信或电子邮件接收 ClynicQ、诊所及参与服务提供商的更新、优惠和推广信息。",
+  "marketing.optional": "可选。您可随时退订。", "marketing.withdraw": "撤回营销同意", "marketing.saved": "营销选择已记录。请保留您的私人撤回链接。",
+  "marketing.failed": "无法保存营销选择。未记录营销许可；您的服务请求可继续。", "marketing.yes": "营销同意：我明确同意以下内容：", "marketing.no": "营销同意：我不同意接收营销信息。这不影响我的服务请求。",
+  "marketing.title": "营销偏好", "marketing.info": "营销为可选项，与服务消息分开。我们记录您的选择、时间、来源、语言和措辞版本。拒绝或撤回不会影响服务。",
+  "marketing.instructions": "使用提交后或 WhatsApp 消息中的私人撤回链接，也可在下方粘贴。请勿分享：持有链接的人可撤回您联系方式的同意。",
+  "marketing.linkLabel": "私人撤回链接", "marketing.confirm": "撤回同意", "marketing.done": "您的 ClynicQ 营销同意已撤回。服务不受影响。", "marketing.error": "无法撤回同意。请检查私人链接后重试。",
+  "marketing.partnerNote": "如诊所或提供商独立发送营销信息，也请通知发送方停止。在 WhatsApp 对话中，请明确表示是否同意；服务咨询本身不代表营销同意。",
+ },
+ ms: {
+  "marketing.wording": "Saya bersetuju menerima kemas kini, tawaran dan promosi daripada ClynicQ, klinik dan penyedia perkhidmatan yang mengambil bahagian melalui WhatsApp, SMS atau e-mel.",
+  "marketing.optional": "Pilihan. Anda boleh berhenti melanggan pada bila-bila masa.", "marketing.withdraw": "Tarik balik persetujuan pemasaran", "marketing.saved": "Pilihan pemasaran direkodkan. Simpan pautan penarikan balik peribadi anda.",
+  "marketing.failed": "Pilihan pemasaran tidak dapat disimpan. Tiada kebenaran pemasaran direkodkan; permintaan perkhidmatan anda boleh diteruskan.", "marketing.yes": "Persetujuan pemasaran: Saya bersetuju secara jelas dengan perkara berikut:", "marketing.no": "Persetujuan pemasaran: Saya tidak bersetuju menerima pemasaran. Ini tidak menjejaskan permintaan perkhidmatan saya.",
+  "marketing.title": "Pilihan pemasaran", "marketing.info": "Pemasaran adalah pilihan dan berasingan daripada mesej perkhidmatan. Kami merekodkan pilihan, masa, sumber, bahasa dan versi teks anda. Penolakan atau penarikan balik tidak menjejaskan akses kepada perkhidmatan.",
+  "marketing.instructions": "Gunakan pautan penarikan balik peribadi selepas menghantar borang atau dalam mesej WhatsApp. Anda juga boleh menampalnya di bawah. Jangan kongsi: sesiapa yang mempunyai pautan boleh menarik balik persetujuan untuk maklumat hubungan anda.",
+  "marketing.linkLabel": "Pautan penarikan balik peribadi", "marketing.confirm": "Tarik balik persetujuan", "marketing.done": "Persetujuan pemasaran ClynicQ anda telah ditarik balik. Perkhidmatan anda tidak berubah.", "marketing.error": "Tidak dapat menarik balik persetujuan. Semak pautan peribadi anda dan cuba lagi.",
+  "marketing.partnerNote": "Untuk pemasaran yang dihantar sendiri oleh klinik atau penyedia, minta pengirim itu berhenti juga. Dalam perbualan WhatsApp, nyatakan persetujuan secara jelas; pertanyaan perkhidmatan sahaja bukan persetujuan pemasaran.",
+ },
+ ta: {
+  "marketing.wording": "ClynicQ, கிளினிக்குகள் மற்றும் பங்கேற்கும் சேவை வழங்குநர்களிடமிருந்து WhatsApp, SMS அல்லது மின்னஞ்சல் மூலம் புதுப்பிப்புகள், சலுகைகள் மற்றும் விளம்பரங்களைப் பெற நான் ஒப்புக்கொள்கிறேன்.",
+  "marketing.optional": "விருப்பத்தேர்வு. எப்போது வேண்டுமானாலும் விலகலாம்.", "marketing.withdraw": "சந்தைப்படுத்தல் சம்மதத்தைத் திரும்பப் பெறுக", "marketing.saved": "சந்தைப்படுத்தல் தேர்வு பதிவானது. தனிப்பட்ட விலகல் இணைப்பை வைத்திருங்கள்.",
+  "marketing.failed": "சந்தைப்படுத்தல் தேர்வைச் சேமிக்க முடியவில்லை. அனுமதி பதிவாகவில்லை; உங்கள் சேவைக் கோரிக்கை தொடரலாம்.", "marketing.yes": "சந்தைப்படுத்தல் சம்மதம்: பின்வருவனவற்றை நான் வெளிப்படையாக ஒப்புக்கொள்கிறேன்:", "marketing.no": "சந்தைப்படுத்தல் சம்மதம்: விளம்பரங்களைப் பெற நான் ஒப்புக்கொள்ளவில்லை. இது எனது சேவைக் கோரிக்கையைப் பாதிக்காது.",
+  "marketing.title": "சந்தைப்படுத்தல் விருப்பங்கள்", "marketing.info": "சந்தைப்படுத்தல் விருப்பமானது; சேவைச் செய்திகளிலிருந்து தனியானது. தேர்வு, நேரம், மூலம், மொழி மற்றும் வாசகப் பதிப்பைப் பதிவு செய்கிறோம். மறுப்பது அல்லது விலகுவது சேவைகளைப் பாதிக்காது.",
+  "marketing.instructions": "படிவம் சமர்ப்பித்தபின் அல்லது WhatsApp செய்தியில் உள்ள தனிப்பட்ட விலகல் இணைப்பைப் பயன்படுத்தவும். கீழேயும் ஒட்டலாம். பகிர வேண்டாம்: இணைப்பு உள்ளவர் உங்கள் தொடர்பு விவரங்களுக்கான சம்மதத்தைத் திரும்பப் பெறலாம்.",
+  "marketing.linkLabel": "தனிப்பட்ட விலகல் இணைப்பு", "marketing.confirm": "சம்மதத்தைத் திரும்பப் பெறுக", "marketing.done": "உங்கள் ClynicQ சந்தைப்படுத்தல் சம்மதம் திரும்பப் பெறப்பட்டது. சேவைகள் மாறாது.", "marketing.error": "சம்மதத்தைத் திரும்பப் பெற முடியவில்லை. தனிப்பட்ட இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+  "marketing.partnerNote": "கிளினிக் அல்லது வழங்குநர் தனியாக அனுப்பும் விளம்பரங்களுக்கு, அவர்களிடமும் நிறுத்தக் கேளுங்கள். WhatsApp உரையாடலில் சம்மதத்தை வெளிப்படையாகக் கூறுங்கள்; சேவை விசாரணை மட்டும் சந்தைப்படுத்தல் சம்மதம் அல்ல.",
+ },
+});

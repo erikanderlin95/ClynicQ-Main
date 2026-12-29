@@ -21,3 +21,5 @@
 - Community care categories use the frontend-only communityCare config; active entries reuse existing care URLs and locked entries have no destination, preserving provider pages without backend dependencies.
 - The community page renders no floating Explore sidebar tab; the header back arrow on /wellness-talks goes to the home page, while senior-care URL aliases return to /wellness-talks.
 - Nursing provider cards render from NURSING_PROVIDERS config through NursingProviderCard, with the listing owning a single expanded-provider id; new providers add config and translations only.
+- Patient marketing consent uses a shared optional field, separate service-independent writes and server-only audit/preferences tables; withdrawal is authorized by a private hashed capability token to avoid exposing contacts.
+- Back arrows use React Router's in-app history index, not browser history length, with home as the direct-entry fallback so previews and external referrers cannot trap navigation.

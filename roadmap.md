@@ -1,5 +1,15 @@
 # ClynicQ roadmap
 
+## Optional marketing consent
+- [ ] Add shared unchecked consent to every patient intake without gating service access.
+- [ ] Record choices privately and support withdrawal with audit history.
+- [ ] Verify translations, WhatsApp handoffs, backend rules and service access.
+- [ ] Confirm the external conversational WhatsApp handler if automated collection is needed.
+
+## Reliable back arrows
+- [ ] Fix SALO and audit back arrows for previous-page navigation with a home fallback.
+- [ ] Verify direct entries and in-app navigation on phone and desktop.
+
 ## Afterlife header-aligned cards
 - [x] Align every provider card with the garden header in a single column.
 - [x] Restore the compact circular WhatsApp button beside the CCOD doctor's details.

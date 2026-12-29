@@ -1,3 +1,5 @@
+import { useMarketingConsent } from "@/components/MarketingConsent";
+import { appendMarketingToWhatsApp } from "@/lib/marketingConsent";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -81,6 +83,7 @@ export const ClinicCard = ({
   const [mobileNumber, setMobileNumber] = useState("");
   const [disclaimerAgreed, setDisclaimerAgreed] = useState(false);
   const [pdpaConsent, setPdpaConsent] = useState(false);
+  const queueMarketing = useMarketingConsent("live_queue_card");
   const [showManagedCareModal, setShowManagedCareModal] = useState(false);
   const [mcName, setMcName] = useState("");
   const [mcPhone, setMcPhone] = useState("");
@@ -92,6 +95,7 @@ export const ClinicCard = ({
   const [mcSubmitting, setMcSubmitting] = useState(false);
   const [mcCaseId, setMcCaseId] = useState("");
   const [mcPdpaConsent, setMcPdpaConsent] = useState(false);
+  const mcMarketing = useMarketingConsent("managed_care_card");
   const [joinLoading, setJoinLoading] = useState(false);
   const [joinError, setJoinError] = useState("");
   const [showLeaveDialog, setShowLeaveDialog] = useState(false);
@@ -109,6 +113,7 @@ export const ClinicCard = ({
   const [leadDisclaimerAgreed, setLeadDisclaimerAgreed] = useState(false);
   const [leadPdpaConsent, setLeadPdpaConsent] = useState(false);
   const [leadSubmitting, setLeadSubmitting] = useState(false);
+  const bookingMarketing = useMarketingConsent("booking_card");
   const [bookingCaseId, setBookingCaseId] = useState("");
   const [bookingRedirectUrl, setBookingRedirectUrl] = useState("");
   const [bookingRedirectType, setBookingRedirectType] = useState("");
@@ -151,6 +156,7 @@ export const ClinicCard = ({
         status: "pending_coordinator_review",
       } as any);
       if (error) throw error;
+      await mcMarketing.save(mcPhone);
       setMcCaseId(caseId);
       setMcSubmitted(true);
     } catch (err: any) {
@@ -172,6 +178,7 @@ export const ClinicCard = ({
     setMcSubmitting(false);
     setMcCaseId("");
     setMcPdpaConsent(false);
+    mcMarketing.reset();
   };
 
   useEffect(() => {
@@ -269,6 +276,7 @@ export const ClinicCard = ({
     setPatientNric("");
     setDisclaimerAgreed(false);
     setPdpaConsent(false);
+    queueMarketing.reset();
     setJoinError("");
   };
 
@@ -313,6 +321,7 @@ export const ClinicCard = ({
       const payload = response ?? error;
       if (status !== 200 || payload?.error) {
         if (payload?.code === "ALREADY_IN_QUEUE") {
+          await queueMarketing.save(mobileNumber);
           // Restore the existing active queue state instead of just erroring
           localStorage.setItem(`queue_mobile_${id}`, sanitizedMobile);
           if (patientNric.trim()) localStorage.setItem(`queue_nric_${id}`, patientNric.trim().toUpperCase());
@@ -336,6 +345,7 @@ export const ClinicCard = ({
         return;
       }
 
+      await queueMarketing.save(mobileNumber);
       const createdEntry = response.entry;
       localStorage.setItem(`queue_mobile_${id}`, sanitizedMobile);
       if (patientNric.trim()) localStorage.setItem(`queue_nric_${id}`, patientNric.trim().toUpperCase());
@@ -396,6 +406,7 @@ export const ClinicCard = ({
         },
       });
 
+      const marketingText = response?.success ? await bookingMarketing.save(leadMobile) : "";
       const caseId = response?.case_id || "";
       setBookingCaseId(caseId);
 
@@ -412,7 +423,7 @@ export const ClinicCard = ({
       }
 
       setShowBookingLead(false);
-      if (redirectUrl) window.open(redirectUrl, "_blank");
+      if (redirectUrl) window.open(appendMarketingToWhatsApp(redirectUrl, marketingText), "_blank");
     } catch (err) {
       console.error("Lead save error:", err);
       toast.error("Something went wrong. Please try again.");
@@ -434,6 +445,7 @@ export const ClinicCard = ({
     setLeadNotes("");
     setLeadDisclaimerAgreed(false);
     setLeadPdpaConsent(false);
+    bookingMarketing.reset();
     setBookingCaseId("");
     setBookingRedirectUrl("");
     setBookingRedirectType("");
@@ -758,7 +770,8 @@ export const ClinicCard = ({
     </Card>
 
     {/* Queue Join with Disclaimer + Checkbox */}
-    <Dialog open={showDisclaimer} onOpenChange={(open) => { setShowDisclaimer(open); if (!open) { setJoinError(""); setDisclaimerAgreed(false); setPdpaConsent(false); } }}>
+    <Dialog open={showDisclaimer} onOpenChange={(open) => { setShowDisclaimer(open); if (!open) { setJoinError(""); setDisclaimerAgreed(false); setPdpaConsent(false);
+    queueMarketing.reset(); } }}>
       <DialogContent className="max-w-sm max-h-[85vh] overflow-y-auto visible-scrollbar">
         <DialogHeader>
           <DialogTitle className="text-base text-foreground">Join Queue Remotely</DialogTitle>
@@ -862,6 +875,7 @@ export const ClinicCard = ({
             </p>
           </div>
 
+          {queueMarketing.field}
           {joinError && (
             <p className="text-xs text-destructive font-medium">{joinError}</p>
           )}
@@ -882,7 +896,8 @@ export const ClinicCard = ({
     </Dialog>
 
     {/* Booking Lead Capture Dialog — Full Intake */}
-    <Dialog open={showBookingLead} onOpenChange={(open) => { setShowBookingLead(open); if (!open) { setLeadDisclaimerAgreed(false); setLeadPdpaConsent(false); } }}>
+    <Dialog open={showBookingLead} onOpenChange={(open) => { setShowBookingLead(open); if (!open) { setLeadDisclaimerAgreed(false); setLeadPdpaConsent(false);
+    bookingMarketing.reset(); } }}>
       <DialogContent className="max-w-sm max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-base">{bookingPreferWhatsApp ? "Continue to Clinic WhatsApp" : "Continue to Clinic Booking"}</DialogTitle>
@@ -947,6 +962,7 @@ export const ClinicCard = ({
             </p>
           </div>
         </div>
+        {bookingMarketing.field}
         <DialogFooter className="gap-2 pt-1">
           <Button variant="outline" size="sm" onClick={() => setShowBookingLead(false)}>Cancel</Button>
           <Button 
@@ -998,6 +1014,7 @@ export const ClinicCard = ({
               </Label>
             </div>
 
+            {mcMarketing.field}
             <div className="border-t pt-4">
               <p className="text-xs text-muted-foreground mb-3">{NMG_ATTRIBUTION_TAG}</p>
               <Button className="w-full" onClick={handleManagedCareSubmit} disabled={mcSubmitting || !mcPdpaConsent}>
@@ -1021,7 +1038,7 @@ export const ClinicCard = ({
               className="w-full"
               onClick={() => {
                 const message = encodeURIComponent(`Hi, I have a managed care request. My Case ID is: ${mcCaseId}. Please assist me.`);
-                window.open(`https://wa.me/?text=${message}`, "_blank");
+                window.open(appendMarketingToWhatsApp(`https://wa.me/?text=${message}`, mcMarketing.handoff), "_blank");
               }}
             >
               <WhatsAppIcon className="mr-2 h-4 w-4 text-primary-foreground" />

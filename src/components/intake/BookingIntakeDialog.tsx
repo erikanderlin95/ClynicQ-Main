@@ -1,3 +1,5 @@
+import { useMarketingConsent } from "@/components/MarketingConsent";
+import { appendMarketingToWhatsApp } from "@/lib/marketingConsent";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -47,6 +49,7 @@ export const BookingIntakeDialog = ({
   const [leadDisclaimerAgreed, setLeadDisclaimerAgreed] = useState(false);
   const [leadPdpaConsent, setLeadPdpaConsent] = useState(false);
   const [leadSubmitting, setLeadSubmitting] = useState(false);
+  const marketing = useMarketingConsent("booking_profile");
 
   const [showBookingConfirm, setShowBookingConfirm] = useState(false);
   const [bookingCaseId, setBookingCaseId] = useState("");
@@ -61,6 +64,7 @@ export const BookingIntakeDialog = ({
     setLeadNotes("");
     setLeadDisclaimerAgreed(false);
     setLeadPdpaConsent(false);
+    marketing.reset();
   };
 
   const handleSaveBookingLead = async () => {
@@ -118,6 +122,7 @@ export const BookingIntakeDialog = ({
         },
       });
 
+      const marketingText = response?.success ? await marketing.save(leadMobile) : "";
       const caseId = response?.case_id || "";
       setBookingCaseId(caseId);
 
@@ -133,7 +138,7 @@ export const BookingIntakeDialog = ({
       }
 
       onOpenChange(false);
-      if (redirectUrl) window.open(redirectUrl, "_blank");
+      if (redirectUrl) window.open(appendMarketingToWhatsApp(redirectUrl, marketingText), "_blank");
     } catch (err) {
       console.error("Lead save error:", err);
       toast.error("Something went wrong. Please try again.");
@@ -242,6 +247,7 @@ export const BookingIntakeDialog = ({
               </p>
             </div>
           </div>
+          {marketing.field}
           <DialogFooter className="gap-2 pt-1">
             <Button variant="outline" size="sm" onClick={() => onOpenChange(false)}>
               Cancel

@@ -1,3 +1,5 @@
+import { useMarketingConsent } from "@/components/MarketingConsent";
+import { appendMarketingToWhatsApp } from "@/lib/marketingConsent";
 import { useState } from "react";
 import { MapPin, Clock, Stethoscope, Info, ChevronDown, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
@@ -24,20 +26,21 @@ export function HouseCallProviderCard({ provider }: { provider: HouseCallProvide
   const [notes, setNotes] = useState("");
   const [agree, setAgree] = useState(false);
   const [consent, setConsent] = useState(false);
+  const marketing = useMarketingConsent("house_call");
   const waUrl = houseCallWhatsAppUrl(provider.whatsapp, name, notes);
   const fieldId = (field: string) => `${provider.id}-${field}`;
   const turquoise = provider.theme === "turquoise";
   const iconColour = turquoise ? "text-primary" : "text-home-kidney";
   const buttonColour = turquoise ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-home-kidney text-home-kidney-foreground hover:bg-home-kidney/90";
 
-  const reset = () => { setName(""); setMobile(""); setNotes(""); setAgree(false); setConsent(false); };
-  const submit = () => {
+  const reset = () => { setName(""); setMobile(""); setNotes(""); setAgree(false); setConsent(false); marketing.reset(); };
+  const submit = async () => {
     if (!name.trim() || !mobile.trim()) return toast.error(t("kidneyLife.errFill"));
     if (!validMobile(mobile)) return toast.error(t("kidneyLife.errMobile"));
     if (!waUrl) return toast.error(t("kidneyLife.whatsappPending"));
     // User-initiated handoff: opens WhatsApp in a new tab without navigating away from the app.
     const link = document.createElement("a");
-    link.href = waUrl;
+    link.href = appendMarketingToWhatsApp(waUrl, await marketing.save(mobile));
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     document.body.appendChild(link);
@@ -125,6 +128,7 @@ export function HouseCallProviderCard({ provider }: { provider: HouseCallProvide
               <p className="text-[10px] leading-tight text-muted-foreground">{t("kidneyLife.emergency")}</p>
             </div>
           </div>
+          {marketing.field}
           <DialogFooter className="gap-2 pt-1">
             <Button variant="outline" size="sm" onClick={() => setOpen(false)}>{t("kidneyLife.cancel")}</Button>
             <Button size="sm" onClick={submit} disabled={!agree || !consent} className={`font-bold ${buttonColour}`}>{t("kidneyLife.continue")}</Button>

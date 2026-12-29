@@ -1,3 +1,4 @@
+import { MarketingPreferences } from "@/components/MarketingPreferences";
 const Privacy = () => {
   return (
     <main className="min-h-screen bg-background py-12 px-4">
@@ -8,6 +9,7 @@ const Privacy = () => {
           <p className="text-sm text-muted-foreground mt-2">ClynicQ is operated by EALVON PTE LTD.</p>
         </header>
 
+        <MarketingPreferences />
         <section className="space-y-6 text-foreground text-sm leading-relaxed">
           <div>
             <h2 className="text-lg font-semibold mb-2">1. What We Collect</h2>

@@ -1,3 +1,5 @@
+import { useMarketingConsent } from "@/components/MarketingConsent";
+import { appendMarketingToWhatsApp } from "@/lib/marketingConsent";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -52,12 +54,14 @@ export const ManagedCareModal = ({
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [caseId, setCaseId] = useState("");
+  const marketing = useMarketingConsent("managed_care_modal");
 
   const reset = () => {
     setName("");
     setPhone("");
     setUrgency("flexible");
     setPdpaConsent(false);
+    marketing.reset();
     setSubmitted(false);
     setSubmitting(false);
     setCaseId("");
@@ -91,6 +95,7 @@ export const ManagedCareModal = ({
         status: "pending_coordinator_review",
       } as any);
       if (error) throw error;
+      await marketing.save(phone);
       setCaseId(newCaseId);
       setSubmitted(true);
     } catch (err: any) {
@@ -144,6 +149,7 @@ export const ManagedCareModal = ({
                 </Label>
             </div>
 
+            {marketing.field}
             <div className="border-t pt-4">
               <p className="text-xs text-muted-foreground mb-3">{NMG_ATTRIBUTION_TAG}</p>
               <Button className="w-full" onClick={handleSubmit} disabled={submitting || !pdpaConsent}>
@@ -167,7 +173,7 @@ export const ManagedCareModal = ({
               className="w-full"
               onClick={() => {
                 const message = encodeURIComponent(`Hi, I have a managed care request. My Case ID is: ${caseId}. Please assist me.`);
-                window.open(`https://wa.me/?text=${message}`, "_blank");
+                window.open(appendMarketingToWhatsApp(`https://wa.me/?text=${message}`, marketing.handoff), "_blank");
               }}
             >
               <WhatsAppIcon className="mr-2 h-4 w-4 text-primary-foreground" />

@@ -39,7 +39,7 @@ export default function SaloProfile() {
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
       </Helmet>
       <div className="min-h-screen bg-background">
-        <Navbar backTo="/home-care" />
+        <Navbar />
         <main className="salo-provider container max-w-5xl px-4 md:px-6 py-4 md:py-8">
           <header className="mb-5 pr-10 md:pr-0">
             <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-snug">{t("salo.name")}</h1>

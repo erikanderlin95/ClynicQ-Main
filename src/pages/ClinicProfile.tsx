@@ -1,3 +1,4 @@
+import { useMarketingConsent } from "@/components/MarketingConsent";
 import { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -134,6 +135,7 @@ const ClinicProfile = () => {
   const [managedCareSubmitted, setManagedCareSubmitted] = useState(false);
   const [mcName, setMcName] = useState("");
   const [mcPhone, setMcPhone] = useState("");
+  const marketing = useMarketingConsent("managed_care_profile");
   const [mcTiming, setMcTiming] = useState("");
   const [mcConcern, setMcConcern] = useState("");
   const [mcSubmitting, setMcSubmitting] = useState(false);
@@ -251,12 +253,13 @@ const ClinicProfile = () => {
     }
   };
 
-  const handleManagedCareSubmit = () => {
+  const handleManagedCareSubmit = async () => {
     if (!mcName.trim() || !mcPhone.trim()) {
       toast.error(t('clinicProfile.fieldName') + " & " + t('clinicProfile.fieldPhone') + " required");
       return;
     }
     setMcSubmitting(true);
+    await marketing.save(mcPhone);
     // Demo: simulate submission
     console.log(`[MANAGED CARE] ${NMG_ATTRIBUTION_TAG}`);
     console.log(`[MANAGED CARE] Clinic: ${clinic?.name}, Name: ${mcName}, Phone: ${mcPhone}`);
@@ -777,7 +780,7 @@ const ClinicProfile = () => {
       <Footer />
 
       {/* Managed Care Request Modal */}
-      <Dialog open={showManagedCareModal} onOpenChange={setShowManagedCareModal}>
+      <Dialog open={showManagedCareModal} onOpenChange={value => { setShowManagedCareModal(value); if (!value) marketing.reset(); }}>
         <DialogContent>
           {!managedCareSubmitted ? (
             <>
@@ -827,6 +830,7 @@ const ClinicProfile = () => {
                   />
                 </div>
               </div>
+              {marketing.field}
               <DialogFooter>
                 <Button
                   onClick={handleManagedCareSubmit}

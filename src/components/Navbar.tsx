@@ -1,3 +1,4 @@
+import { hasPreviousAppPage } from "@/lib/backNavigation";
 import { Button } from "@/components/ui/button";
 import { HelpCircle, Menu, ChevronLeft } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
@@ -40,23 +41,8 @@ export const Navbar = ({ onRestartTour, backTo }: NavbarProps = {}) => {
 
   const showBack = location.pathname !== "/";
   const handleBack = () => {
-    if (backTo) {
-      navigate(backTo);
-      return;
-    }
-    if (location.pathname === "/senior-day-care" || location.pathname === "/hovi-care") {
-      navigate("/wellness-talks");
-      return;
-    }
-    if (location.pathname === "/wellness-talks") {
-      navigate("/");
-      return;
-    }
-    if (window.history.length > 1) {
-      navigate(-1);
-    } else {
-      navigate("/");
-    }
+    if (hasPreviousAppPage(window.history.state)) navigate(-1);
+    else navigate("/", { replace: true });
   };
 
   useEffect(() => {

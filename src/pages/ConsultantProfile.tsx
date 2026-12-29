@@ -1,3 +1,4 @@
+import { hasPreviousAppPage } from "@/lib/backNavigation";
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -100,7 +101,7 @@ const ConsultantProfile = () => {
           <h1 className="text-2xl font-bold text-foreground mb-4">
             {t("consultant.notFound")}
           </h1>
-          <Button onClick={() => navigate("/consultants")}>
+          <Button onClick={() => hasPreviousAppPage(window.history.state) ? navigate(-1) : navigate("/", { replace: true })}>
             <ArrowLeft className="mr-2 h-4 w-4" />
             {t("consultant.backToList")}
           </Button>
@@ -120,7 +121,7 @@ const ConsultantProfile = () => {
             variant="ghost"
             size="sm"
             className="mb-4 sm:mb-6 text-xs sm:text-sm"
-            onClick={() => navigate("/consultants")}
+            onClick={() => hasPreviousAppPage(window.history.state) ? navigate(-1) : navigate("/", { replace: true })}
           >
             <ArrowLeft className="mr-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" />
             {t("consultant.backToList")}

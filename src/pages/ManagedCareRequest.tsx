@@ -1,3 +1,6 @@
+import { hasPreviousAppPage } from "@/lib/backNavigation";
+import { useMarketingConsent } from "@/components/MarketingConsent";
+import { appendMarketingToWhatsApp } from "@/lib/marketingConsent";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -39,6 +42,7 @@ const ManagedCareRequest = () => {
   const [contactName, setContactName] = useState("");
   const [contactNumber, setContactNumber] = useState("");
   const [pdpaConsent, setPdpaConsent] = useState(false);
+  const marketing = useMarketingConsent("managed_care_page");
 
   useEffect(() => {
     const fetchClinic = async () => {
@@ -84,6 +88,7 @@ const ManagedCareRequest = () => {
         status: "pending_coordinator_review",
       } as any);
       if (error) throw error;
+      await marketing.save(contactNumber);
       setCaseId(newCaseId);
       setSubmitted(true);
       console.log(`[MANAGED CARE] Case ${newCaseId} created for clinic: ${clinic?.name}`);
@@ -107,7 +112,7 @@ const ManagedCareRequest = () => {
         <Button
           variant="ghost"
           className="mb-6"
-          onClick={() => navigate(`/clinic/${id}`)}
+          onClick={() => hasPreviousAppPage(window.history.state) ? navigate(-1) : navigate("/", { replace: true })}
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back to Clinic
@@ -148,7 +153,8 @@ const ManagedCareRequest = () => {
                 </Label>
               </div>
 
-              <div className="border-t pt-4">
+              {marketing.field}
+            <div className="border-t pt-4">
                 <p className="text-xs text-muted-foreground mb-4">{NMG_ATTRIBUTION_TAG}</p>
                 <Button
                   size="lg"
@@ -177,7 +183,7 @@ const ManagedCareRequest = () => {
                 className="w-full"
                 onClick={() => {
                   const message = encodeURIComponent(`Hi, I have a managed care request. My Case ID is: ${caseId}. Please assist me.`);
-                  window.open(`https://wa.me/?text=${message}`, "_blank");
+                  window.open(appendMarketingToWhatsApp(`https://wa.me/?text=${message}`, marketing.handoff), "_blank");
                 }}
               >
                 <WhatsAppIcon className="mr-2 h-5 w-5 text-primary-foreground" />

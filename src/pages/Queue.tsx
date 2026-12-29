@@ -1,3 +1,5 @@
+import { useMarketingConsent } from "@/components/MarketingConsent";
+import { appendMarketingToWhatsApp } from "@/lib/marketingConsent";
 import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -48,6 +50,7 @@ export default function Queue() {
   const [visitReason, setVisitReason] = useState("");
   const [visitType, setVisitType] = useState("General Consultation");
   const [disclaimerAgreed, setDisclaimerAgreed] = useState(false);
+  const marketing = useMarketingConsent("live_queue_page");
   const [previousPosition, setPreviousPosition] = useState<number | null>(null);
   const [showQueueShiftAlert, setShowQueueShiftAlert] = useState(false);
   
@@ -251,6 +254,7 @@ export default function Queue() {
 
       if (error) throw error;
 
+      await marketing.save(mobileNumber || "", user?.email);
       if (mobileNumber) {
         localStorage.setItem(`queue_mobile_${clinicId}`, mobileNumber);
       }
@@ -550,6 +554,7 @@ export default function Queue() {
                 className="resize-none"
               />
             </div>
+            {marketing.field}
             <Button onClick={joinQueue} className="w-full" size="lg">
               {t("queue.preConsult.continue")}
             </Button>
