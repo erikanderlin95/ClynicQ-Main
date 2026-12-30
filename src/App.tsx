@@ -37,6 +37,7 @@ const BMICalculator = lazy(() => import("./pages/BMICalculator"));
 const HealthTools = lazy(() => import("./pages/HealthTools"));
 const SugarHabit = lazy(() => import("./pages/SugarHabit"));
 const Privacy = lazy(() => import("./pages/Privacy"));
+const MarketingPreferencesPage = lazy(() => import("./pages/MarketingPreferencesPage"));
 import NotFound from "./pages/NotFound";
 const BlogArticle = lazy(() => import("./pages/BlogArticle"));
 const BlogEyecare = lazy(() => import("./pages/BlogEyecare"));
@@ -98,6 +99,7 @@ const App = () => (
             <Route path="/explore-health/bmi-calculator" element={<BMICalculator />} />
             <Route path="/explore-health/sugar-habit" element={<SugarHabit />} />
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="/marketing-preferences" element={<MarketingPreferencesPage />} />
             <Route path="/wellness-talks" element={<WellnessTalksPage />} />
             <Route path="/senior-day-care" element={<HoviCare />} />
             <Route path="/hovi-care" element={<HoviCare />} />

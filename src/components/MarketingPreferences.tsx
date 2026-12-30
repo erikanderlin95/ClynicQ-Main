@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import "@/content/marketingConsentTranslations";
 export function MarketingPreferences() {
  const { t } = useLanguage();
- const [link, setLink] = useState(() => window.location.hash.startsWith("#marketing=") ? window.location.hash.slice(10) : "");
+ const [link, setLink] = useState(() => window.location.hash.startsWith("#marketing=") ? window.location.hash.slice("#marketing=".length) : "");
  const [pending, setPending] = useState(false);
  const [result, setResult] = useState("");
  const withdraw = async () => {

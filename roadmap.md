@@ -1,5 +1,10 @@
 # ClynicQ roadmap
 
+## Revised consent wording and Privacy Policy
+- [ ] Apply the shorter checkbox heading and supporting text in four languages.
+- [ ] Replace the policy card with a static numbered marketing section.
+- [ ] Preserve audit history and withdrawal on a separate preferences page; verify both.
+
 ## Optional marketing consent
 - [ ] Add shared unchecked consent to every patient intake without gating service access.
 - [ ] Record choices privately and support withdrawal with audit history.

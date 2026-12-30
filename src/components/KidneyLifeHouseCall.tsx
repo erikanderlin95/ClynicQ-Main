@@ -38,14 +38,12 @@ export function HouseCallProviderCard({ provider }: { provider: HouseCallProvide
     if (!name.trim() || !mobile.trim()) return toast.error(t("kidneyLife.errFill"));
     if (!validMobile(mobile)) return toast.error(t("kidneyLife.errMobile"));
     if (!waUrl) return toast.error(t("kidneyLife.whatsappPending"));
-    // User-initiated handoff: opens WhatsApp in a new tab without navigating away from the app.
-    const link = document.createElement("a");
-    link.href = appendMarketingToWhatsApp(waUrl, await marketing.save(mobile));
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    // Reserve the tab during the user's click so a slow consent save does not lose mobile user activation.
+    const tab = window.open("about:blank", "_blank");
+    if (tab) tab.opener = null;
+    const url = appendMarketingToWhatsApp(waUrl, await marketing.save(mobile));
+    if (tab) tab.location.replace(url);
+    else window.location.assign(url);
     setOpen(false);
   };
 

@@ -277,6 +277,7 @@ export default function Queue() {
   };
 
   const handleJoinQueueClick = () => {
+    marketing.reset();
     setShowDisclaimerDialog(true);
   };
 

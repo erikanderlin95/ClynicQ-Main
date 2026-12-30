@@ -16,8 +16,9 @@ export function MarketingConsent({ checked, onChange }: { checked: boolean; onCh
   return <div className="space-y-1 text-left" data-testid="marketing-consent">
     <div className="flex items-start gap-2">
       <Checkbox id={id} checked={checked} onCheckedChange={value => onChange(value === true)} className="mt-0.5 shrink-0" />
-      <Label htmlFor={id} className="cursor-pointer text-[11px] font-normal leading-snug">{t("marketing.wording")}</Label>
+      <Label htmlFor={id} className="cursor-pointer text-[11px] font-normal leading-snug">{t("marketing.heading")}</Label>
     </div>
+    <p className="pl-6 text-[11px] leading-snug text-muted-foreground">{t("marketing.wording")}</p>
     <p className="pl-6 text-[10px] leading-snug text-muted-foreground">{t("marketing.optional")} {" "}<Link to="/privacy#marketing" target="_blank" rel="noopener noreferrer" className="text-primary underline">{t("footer.privacyPolicy")}</Link></p>
   </div>;
 }
@@ -32,8 +33,8 @@ export function useMarketingConsent(source: Source) {
         action: "record", mobile, ...(email ? { email } : {}), consent: checked, source, version: CONSENT_VERSION, language,
       } });
       if (error || !data?.success || !data?.token) throw new Error("consent failed");
-      const path = `/privacy#marketing=${data.token}`;
-      const message = `${checked ? `${t("marketing.yes")}\n${t("marketing.wording")}` : t("marketing.no")}\n${t("marketing.optional")}\n${t("marketing.withdraw")}: ${window.location.origin}${path}`;
+      const path = `/marketing-preferences#marketing=${data.token}`;
+      const message = `${checked ? `${t("marketing.yes")}\n${t("marketing.heading")}\n${t("marketing.wording")}` : t("marketing.no")}\n${t("marketing.optional")}\n${t("marketing.withdraw")}: ${window.location.origin}${path}`;
       setHandoff(message);
       if (checked) toast(t("marketing.saved"), { duration: 20000, action: { label: t("marketing.withdraw"), onClick: () => window.open(path, "_blank", "noopener,noreferrer") } });
       return message;

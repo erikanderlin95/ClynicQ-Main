@@ -1,5 +1,11 @@
-import { MarketingPreferences } from "@/components/MarketingPreferences";
+import { Navigate, useLocation } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
+import "@/content/marketingConsentTranslations";
+import "@/content/privacyDisclosureTranslations";
 const Privacy = () => {
+  const { t } = useLanguage();
+  const { hash } = useLocation();
+  if (/^#marketing=[a-f0-9]{64}$/.test(hash)) return <Navigate to={`/marketing-preferences${hash}`} replace />;
   return (
     <main className="min-h-screen bg-background py-12 px-4">
       <article className="max-w-3xl mx-auto">
@@ -9,7 +15,6 @@ const Privacy = () => {
           <p className="text-sm text-muted-foreground mt-2">ClynicQ is operated by EALVON PTE LTD.</p>
         </header>
 
-        <MarketingPreferences />
         <section className="space-y-6 text-foreground text-sm leading-relaxed">
           <div>
             <h2 className="text-lg font-semibold mb-2">1. What We Collect</h2>
@@ -64,8 +69,24 @@ const Privacy = () => {
             <p>You may request access to, correction of, or withdrawal of consent for your personal data at any time.</p>
           </div>
 
+          <div id="marketing">
+            <h2 className="text-lg font-semibold mb-2">8. {t("marketing.policyTitle")}</h2>
+            <p className="mb-2">{t("marketing.policyIntro")}</p>
+            <p>{t("marketing.policyBody")}</p>
+          </div>
+
           <div>
-            <h2 className="text-lg font-semibold mb-2">8. Contact</h2>
+            <h2 className="text-lg font-semibold mb-2">9. {t("marketing.analyticsTitle")}</h2>
+            <p className="mb-2">{t("marketing.analyticsBasic")}</p>
+            <p className="mb-2">{t("marketing.analyticsDetails")}</p>
+            <p className="mb-2">{t("marketing.analyticsClicks")}</p>
+            <p className="mb-2">{t("marketing.analyticsPrivacy")} <a href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline">{t("marketing.lovablePrivacy")}</a> {t("marketing.analyticsRetention")}</p>
+            <p className="mb-2">{t("marketing.hostingCookie")}</p>
+            <p>{t("marketing.otherStorage")}</p>
+          </div>
+
+          <div>
+            <h2 className="text-lg font-semibold mb-2">10. Contact</h2>
             <p>For any questions or requests regarding your personal data, please contact us at:</p>
             <p className="mt-1">Email: <a href="mailto:hello@ealvon.com" className="text-primary underline">hello@ealvon.com</a></p>
           </div>
