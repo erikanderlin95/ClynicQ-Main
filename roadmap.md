@@ -1,3 +1,7 @@
+## Compact right-hand desktop clinic gallery
+- [x] Move clinic identity, services and actions left, with fixed-size photo tiles and a compact video preview right.
+- [x] Verify all clinic types, overflow gallery navigation and unchanged phone/tablet layouts.
+
 ## Desktop experience and mobile QR prompt
 - [x] Refine desktop navigation, homepage spacing, clinic filters and service-card layouts without changing tablet or mobile.
 - [x] Add a four-language desktop-only QR prompt shown once per browsing session.

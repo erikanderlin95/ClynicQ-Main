@@ -26,17 +26,13 @@ export const DesktopClinicGallery = ({ name, photos, videoUrl, onVideoPlay, onVi
 
   return (
     <div className="hidden space-y-2 lg:block" data-testid="desktop-clinic-gallery">
-      <button type="button" onClick={() => setSelected(0)} aria-label={label("clinicGallery.open")}
-        className="block aspect-[4/3] w-full overflow-hidden rounded-xl bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-        <img src={photos[0]} alt={label("clinicGallery.photo")} className="h-full w-full object-cover" />
-      </button>
-      <div className="grid grid-cols-4 gap-2" data-testid="desktop-gallery-thumbnails">
+      <div className="flex gap-2" data-testid="desktop-gallery-thumbnails">
         {thumbnails.map((photo, i) => {
           const more = i === 3 && additionalCount > 0;
           return (
             <button key={`${photo}-${i}`} type="button" onClick={() => setSelected(i)}
               aria-label={more ? t("clinicGallery.more").replace("{count}", String(additionalCount)) : label("clinicGallery.open", i + 1)}
-              className="relative aspect-square w-full overflow-hidden rounded-lg bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <img src={photo} alt={label("clinicGallery.photo", i + 1)} loading="lazy" className="h-full w-full object-cover" />
               {more && <span className="absolute inset-0 flex items-center justify-center bg-foreground/65 text-2xl font-bold text-background">+{additionalCount}</span>}
             </button>
@@ -46,7 +42,13 @@ export const DesktopClinicGallery = ({ name, photos, videoUrl, onVideoPlay, onVi
       {videoUrl && (
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="outline" className="h-9 w-full gap-2 text-sm"><Play className="h-4 w-4" />{t("clinicGallery.video")}</Button>
+            <button type="button" aria-label={t("clinicGallery.video")}
+              className="group relative block h-[108px] w-48 overflow-hidden rounded-lg bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img src={photos[0]} alt="" className="h-full w-full object-cover" loading="lazy" />
+              <span className="absolute inset-0 flex items-center justify-center bg-foreground/25 group-hover:bg-foreground/15">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-background/90 shadow-sm"><Play className="ml-0.5 h-5 w-5 fill-primary text-primary" /></span>
+              </span>
+            </button>
           </DialogTrigger>
           <DialogContent closeLabel={t("clinicGallery.close")} aria-describedby={undefined} className="max-w-4xl">
             <DialogHeader><DialogTitle>{t("clinicGallery.video")}</DialogTitle></DialogHeader>

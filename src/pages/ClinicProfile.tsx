@@ -303,9 +303,9 @@ const ClinicProfile = () => {
       <Navbar />
       
       <main className="container px-3 md:px-6 py-4 sm:py-8 lg:max-w-7xl lg:py-6">
-        <div className="space-y-4 sm:space-y-8 lg:space-y-0 lg:grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-x-6 lg:gap-y-4 lg:items-start">
+        <div className="space-y-4 sm:space-y-8 lg:space-y-0 lg:grid lg:grid-cols-[minmax(0,1fr)_408px] lg:gap-x-6 lg:gap-y-4 lg:items-start">
           {/* Header */}
-          <div className="space-y-3 lg:col-start-2 lg:row-start-1 lg:min-w-0">
+          <div className="space-y-3 lg:col-start-1 lg:row-start-1 lg:min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
               <div className="space-y-2">
                 <div className="flex items-center gap-2.5 flex-wrap">
@@ -381,7 +381,7 @@ const ClinicProfile = () => {
             const thumbnail = displayPhotos[0];
 
             return (
-              <div className="space-y-2 lg:col-start-1 lg:row-start-1 lg:row-span-4 lg:min-w-0">
+              <div className="space-y-2 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:min-w-0">
                 <DesktopClinicGallery key={clinic.id} name={clinic.name} photos={allPhotos} videoUrl={videoUrl}
                   onVideoPlay={() => logVideoEvent("play")} onVideoPause={() => logVideoEvent("pause")} onVideoTimeUpdate={handleVideoTimeUpdate} />
                 {videoUrl && (
@@ -478,7 +478,7 @@ const ClinicProfile = () => {
           })()}
 
           {/* Services Offered */}
-          <Card className="p-3 sm:p-4 lg:col-start-2 lg:row-start-2">
+          <Card className="p-3 sm:p-4 lg:col-start-1 lg:row-start-2">
             <h2 className="text-base sm:text-xl font-bold mb-2 sm:mb-3">Services Offered</h2>
             {(() => {
               const services = clinic.services && clinic.services.length > 0
@@ -592,11 +592,11 @@ const ClinicProfile = () => {
 
             const cols = ctas.length >= 4 ? 'sm:grid-cols-2' : ctas.length === 3 ? 'sm:grid-cols-3 lg:grid-cols-2' : ctas.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-1';
             return (
-              <div className={`grid grid-cols-1 ${cols} gap-2.5 sm:gap-3 lg:col-start-2 lg:row-start-3`}>{ctas}</div>
+              <div className={`grid grid-cols-1 ${cols} gap-2.5 sm:gap-3 lg:col-start-1 lg:row-start-3`}>{ctas}</div>
             );
           })()}
           {!isManagedCareType(clinic.type) && (clinic.booking_url || clinic.phone) && (
-            <p className="text-[11px] text-center text-muted-foreground mt-1 lg:col-start-2 lg:row-start-4 lg:mt-0">
+            <p className="text-[11px] text-center text-muted-foreground mt-1 lg:col-start-1 lg:row-start-4 lg:mt-0">
               {t("clinicProfile.appointmentHandledByClinic")}
             </p>
           )}
