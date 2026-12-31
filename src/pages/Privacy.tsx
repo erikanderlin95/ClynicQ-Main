@@ -25,8 +25,8 @@ const Privacy = () => {
 
           <div id="marketing">
             <h2 className="text-lg font-semibold mb-2">8. {t("marketing.policyTitle")}</h2>
-            <p className="mb-2">{t("marketing.policyIntro")}</p>
-            <p>{t("marketing.policyBody")}</p>
+            <p className="mb-2">{t("privacy.marketingIntro")}</p>
+            <p>{t("privacy.marketingBody")}</p>
           </div>
 
           <div>
