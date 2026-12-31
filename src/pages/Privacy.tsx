@@ -31,6 +31,7 @@ const Privacy = () => {
 
           <div>
             <h2 className="text-lg font-semibold mb-2">9. {t("privacy.websiteStorageTitle")}</h2>
+            <p className="mb-2">{t("privacy.analyticsBody")}</p>
             <p>{t("privacy.hostingCookie")}</p>
           </div>
 

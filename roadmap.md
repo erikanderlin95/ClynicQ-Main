@@ -4,9 +4,10 @@
 - [x] Verify desktop, tablet and phone layouts, QR scanning and unchanged clinic behaviour.
 
 ## Privacy Policy refinements
-- [ ] Simplify Section 5 retention wording without new commitments.
-- [ ] Use "participating care providers" in Section 8 and refine Sections 9–10 as confirmed.
-- [ ] Verify all four languages and leave functionality unchanged.
+- [x] Simplify Section 5 retention wording without new commitments.
+- [x] Use "participating care providers" in Section 8 and add vendor-neutral Section 9 analytics/storage wording.
+- [ ] Add confirmed Data Protection Officer contact details to Section 10.
+- [x] Verify all four languages and leave functionality unchanged.
 
 # ClynicQ roadmap
 

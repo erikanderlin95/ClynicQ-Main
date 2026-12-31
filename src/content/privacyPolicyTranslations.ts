@@ -13,7 +13,7 @@ registerArticleTranslations({
     "privacy.title4": "External Services",
     "privacy.body4": "Booking and WhatsApp links take you to external services. WhatsApp messages may include your request details and marketing choice. Our font and video providers receive browser requests when fonts or previews load, and when you play videos. The health assistant sends your messages to an AI service provider; chat history is saved for signed-in users. These services have their own privacy policies.",
     "privacy.title5": "Data Retention",
-    "privacy.body5": "Retention periods vary for service records, account information and consent history. There is no single automatic deletion period. Contact us about retention or deletion requests.",
+    "privacy.body5": "We keep different records for different periods, depending on the service and our legal or operational needs. Contact us about retention or deletion requests.",
     "privacy.title6": "Security and Browser Storage",
     "privacy.body6": "We use access controls to limit access to personal information. Your browser saves language and guide preferences, clinic interactions, queue mobile numbers and any NRIC/FIN you enter. It also stores sign-in sessions and temporarily saves clinic listings, filters and your place in the list. Temporary listing data usually clears when the tab closes. Some queue details are cleared when an entry is removed; other saved data may remain until you clear it in your browser. Clearing it may remove preferences or access to queue status. Keep private consent-withdrawal links confidential.",
     "privacy.title7": "Your Rights",
@@ -21,7 +21,7 @@ registerArticleTranslations({
     "privacy.contactTitle": "Contact",
     "privacy.contactBody": "For questions about this policy or requests concerning your personal information, contact us at:",
     "privacy.email": "Email:",
-    "privacy.marketingIntro": "With your consent, ClynicQ and its participating partners may send relevant healthcare updates and offers via WhatsApp, SMS or email.",
+    "privacy.marketingIntro": "With your consent, ClynicQ and its participating care providers may send relevant healthcare updates and offers via WhatsApp, SMS or email.",
     "privacy.marketingBody": "Marketing consent is optional. Unsubscribe anytime using the instructions in our messages or by contacting us below. Declining or withdrawing consent does not affect access to healthcare services."
   },
   "zh": {
@@ -37,7 +37,7 @@ registerArticleTranslations({
     "privacy.title4": "外部服务",
     "privacy.body4": "预约和 WhatsApp 链接会打开外部服务。WhatsApp 消息可能包含您的请求详情及营销选择。加载字体、视频预览或播放视频时，字体和视频提供商会收到浏览器请求。健康助手将您的消息发送给 AI 服务提供商；登录用户的聊天记录会被保存。这些服务有各自的隐私政策。",
     "privacy.title5": "数据保留",
-    "privacy.body5": "服务记录、账户信息和同意历史的保留时间各不相同，没有统一的自动删除期限。有关保留或删除请求，请联系我们。",
+    "privacy.body5": "不同记录会因服务及法律或运营需要而有不同保留期限。如有保留或删除请求的疑问，请联系我们。",
     "privacy.title6": "安全与浏览器存储",
     "privacy.body6": "我们使用访问控制限制个人信息的访问。浏览器保存语言和引导偏好、诊所互动、排队手机号码及您输入的 NRIC/FIN，也保存登录会话，并临时保存诊所列表、筛选条件和浏览位置。临时列表数据通常在关闭标签页时清除。排队记录移除时会清除部分详情；其他数据可能保留至您在浏览器中清除。清除后可能失去偏好或排队状态访问。请勿分享私人撤回同意链接。",
     "privacy.title7": "您的权利",
@@ -45,7 +45,7 @@ registerArticleTranslations({
     "privacy.contactTitle": "联系我们",
     "privacy.contactBody": "如有政策问题或个人信息请求，请联系：",
     "privacy.email": "电子邮件：",
-    "privacy.marketingIntro": "经您同意，ClynicQ 及其参与合作伙伴可通过 WhatsApp、短信或电子邮件发送相关医疗资讯和优惠。",
+    "privacy.marketingIntro": "经您同意，ClynicQ 及其参与护理服务提供商可通过 WhatsApp、短信或电子邮件发送相关医疗资讯和优惠。",
     "privacy.marketingBody": "营销同意为可选项。您可随时按消息中的说明退订，或通过下方联系方式联系我们。拒绝或撤回同意不影响您获得医疗服务。"
   },
   "ms": {
@@ -61,7 +61,7 @@ registerArticleTranslations({
     "privacy.title4": "Perkhidmatan Luaran",
     "privacy.body4": "Pautan tempahan dan WhatsApp membawa anda ke perkhidmatan luar. Mesej WhatsApp mungkin mengandungi butiran permintaan dan pilihan pemasaran anda. Penyedia fon dan video menerima permintaan pelayar apabila fon atau pratonton dimuatkan dan apabila video dimainkan. Pembantu kesihatan menghantar mesej anda kepada penyedia AI; sejarah sembang disimpan untuk pengguna yang log masuk. Perkhidmatan ini mempunyai dasar privasi sendiri.",
     "privacy.title5": "Penyimpanan Data",
-    "privacy.body5": "Tempoh penyimpanan berbeza bagi rekod perkhidmatan, maklumat akaun dan sejarah persetujuan. Tiada satu tempoh pemadaman automatik. Hubungi kami tentang penyimpanan atau permintaan pemadaman.",
+    "privacy.body5": "Tempoh penyimpanan berbeza mengikut jenis rekod, perkhidmatan serta keperluan undang-undang atau operasi. Hubungi kami mengenai penyimpanan atau permintaan pemadaman.",
     "privacy.title6": "Keselamatan dan Storan Pelayar",
     "privacy.body6": "Kami menggunakan kawalan akses untuk mengehadkan akses kepada maklumat peribadi. Pelayar menyimpan bahasa, pilihan panduan, interaksi klinik, nombor telefon giliran dan NRIC/FIN yang dimasukkan. Ia juga menyimpan sesi log masuk serta menyimpan sementara senarai klinik, penapis dan kedudukan senarai. Data senarai sementara biasanya dibersihkan apabila tab ditutup. Sesetengah butiran giliran dibersihkan apabila entri dikeluarkan; data lain boleh kekal sehingga anda membersihkannya dalam pelayar. Pembersihan boleh membuang pilihan atau akses kepada status giliran. Rahsiakan pautan peribadi penarikan balik persetujuan.",
     "privacy.title7": "Hak Anda",
@@ -69,7 +69,7 @@ registerArticleTranslations({
     "privacy.contactTitle": "Hubungi Kami",
     "privacy.contactBody": "Untuk soalan dasar atau permintaan maklumat peribadi, hubungi:",
     "privacy.email": "E-mel:",
-    "privacy.marketingIntro": "Dengan persetujuan anda, ClynicQ dan rakan kongsinya yang mengambil bahagian boleh menghantar kemas kini dan tawaran penjagaan kesihatan yang relevan melalui WhatsApp, SMS atau e-mel.",
+    "privacy.marketingIntro": "Dengan persetujuan anda, ClynicQ dan penyedia penjagaan yang mengambil bahagian boleh menghantar kemas kini dan tawaran penjagaan kesihatan yang relevan melalui WhatsApp, SMS atau e-mel.",
     "privacy.marketingBody": "Persetujuan pemasaran adalah pilihan. Berhenti melanggan pada bila-bila masa melalui arahan dalam mesej kami atau hubungi kami di bawah. Menolak atau menarik balik persetujuan tidak menjejaskan akses kepada penjagaan kesihatan."
   },
   "ta": {
@@ -85,7 +85,7 @@ registerArticleTranslations({
     "privacy.title4": "வெளிப்புற சேவைகள்",
     "privacy.body4": "முன்பதிவு மற்றும் WhatsApp இணைப்புகள் வெளிப்புறச் சேவைகளுக்கு அழைத்துச் செல்கின்றன. WhatsApp செய்திகளில் கோரிக்கை விவரங்களும் சந்தைப்படுத்தல் தேர்வும் இருக்கலாம். எழுத்துருக்கள் அல்லது காணொளி முன்னோட்டங்கள் ஏற்றப்படும்போதும் காணொளிகளை இயக்கும்போதும் வழங்குநர்கள் உலாவிக் கோரிக்கைகளைப் பெறுகின்றனர். சுகாதார உதவியாளர் உங்கள் செய்திகளை AI வழங்குநருக்கு அனுப்புகிறார்; உள்நுழைந்த பயனர்களின் உரையாடல் வரலாறு சேமிக்கப்படுகிறது. இச்சேவைகளுக்குத் தனித்தனி தனியுரிமைக் கொள்கைகள் உள்ளன.",
     "privacy.title5": "தரவு வைத்திருத்தல்",
-    "privacy.body5": "சேவைப் பதிவுகள், கணக்குத் தகவல் மற்றும் சம்மத வரலாற்றின் சேமிப்புக் காலங்கள் வேறுபடுகின்றன. ஒரே தானியங்கி நீக்கக் காலம் இல்லை. சேமிப்பு அல்லது நீக்கக் கோரிக்கைகளுக்கு எங்களைத் தொடர்புகொள்ளவும்.",
+    "privacy.body5": "சேவை, சட்ட அல்லது செயல்பாட்டுத் தேவைகளுக்கு ஏற்ப பதிவுகளின் சேமிப்புக் காலங்கள் வேறுபடுகின்றன. சேமிப்பு அல்லது நீக்கக் கோரிக்கைகள் குறித்து எங்களைத் தொடர்புகொள்ளவும்.",
     "privacy.title6": "பாதுகாப்பும் உலாவிச் சேமிப்பும்",
     "privacy.body6": "தனிப்பட்ட தகவலை அணுகுவதைக் கட்டுப்படுத்த அணுகல் கட்டுப்பாடுகளைப் பயன்படுத்துகிறோம். உலாவி மொழி, வழிகாட்டல் விருப்பங்கள், கிளினிக் செயல்கள், வரிசைத் தொலைபேசி எண்கள் மற்றும் நீங்கள் உள்ளிடும் NRIC/FIN ஆகியவற்றைச் சேமிக்கிறது. உள்நுழைவு அமர்வுகளையும் சேமிக்கிறது; கிளினிக் பட்டியல்கள், வடிகட்டிகள் மற்றும் பட்டியல் இடத்தைத் தற்காலிகமாகச் சேமிக்கிறது. தற்காலிக பட்டியல் தரவு பொதுவாக தாவலை மூடும்போது அழிக்கப்படும். வரிசைப் பதிவு அகற்றப்படும்போது சில விவரங்கள் அழிக்கப்படுகின்றன; மற்ற தரவு உலாவியில் அழிக்கப்படும் வரை இருக்கலாம். அழிப்பது விருப்பங்கள் அல்லது வரிசை நிலை அணுகலை அகற்றலாம். தனிப்பட்ட சம்மத விலகல் இணைப்புகளை ரகசியமாக வைத்திருக்கவும்.",
     "privacy.title7": "உங்கள் உரிமைகள்",
@@ -93,7 +93,7 @@ registerArticleTranslations({
     "privacy.contactTitle": "தொடர்பு",
     "privacy.contactBody": "கொள்கை அல்லது தனிப்பட்ட தகவல் கோரிக்கைகளுக்கு தொடர்புகொள்ளவும்:",
     "privacy.email": "மின்னஞ்சல்:",
-    "privacy.marketingIntro": "உங்கள் சம்மதத்துடன், ClynicQ மற்றும் அதன் பங்கேற்கும் கூட்டாளர்கள் WhatsApp, SMS அல்லது மின்னஞ்சல் மூலம் தொடர்புடைய சுகாதாரப் புதுப்பிப்புகள் மற்றும் சலுகைகளை அனுப்பலாம்.",
+    "privacy.marketingIntro": "உங்கள் சம்மதத்துடன், ClynicQ மற்றும் அதன் பங்கேற்கும் பராமரிப்பு வழங்குநர்கள் WhatsApp, SMS அல்லது மின்னஞ்சல் மூலம் தொடர்புடைய சுகாதாரப் புதுப்பிப்புகள் மற்றும் சலுகைகளை அனுப்பலாம்.",
     "privacy.marketingBody": "சந்தைப்படுத்தல் சம்மதம் விருப்பமானது. எங்கள் செய்திகளில் உள்ள வழிமுறைகளைப் பின்பற்றியோ கீழே எங்களைத் தொடர்புகொண்டோ எப்போது வேண்டுமானாலும் விலகலாம். மறுப்பது அல்லது சம்மதத்தைத் திரும்பப் பெறுவது சுகாதாரச் சேவை அணுகலைப் பாதிக்காது."
   }
 });
