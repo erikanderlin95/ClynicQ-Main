@@ -266,3 +266,9 @@
 - [x] Remove the right-side reserved padding that pushed the card left on both the listing and SALO's profile page.
 - [x] Keep the card centred with equal margins and cap its phone width so the floating Explore tab stays clear of all content.
 - [x] Verify centring, tab clearance, expanded services, enquiry handoff and tests.
+
+## Horizontal desktop clinic detail layout
+- [x] Balance the gallery beside clinic identity, services and actions at desktop widths only.
+- [x] Compact desktop professionals, awards, hours and reviews with grids; retain existing tabs and content.
+- [x] Match Connect via desktop logos and text to the second Launch Partners row scale.
+- [x] Verify three clinic pages at 1024/1280/1440px and unchanged vertical galleries at 411/768px; check image enlargement and tabs.

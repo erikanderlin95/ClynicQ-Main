@@ -28,15 +28,15 @@ export const ConnectVia = () => {
               src={sgimed}
               alt="SGiMED"
               loading="lazy"
-              className="h-11 sm:h-12 md:h-14 lg:h-9 w-auto object-contain rounded-md"
+              className="h-11 sm:h-12 md:h-14 lg:h-[52px] lg:max-w-[108px] w-auto object-contain rounded-md"
             />
           </a>
           <Dot />
-          <span className="text-sm md:text-base text-muted-foreground">Plato</span>
+          <span className="text-sm md:text-base lg:text-xl lg:min-h-[52px] lg:flex lg:items-center text-muted-foreground">Plato</span>
           <Dot />
-          <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7 lg:h-9 lg:w-9" />
+          <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7 lg:h-[52px] lg:w-[52px]" />
           <Dot />
-          <span className="text-sm md:text-base text-muted-foreground">
+          <span className="text-sm md:text-base lg:text-xl lg:min-h-[52px] lg:flex lg:items-center text-muted-foreground">
             {t("connectVia.bookingLinks")}
           </span>
         </div>

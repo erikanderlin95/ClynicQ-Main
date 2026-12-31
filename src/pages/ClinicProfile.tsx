@@ -301,20 +301,20 @@ const ClinicProfile = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       
-      <main className="container px-3 md:px-6 py-4 sm:py-8">
-        <div className="space-y-4 sm:space-y-8">
+      <main className="container px-3 md:px-6 py-4 sm:py-8 lg:max-w-7xl lg:py-6">
+        <div className="space-y-4 sm:space-y-8 lg:space-y-0 lg:grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-x-6 lg:gap-y-4 lg:items-start">
           {/* Header */}
-          <div className="space-y-3">
+          <div className="space-y-3 lg:col-start-2 lg:row-start-1 lg:min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
               <div className="space-y-2">
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-gradient-to-br from-primary/20 to-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
                     <span className="text-base sm:text-2xl font-bold text-primary leading-none">{clinic.name.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase()}</span>
                   </div>
-                  <h1 className="text-xl sm:text-4xl font-bold">{clinic.name}</h1>
+                  <h1 className="text-xl sm:text-4xl lg:text-3xl font-bold">{clinic.name}</h1>
                   <Badge variant="secondary" className="text-xs sm:text-sm px-2 py-0.5">{clinic.type}</Badge>
                 </div>
-                <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4 lg:flex-wrap lg:gap-2">
                   <div className="flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5 sm:h-5 sm:w-5 text-foreground flex-shrink-0" />
                     <span className="text-xs sm:text-base font-medium text-foreground">{clinic.address}</span>
@@ -379,9 +379,9 @@ const ClinicProfile = () => {
             const thumbnail = displayPhotos[0];
 
             return (
-              <div className="space-y-2 lg:max-w-[387px]">
+              <div className="space-y-2 lg:col-start-1 lg:row-start-1 lg:row-span-4 lg:min-w-0">
                 {videoUrl && (
-                  <div className="relative w-full aspect-square overflow-hidden rounded-xl bg-black">
+                  <div className="relative w-full aspect-square lg:aspect-[4/3] overflow-hidden rounded-xl bg-black">
                     {!videoStarted ? (
                       <button
                         type="button"
@@ -425,7 +425,7 @@ const ClinicProfile = () => {
                 )}
 
                 <div className={cn(
-                  "grid gap-2",
+                  "grid gap-2 lg:!grid-cols-4",
                   displayPhotos.length === 1 && "grid-cols-1",
                   displayPhotos.length === 2 && "grid-cols-2",
                   displayPhotos.length === 3 && "grid-cols-3",
@@ -474,7 +474,7 @@ const ClinicProfile = () => {
           })()}
 
           {/* Services Offered */}
-          <Card className="p-3 sm:p-4">
+          <Card className="p-3 sm:p-4 lg:col-start-2 lg:row-start-2">
             <h2 className="text-base sm:text-xl font-bold mb-2 sm:mb-3">Services Offered</h2>
             {(() => {
               const services = clinic.services && clinic.services.length > 0
@@ -494,7 +494,7 @@ const ClinicProfile = () => {
                     {items.map((service: any, index: number) => (
                       <div
                         key={index}
-                        className="flex items-center gap-3 p-3.5 sm:p-4 rounded-xl border border-[#D8E4ED] bg-[#F5FAFB] shadow-[0_1px_6px_rgba(18,56,91,0.05)] hover:bg-[#EDF7F8] hover:border-[#18B7C9]/30 hover:shadow-[0_3px_12px_rgba(24,183,201,0.08)] transition-all cursor-default h-full"
+                        className="flex items-center gap-3 p-3.5 sm:p-4 lg:p-3 rounded-xl border border-[#D8E4ED] bg-[#F5FAFB] shadow-[0_1px_6px_rgba(18,56,91,0.05)] hover:bg-[#EDF7F8] hover:border-[#18B7C9]/30 hover:shadow-[0_3px_12px_rgba(24,183,201,0.08)] transition-all cursor-default h-full"
                       >
                         <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#E6F7FA] flex items-center justify-center shrink-0">
                           <service.icon className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
@@ -586,19 +586,19 @@ const ClinicProfile = () => {
               );
             }
 
-            const cols = ctas.length >= 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : ctas.length === 3 ? 'sm:grid-cols-3' : ctas.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-1';
+            const cols = ctas.length >= 4 ? 'sm:grid-cols-2' : ctas.length === 3 ? 'sm:grid-cols-3 lg:grid-cols-2' : ctas.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-1';
             return (
-              <div className={`grid grid-cols-1 ${cols} gap-2.5 sm:gap-3`}>{ctas}</div>
+              <div className={`grid grid-cols-1 ${cols} gap-2.5 sm:gap-3 lg:col-start-2 lg:row-start-3`}>{ctas}</div>
             );
           })()}
           {!isManagedCareType(clinic.type) && (clinic.booking_url || clinic.phone) && (
-            <p className="text-[11px] text-center text-muted-foreground mt-1">
+            <p className="text-[11px] text-center text-muted-foreground mt-1 lg:col-start-2 lg:row-start-4 lg:mt-0">
               {t("clinicProfile.appointmentHandledByClinic")}
             </p>
           )}
 
           {/* Explore Healthcare — compact category navigator */}
-          <section aria-labelledby="explore-healthcare-title" className="-mx-3 sm:mx-0">
+          <section aria-labelledby="explore-healthcare-title" className="-mx-3 sm:mx-0 lg:col-span-2">
             <div className="flex items-center gap-2 px-3 sm:px-0 mb-2">
               <Compass className="h-3.5 w-3.5 text-muted-foreground" />
               <h2 id="explore-healthcare-title" className="text-xs sm:text-sm font-semibold text-muted-foreground uppercase tracking-wide">
@@ -620,7 +620,7 @@ const ClinicProfile = () => {
           </section>
 
           {/* Tabs */}
-          <Tabs defaultValue="doctors" className="w-full">
+          <Tabs defaultValue="doctors" className="w-full lg:col-span-2">
             <TabsList className="grid w-full grid-cols-4 p-0.5 sm:p-2 bg-muted/50">
               <TabsTrigger value="doctors" className="text-[10px] sm:text-base font-bold sm:font-black text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md px-1 sm:px-3">{t('clinicProfile.doctors')}</TabsTrigger>
               <TabsTrigger value="awards" className="text-[10px] sm:text-base font-bold sm:font-black text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md px-1 sm:px-3">{t('clinicProfile.awards')}</TabsTrigger>
@@ -630,15 +630,15 @@ const ClinicProfile = () => {
 
             <TabsContent value="doctors" className="space-y-3 sm:space-y-6">
               {doctors.length > 0 ? (
-                <div className="grid grid-cols-1 gap-3 sm:gap-6">
+                <div className="grid grid-cols-1 gap-3 sm:gap-6 lg:grid-cols-2 lg:gap-4">
                   {doctors.map((doctor) => (
                     <Card 
                       key={doctor.id} 
-                      className="p-3 sm:p-8 cursor-pointer hover:border-primary transition-all hover:shadow-lg"
+                      className="p-3 sm:p-8 lg:p-5 cursor-pointer hover:border-primary transition-all hover:shadow-lg"
                       onClick={() => navigate(`/doctor/${doctor.id}`)}
                     >
                       <div className="flex items-start gap-2.5 sm:gap-6">
-                        <Avatar className="h-12 w-12 sm:h-32 sm:w-32 border-2 border-primary/20 flex-shrink-0">
+                        <Avatar className="h-12 w-12 sm:h-32 sm:w-32 lg:h-20 lg:w-20 border-2 border-primary/20 flex-shrink-0">
                           <AvatarImage src={doctor.photo_url} alt={doctor.name} />
                           <AvatarFallback className="bg-gradient-to-br from-primary to-accent text-primary-foreground text-sm sm:text-3xl font-bold">
                             <User className="h-5 w-5 sm:h-16 sm:w-16" />
@@ -695,7 +695,7 @@ const ClinicProfile = () => {
                   ];
                   const displayAwards = clinic.awards && clinic.awards.length > 0 ? clinic.awards : DEMO_AWARDS;
                   return (
-                    <div className="space-y-3 sm:space-y-4">
+                    <div className="space-y-3 sm:space-y-4 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-4">
                       {displayAwards.map((award: any, index: number) => (
                         <div key={index} className="rounded-lg border border-amber-200 dark:border-amber-800 overflow-hidden">
                           <div className="flex items-start gap-2.5 sm:gap-4 p-3 sm:p-4 bg-gradient-to-r from-amber-50 to-amber-100 dark:from-amber-950/20 dark:to-amber-900/20">
@@ -734,8 +734,8 @@ const ClinicProfile = () => {
 
             <TabsContent value="hours">
               <Card className="p-4 sm:p-8">
-                <div className="space-y-2 sm:space-y-4">
-                  <div className="flex items-center gap-2 mb-3 sm:mb-6">
+                <div className="space-y-2 sm:space-y-4 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-2">
+                  <div className="flex items-center gap-2 mb-3 sm:mb-6 lg:col-span-2 lg:mb-2">
                     <Clock className="h-5 w-5 sm:h-7 sm:w-7 text-primary" />
                     <h3 className="text-lg sm:text-2xl font-bold">{t('clinicProfile.operatingHours')}</h3>
                   </div>
@@ -749,7 +749,7 @@ const ClinicProfile = () => {
               </Card>
             </TabsContent>
 
-            <TabsContent value="reviews" className="space-y-3 sm:space-y-6">
+            <TabsContent value="reviews" className="space-y-3 sm:space-y-6 lg:space-y-0 lg:data-[state=active]:grid lg:grid-cols-2 lg:gap-4">
               {displayReviews.length > 0 ? (
                 displayReviews.map((review: any) => (
                   <Card key={review.id} className="p-4 sm:p-8">
