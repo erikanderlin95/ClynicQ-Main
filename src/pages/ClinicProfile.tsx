@@ -379,7 +379,7 @@ const ClinicProfile = () => {
             const thumbnail = displayPhotos[0];
 
             return (
-              <div className="space-y-2">
+              <div className="space-y-2 lg:max-w-[387px]">
                 {videoUrl && (
                   <div className="relative w-full aspect-square overflow-hidden rounded-xl bg-black">
                     {!videoStarted ? (

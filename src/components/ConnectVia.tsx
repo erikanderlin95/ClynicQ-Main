@@ -28,7 +28,7 @@ export const ConnectVia = () => {
               src={sgimed}
               alt="SGiMED"
               loading="lazy"
-              className="h-11 sm:h-12 md:h-14 lg:h-[68px] w-auto object-contain rounded-md"
+              className="h-11 sm:h-12 md:h-14 lg:h-9 w-auto object-contain rounded-md"
             />
           </a>
           <Dot />
