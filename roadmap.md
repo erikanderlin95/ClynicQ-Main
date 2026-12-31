@@ -1,6 +1,6 @@
-## Compact right-hand desktop clinic gallery
-- [x] Move clinic identity, services and actions left, with fixed-size photo tiles and a compact video preview right.
-- [x] Verify all clinic types, overflow gallery navigation and unchanged phone/tablet layouts.
+## Balanced desktop clinic photo grid
+- [x] Keep clinic identity, services and actions left, with a balanced 2×2 square gallery on the right.
+- [x] Show up to four photos with +X overflow, hide desktop videos, and verify all clinic types plus unchanged phone/tablet layouts.
 
 ## Desktop experience and mobile QR prompt
 - [x] Refine desktop navigation, homepage spacing, clinic filters and service-card layouts without changing tablet or mobile.

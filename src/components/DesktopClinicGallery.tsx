@@ -1,7 +1,7 @@
-import { useState, type SyntheticEvent } from "react";
-import { ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { clinicGalleryPreview } from "@/lib/clinicGallery";
 import "@/content/clinicGalleryTranslations";
@@ -9,13 +9,9 @@ import "@/content/clinicGalleryTranslations";
 type Props = {
   name: string;
   photos: string[];
-  videoUrl: string;
-  onVideoPlay: () => void;
-  onVideoPause: () => void;
-  onVideoTimeUpdate: (event: SyntheticEvent<HTMLVideoElement>) => void;
 };
 
-export const DesktopClinicGallery = ({ name, photos, videoUrl, onVideoPlay, onVideoPause, onVideoTimeUpdate }: Props) => {
+export const DesktopClinicGallery = ({ name, photos }: Props) => {
   const { t } = useLanguage();
   const [selected, setSelected] = useState<number | null>(null);
   const { thumbnails, additionalCount } = clinicGalleryPreview(photos);
@@ -25,37 +21,26 @@ export const DesktopClinicGallery = ({ name, photos, videoUrl, onVideoPlay, onVi
   if (!photos.length) return null;
 
   return (
-    <div className="hidden space-y-2 lg:block" data-testid="desktop-clinic-gallery">
-      <div className="flex gap-2" data-testid="desktop-gallery-thumbnails">
+    <div className="hidden lg:block" data-testid="desktop-clinic-gallery">
+      <div className="grid w-full grid-cols-2 gap-3" data-testid="desktop-gallery-thumbnails">
         {thumbnails.map((photo, i) => {
           const more = i === 3 && additionalCount > 0;
           return (
-            <button key={`${photo}-${i}`} type="button" onClick={() => setSelected(i)}
+            <button
+              key={`${photo}-${i}`}
+              type="button"
+              onClick={() => setSelected(i)}
               aria-label={more ? t("clinicGallery.more").replace("{count}", String(additionalCount)) : label("clinicGallery.open", i + 1)}
-              className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
               <img src={photo} alt={label("clinicGallery.photo", i + 1)} loading="lazy" className="h-full w-full object-cover" />
-              {more && <span className="absolute inset-0 flex items-center justify-center bg-foreground/65 text-2xl font-bold text-background">+{additionalCount}</span>}
+              {more && (
+                <span className="absolute inset-0 flex items-center justify-center bg-foreground/65 text-2xl font-bold text-background">+{additionalCount}</span>
+              )}
             </button>
           );
         })}
       </div>
-      {videoUrl && (
-        <Dialog>
-          <DialogTrigger asChild>
-            <button type="button" aria-label={t("clinicGallery.video")}
-              className="group relative block h-[108px] w-48 overflow-hidden rounded-lg bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-              <img src={photos[0]} alt="" className="h-full w-full object-cover" loading="lazy" />
-              <span className="absolute inset-0 flex items-center justify-center bg-foreground/25 group-hover:bg-foreground/15">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-background/90 shadow-sm"><Play className="ml-0.5 h-5 w-5 fill-primary text-primary" /></span>
-              </span>
-            </button>
-          </DialogTrigger>
-          <DialogContent closeLabel={t("clinicGallery.close")} aria-describedby={undefined} className="max-w-4xl">
-            <DialogHeader><DialogTitle>{t("clinicGallery.video")}</DialogTitle></DialogHeader>
-            <video src={videoUrl} poster={photos[0]} controls playsInline autoPlay preload="metadata" onPlay={onVideoPlay} onPause={onVideoPause} onTimeUpdate={onVideoTimeUpdate} className="max-h-[75vh] w-full rounded-lg bg-foreground" />
-          </DialogContent>
-        </Dialog>
-      )}
       <Dialog open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }}>
         <DialogContent closeLabel={t("clinicGallery.close")} aria-describedby={undefined} className="max-w-5xl gap-3"
           onKeyDown={(event) => {

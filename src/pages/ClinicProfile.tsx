@@ -382,8 +382,7 @@ const ClinicProfile = () => {
 
             return (
               <div className="space-y-2 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:min-w-0">
-                <DesktopClinicGallery key={clinic.id} name={clinic.name} photos={allPhotos} videoUrl={videoUrl}
-                  onVideoPlay={() => logVideoEvent("play")} onVideoPause={() => logVideoEvent("pause")} onVideoTimeUpdate={handleVideoTimeUpdate} />
+                <DesktopClinicGallery key={clinic.id} name={clinic.name} photos={allPhotos} />
                 {videoUrl && (
                   <div className="relative w-full aspect-square overflow-hidden rounded-xl bg-black lg:hidden">
                     {!videoStarted ? (
