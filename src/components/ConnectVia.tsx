@@ -8,8 +8,8 @@ const Dot = () => (
   <span className="text-muted-foreground/50 select-none text-sm md:text-base">·</span>
 );
 
-// Match the standard second-row Launch Partners footprint without distorting artwork.
-const LOGO = "w-[54px] h-[40px] sm:w-[84px] sm:h-[46px] md:w-[108px] md:h-[52px] object-contain";
+// Slightly larger than the partner-row reference, without distorting artwork.
+const LOGO = "w-[60px] h-[44px] sm:w-[92px] sm:h-[50px] md:w-[120px] md:h-[58px] object-contain";
 
 export const ConnectVia = () => {
   const { t } = useLanguage();
@@ -39,7 +39,7 @@ export const ConnectVia = () => {
           </div>
           <div className="flex items-center gap-2.5 sm:gap-4">
           <Dot />
-          <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7 lg:h-11 lg:w-11" />
+          <WhatsAppIcon className="h-7 w-7 sm:h-8 sm:w-8 lg:h-12 lg:w-12" />
           <Dot />
           <span className="text-sm md:text-base lg:text-xl lg:min-h-[52px] lg:flex lg:items-center text-muted-foreground">
             {t("connectVia.bookingLinks")}
