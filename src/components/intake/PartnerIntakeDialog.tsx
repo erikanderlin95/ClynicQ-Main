@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useMarketingConsent } from "@/components/MarketingConsent";
 import {
   Dialog,
   DialogContent,
@@ -33,6 +34,7 @@ const PartnerIntakeDialog = ({
   description = "Tell us about your organisation and we'll be in touch.",
   accentClassName = "bg-primary hover:bg-primary/90",
 }: PartnerIntakeDialogProps) => {
+  const marketing = useMarketingConsent("partner_enquiry");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [pdpa, setPdpa] = useState(false);
@@ -47,6 +49,7 @@ const PartnerIntakeDialog = ({
     setSubmitted(false);
     setLoading(false);
     setPdpa(false);
+    marketing.reset();
     setForm({ organisationName: "", contactPerson: "", phone: "", website: "" });
   };
 
@@ -70,6 +73,7 @@ const PartnerIntakeDialog = ({
           website: form.website,
         },
       });
+      await marketing.save(sanitized);
       setSubmitted(true);
     } catch (err) {
       console.error(err);
@@ -155,6 +159,7 @@ const PartnerIntakeDialog = ({
                   I consent to ClynicQ contacting me about this partnership enquiry.
                 </Label>
               </div>
+              {marketing.field}
               <Button
                 type="submit"
                 disabled={loading || !pdpa}

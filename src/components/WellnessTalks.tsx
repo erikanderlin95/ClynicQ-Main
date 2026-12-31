@@ -141,6 +141,7 @@ export const WellnessTalks = () => {
     audienceSize: "",
     notes: "",
   });
+  const hostMarketing = useMarketingConsent("talk_host");
   const [hostPdpaConsent, setHostPdpaConsent] = useState(false);
 
   const openReserve = (talk: FeaturedTalk) => {
@@ -154,6 +155,7 @@ export const WellnessTalks = () => {
 
   const openHost = () => {
     setHostSubmitted(false);
+    hostMarketing.reset();
     setHostForm({
       orgName: "",
       contactName: "",
@@ -183,7 +185,7 @@ export const WellnessTalks = () => {
     toast.success("Reservation request received");
   };
 
-  const handleHostSubmit = (e: React.FormEvent) => {
+  const handleHostSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const result = hostSchema.safeParse(hostForm);
     if (!result.success) {
@@ -194,6 +196,7 @@ export const WellnessTalks = () => {
       toast.error("Please provide consent to proceed");
       return;
     }
+    await hostMarketing.save(hostForm.phone, hostForm.email || undefined);
     setHostSubmitted(true);
     toast.success("Request received");
   };
@@ -559,7 +562,8 @@ export const WellnessTalks = () => {
                 </div>
               </div>
 
-              <p className="text-sm font-bold text-muted-foreground text-center px-2 pb-3">
+              {hostMarketing.field}
+              <p className="text-sm font-bold text-muted-foreground text-center px-2 pb-3 pt-3">
                 Submissions are reviewed. Selected talks may be featured on the platform. Featured placements are chargeable.
               </p>
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useMarketingConsent } from "@/components/MarketingConsent";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,7 @@ import { useNavigate } from "react-router-dom";
 const ForClinics = () => {
   const { t } = useLanguage();
   const navigate = useNavigate();
+  const marketing = useMarketingConsent("clinic_onboarding");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [pdpaConsent, setPdpaConsent] = useState(false);
@@ -43,6 +45,7 @@ const ForClinics = () => {
     } catch (err) {
       console.error("Submission error:", err);
     }
+    await marketing.save(form.phone);
     setLoading(false);
     setSubmitted(true);
   };
@@ -154,6 +157,8 @@ const ForClinics = () => {
                     </a>.
                   </Label>
                 </div>
+
+                {marketing.field}
 
                 <Button type="submit" className="w-full" size="lg" disabled={loading || !pdpaConsent}>
                   {loading ? (

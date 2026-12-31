@@ -1,5 +1,8 @@
 # ClynicQ roadmap
 
+## Consent wording: products, services and offers
+- [x] Update wording in four languages, keep the format, and cover the clinic listing and partner enquiry forms.
+
 ## Consent wording: services heading, offers in description
 - [x] Update the wording in four languages, drop "Unsubscribe anytime" and make the heading black.
 

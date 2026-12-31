@@ -3,7 +3,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3";
 import { CONSENT_VERSION, CONSENT_VERSIONS, SOURCES, normalizeContact, explicitChoice } from "./rules.ts";
 const requestSchema = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("record"), mobile: z.string().max(40), email: z.string().email().max(254).optional(), consent: z.boolean(), source: z.enum(SOURCES), version: z.enum(["2026-12-28.v1", "2026-12-30.v2", CONSENT_VERSION]), language: z.enum(["en", "zh", "ms", "ta"]) }),
+  z.object({ action: z.literal("record"), mobile: z.string().max(40), email: z.string().email().max(254).optional(), consent: z.boolean(), source: z.enum(SOURCES), version: z.enum(["2026-12-28.v1", "2026-12-30.v2", "2026-12-31.v3", CONSENT_VERSION]), language: z.enum(["en", "zh", "ms", "ta"]) }),
   z.object({ action: z.literal("withdraw"), token: z.string().regex(/^[a-f0-9]{64}$/) }),
 ]);
 async function hash(value: string) {
