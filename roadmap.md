@@ -1,3 +1,13 @@
+## Desktop experience and mobile QR prompt
+- [x] Refine desktop navigation, homepage spacing, clinic filters and service-card layouts without changing tablet or mobile.
+- [x] Add a four-language desktop-only QR prompt shown once per browsing session.
+- [x] Verify desktop, tablet and phone layouts, QR scanning and unchanged clinic behaviour.
+
+## Privacy Policy refinements
+- [ ] Simplify Section 5 retention wording without new commitments.
+- [ ] Use "participating care providers" in Section 8 and refine Sections 9–10 as confirmed.
+- [ ] Verify all four languages and leave functionality unchanged.
+
 # ClynicQ roadmap
 
 ## Consent wording: products, services and offers

@@ -80,7 +80,7 @@ export const LaunchPartners = () => {
       <div className="container px-4 md:px-6">
 
 
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl mx-auto lg:max-w-5xl">
           <h2 className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-2">
             Launch Partners
           </h2>
@@ -101,20 +101,20 @@ export const LaunchPartners = () => {
                 src={azaas}
                 alt="Azaas"
                 loading="lazy"
-                className="max-h-full w-auto max-w-[88px] sm:max-w-[140px] md:max-w-[180px] object-contain"
+                className="max-h-full w-auto max-w-[88px] sm:max-w-[140px] md:max-w-[180px] lg:max-w-[220px] object-contain"
               />
             </a>
           </div>
 
           {/* First partner row — SALO beside Hovi Care */}
-          <div className="grid grid-cols-6 gap-x-2 gap-y-5 sm:gap-x-5 sm:gap-y-5 md:gap-x-6 md:gap-y-6 max-w-[420px] sm:max-w-[720px] md:max-w-[880px] mx-auto mt-3 [&_a]:max-w-full [&_img]:max-w-full">
+          <div className="grid grid-cols-6 gap-x-2 gap-y-5 sm:gap-x-5 sm:gap-y-5 md:gap-x-6 md:gap-y-6 lg:gap-x-10 max-w-[420px] sm:max-w-[720px] md:max-w-[880px] lg:max-w-5xl mx-auto mt-3 [&_a]:max-w-full [&_img]:max-w-full">
             {firstRowLogos.map((logo) => (
               <LogoCell key={logo.name} logo={logo} />
             ))}
           </div>
 
           {/* Second partner row — same five-column spacing as the row above */}
-          <div className="grid grid-cols-5 gap-x-3 gap-y-5 sm:gap-x-5 sm:gap-y-5 md:gap-x-6 md:gap-y-6 max-w-[420px] sm:max-w-[720px] md:max-w-[880px] mx-auto mt-3">
+          <div className="grid grid-cols-5 gap-x-3 gap-y-5 sm:gap-x-5 sm:gap-y-5 md:gap-x-6 md:gap-y-6 lg:gap-x-10 max-w-[420px] sm:max-w-[720px] md:max-w-[880px] lg:max-w-5xl mx-auto mt-3">
             {secondRowLogos.map((logo) => (
               <LogoCell key={logo.name} logo={logo} />
             ))}

@@ -14,11 +14,11 @@ export const ClynicQInAction = () => {
 
   return (
     <section className="bg-background py-3 md:py-5" aria-labelledby="clynicq-in-action-heading">
-      <div className="container px-4 md:max-w-[600px] md:px-6">
-        <h2 id="clynicq-in-action-heading" className="mb-2 text-left text-sm font-semibold text-foreground sm:text-base">
+      <div className="container px-4 md:max-w-[600px] md:px-6 lg:max-w-4xl">
+        <h2 id="clynicq-in-action-heading" className="mb-2 text-left text-sm font-semibold text-foreground sm:text-base lg:mb-3 lg:text-lg">
           {t("actionVideos.heading")}
         </h2>
-        <div className="grid grid-cols-3 gap-2 pb-1">
+        <div className="grid grid-cols-3 gap-2 pb-1 lg:gap-4">
           {ACTION_VIDEOS.map((video) => (
             <button
               key={video.youtubeId}
@@ -31,7 +31,7 @@ export const ClynicQInAction = () => {
               className="group block w-full min-w-0 text-left"
               aria-label={`${t("actionVideos.play")}: ${t(video.titleKey)}`}
             >
-              <div className="relative aspect-[9/13] w-full overflow-hidden rounded-xl bg-muted sm:aspect-[9/16]">
+              <div className="relative aspect-[9/13] w-full overflow-hidden rounded-xl bg-muted sm:aspect-[9/16] lg:aspect-[9/12]">
                 <img
                   src={actionVideoCoverSrc(video.youtubeId)}
                   onError={(e) => {

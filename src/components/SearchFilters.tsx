@@ -153,7 +153,8 @@ export const SearchFilters = ({
   ];
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 lg:mx-auto lg:max-w-5xl lg:space-y-3">
+      <div className="space-y-2 lg:grid lg:grid-cols-[minmax(0,1fr)_180px] lg:items-center lg:gap-3 lg:space-y-0">
       {/* Primary unified search bar */}
       <div className="relative w-full">
         <Search className="absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground pointer-events-none" />
@@ -172,7 +173,7 @@ export const SearchFilters = ({
         <SheetTrigger asChild>
           <button
             type="button"
-            className="w-full h-9 flex items-center justify-between px-3 rounded-full border border-primary/20 bg-primary/10 text-primary hover:bg-primary/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background"
+            className="w-full h-9 lg:h-12 flex items-center justify-between px-3 lg:px-4 rounded-full border border-primary/20 bg-primary/10 text-primary hover:bg-primary/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background"
             aria-label={t("search.moreOptions")}
           >
             <span className="flex items-center gap-1.5 font-medium text-xs">
@@ -225,16 +226,17 @@ export const SearchFilters = ({
           </SheetFooter>
         </SheetContent>
       </Sheet>
+      </div>
 
       {/* Category chips */}
-      <div className="relative -mr-4 md:-mr-6">
+      <div className="relative -mr-4 md:-mr-6 lg:mr-0">
         <div
           ref={scrollRef}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="flex items-center gap-1.5 overflow-x-auto pt-1 pb-0.5 pr-6 scrollbar-hide cursor-grab active:cursor-grabbing select-none touch-pan-x"
+          className="flex items-center gap-1.5 overflow-x-auto pt-1 pb-0.5 pr-6 scrollbar-hide cursor-grab active:cursor-grabbing select-none touch-pan-x lg:flex-wrap lg:justify-center lg:overflow-visible lg:pr-0 lg:cursor-default"
         >
           {categories.map((category) => (
             <Badge
@@ -253,7 +255,7 @@ export const SearchFilters = ({
       </div>
 
       {/* Drag to swipe indicator */}
-      <div className="flex items-center gap-2 pr-4 md:pr-6">
+      <div className="flex items-center gap-2 pr-4 md:pr-6 lg:hidden">
         <div className="relative h-1 flex-1 rounded-full bg-muted overflow-hidden">
           <div
             className="absolute top-0 h-full rounded-full bg-primary/60 transition-[left] duration-150"

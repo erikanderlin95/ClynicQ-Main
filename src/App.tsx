@@ -54,6 +54,7 @@ const SaloProfile = lazy(() => import("./pages/SaloProfile"));
 import { SectionSidebar } from "@/components/SectionSidebar";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { RouteLoading } from "@/components/RouteLoading";
+import { DesktopMobilePrompt } from "@/components/DesktopMobilePrompt";
 
 const queryClient = new QueryClient();
 
@@ -65,6 +66,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter future={{ v7_startTransition: true }}>
           <SectionSidebar />
+          <DesktopMobilePrompt />
           <Suspense fallback={<RouteLoading />} >
           <ScrollToTop />
           <Routes>

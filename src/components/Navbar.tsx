@@ -67,7 +67,7 @@ export const Navbar = ({ onRestartTour, backTo }: NavbarProps = {}) => {
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-12 items-center justify-between gap-3 px-3 md:px-6">
+      <div className="container flex h-12 items-center justify-between gap-3 px-3 md:px-6 lg:h-16 lg:max-w-7xl">
         <div className="flex items-center gap-1.5">
           {showBack && (
             <button
@@ -80,14 +80,20 @@ export const Navbar = ({ onRestartTour, backTo }: NavbarProps = {}) => {
             </button>
           )}
           <div className="flex items-center cursor-pointer shrink-0" onClick={() => navigate("/")}>
-            <img src={clynicqLogoAsset.url} alt="ClynicQ - Queue · Book · Connect" className="h-9 md:h-10 w-auto object-contain" />
+            <img src={clynicqLogoAsset.url} alt="ClynicQ - Queue · Book · Connect" className="h-9 md:h-10 lg:h-11 w-auto object-contain" />
           </div>
         </div>
 
         {/* For Clinics link - always visible */}
-        <Button variant="outline" size="sm" className="hidden sm:inline-flex text-xs" onClick={() => navigate("/for-clinics")}>
+        <Button variant="outline" size="sm" className="hidden sm:inline-flex lg:hidden text-xs" onClick={() => navigate("/for-clinics")}>
           For Clinics
         </Button>
+
+        <div className="hidden lg:flex items-center gap-1">
+          <Button variant="ghost" size="sm" onClick={() => navigate("/#marketplace")}>{t("nav.findClinics")}</Button>
+          <Button variant="ghost" size="sm" onClick={() => navigate("/wellness-talks")}>{t("sidebar.section.wellnessTalks")}</Button>
+          <Button variant="outline" size="sm" onClick={() => navigate("/for-clinics")}>{t("sidebar.section.forClinics")}</Button>
+        </div>
 
         {/* Desktop Navigation removed */}
 

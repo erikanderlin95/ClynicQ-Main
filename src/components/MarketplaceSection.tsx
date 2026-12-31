@@ -364,9 +364,9 @@ export const MarketplaceSection = ({ defaultCategory = "all", title, subtitle }:
   };
 
   return (
-    <section id="marketplace" className="py-6 md:py-8 bg-background onboarding-clinics">
-      <div className="container px-4 md:px-6">
-        <div className="px-2 sm:px-0 space-y-4">
+    <section id="marketplace" className="py-6 md:py-8 lg:py-10 bg-background onboarding-clinics">
+      <div className="container px-4 md:px-6 lg:max-w-7xl">
+        <div className="px-2 sm:px-0 space-y-4 lg:space-y-5">
           <div className="text-center mb-2">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-1">{title || t("marketplace.title")}</h2>
             <p
@@ -402,7 +402,7 @@ export const MarketplaceSection = ({ defaultCategory = "all", title, subtitle }:
             const hasMore = isMobile && visibleCount < filteredClinics.length;
             return (
               <>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-[0.4cm] mt-8 md:max-w-[calc(1260px+0.8cm)] md:mx-auto">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-[0.4cm] mt-8 md:max-w-[calc(1260px+0.8cm)] md:mx-auto lg:max-w-7xl lg:gap-6 lg:mt-10">
                   {pageClinics.map((clinic, index) => (
                     <ClinicCard key={clinic.id || index} {...clinic} />
                   ))}
