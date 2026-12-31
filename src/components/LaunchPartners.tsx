@@ -101,7 +101,7 @@ export const LaunchPartners = () => {
                 src={azaas}
                 alt="Azaas"
                 loading="lazy"
-                className="max-h-full w-auto max-w-[88px] sm:max-w-[140px] md:max-w-[180px] lg:max-w-[220px] object-contain"
+                className="max-h-full w-auto max-w-[88px] sm:max-w-[140px] md:max-w-[180px] lg:max-w-[160px] lg:max-h-[64px] object-contain"
               />
             </a>
           </div>

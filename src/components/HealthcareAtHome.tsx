@@ -25,7 +25,7 @@ export function HealthcareAtHome() {
         {(["doctor", "care"] as HomeHealthcareKind[]).map(kind => {
           const enabled = HOME_HEALTHCARE_ENABLED[kind];
           const content = <>
-              <img src={images[kind]} alt={t(`homeHealth.${kind}.alt`)} width={1280} height={720} loading="lazy" decoding="async" className="w-[104px] md:w-44 lg:w-52 self-stretch object-cover shrink-0" />
+              <img src={images[kind]} alt={t(`homeHealth.${kind}.alt`)} width={1280} height={720} loading="lazy" decoding="async" className="w-[104px] md:w-44 lg:w-36 self-stretch object-cover shrink-0" />
               <div className="flex-1 min-w-0 p-2.5 md:p-5 lg:p-6 text-left flex flex-col justify-center">
                 <h3 className="text-sm md:text-lg lg:text-xl font-semibold leading-snug">{t(`homeHealth.${kind}.title`)}</h3>
                 <p className="mt-0.5 text-xs md:text-sm text-muted-foreground font-normal">{t(`homeHealth.${kind}.description`)}</p>

@@ -14,7 +14,7 @@ export const ClynicQInAction = () => {
 
   return (
     <section className="bg-background py-3 md:py-5" aria-labelledby="clynicq-in-action-heading">
-      <div className="container px-4 md:max-w-[600px] md:px-6 lg:max-w-4xl">
+      <div className="container px-4 md:max-w-[600px] md:px-6 lg:max-w-[640px]">
         <h2 id="clynicq-in-action-heading" className="mb-2 text-left text-sm font-semibold text-foreground sm:text-base lg:mb-3 lg:text-lg">
           {t("actionVideos.heading")}
         </h2>
