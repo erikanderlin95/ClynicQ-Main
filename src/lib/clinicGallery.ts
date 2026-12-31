@@ -1,7 +1,7 @@
-// Four square tiles fill a 2×2 grid; a fifth and later photos collapse into the
-// "+X" count on the last tile so the grid never shows an empty cell.
+// Three-photo sets preview two tiles with +1; larger sets preview four.
 export function clinicGalleryPreview(photos: readonly string[]) {
-  const thumbnails = photos.slice(0, 4);
-  const additionalCount = Math.max(0, photos.length - 4);
+  const limit = photos.length === 3 ? 2 : 4;
+  const thumbnails = photos.slice(0, limit);
+  const additionalCount = Math.max(0, photos.length - limit);
   return { thumbnails, additionalCount, tileCount: thumbnails.length };
 }

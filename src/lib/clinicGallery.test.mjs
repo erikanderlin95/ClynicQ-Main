@@ -11,13 +11,19 @@ test("show four thumbnails and count every additional clinic image without remov
   expect(photos).toHaveLength(7);
 });
 
-test("two or three clinic images keep their own tile and hide no photos", () => {
+test("two clinic images show both tiles without an expansion count", () => {
   expect(clinicGalleryPreview(["1", "2"])).toEqual({
     thumbnails: ["1", "2"], additionalCount: 0, tileCount: 2,
   });
+});
+
+test("three clinic images preview two tiles with one hidden image", () => {
   expect(clinicGalleryPreview(["1", "2", "3"])).toEqual({
-    thumbnails: ["1", "2", "3"], additionalCount: 0, tileCount: 3,
+    thumbnails: ["1", "2"], additionalCount: 1, tileCount: 2,
   });
+});
+
+test("four clinic images show all four tiles", () => {
   expect(clinicGalleryPreview(["1", "2", "3", "4"])).toEqual({
     thumbnails: ["1", "2", "3", "4"], additionalCount: 0, tileCount: 4,
   });

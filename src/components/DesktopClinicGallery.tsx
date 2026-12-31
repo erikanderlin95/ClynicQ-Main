@@ -31,7 +31,7 @@ export const DesktopClinicGallery = ({ name, photos }: Props) => {
     <div className="hidden lg:block" data-testid="desktop-clinic-gallery">
       <div className="grid w-full grid-cols-2 gap-3" data-testid="desktop-gallery-thumbnails">
         {thumbnails.map((photo, i) => {
-          const more = i === 3 && additionalCount > 0;
+          const more = i === tileCount - 1 && additionalCount > 0;
           return (
             <button
               key={`${photo}-${i}`}

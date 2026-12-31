@@ -384,13 +384,17 @@ const ClinicProfile = () => {
               ? photos
               : (DEMO_PHOTOS[clinic.name] || DEFAULT_CLINIC_PHOTOS);
             const displayPhotos = allPhotos.slice(0, 4);
+            // Desktop-only demo of a two-photo clinic; real photos and mobile stay intact.
+            const desktopPhotos = (!photos?.length && clinic.name === "Unity Health Clinic")
+              ? allPhotos.slice(0, 2)
+              : allPhotos;
 
             const videoUrl: string = clinic.video_url || clinic.video || DEMO_CLINIC_VIDEO;
             const thumbnail = displayPhotos[0];
 
             return (
               <div className="space-y-2 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:min-w-0">
-                <DesktopClinicGallery key={clinic.id} name={clinic.name} photos={allPhotos} />
+                <DesktopClinicGallery key={clinic.id} name={clinic.name} photos={desktopPhotos} />
                 {videoUrl && (
                   <div className="relative w-full aspect-square overflow-hidden rounded-xl bg-black lg:hidden">
                     {!videoStarted ? (
