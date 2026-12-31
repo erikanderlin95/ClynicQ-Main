@@ -8,10 +8,8 @@ const Dot = () => (
   <span className="text-muted-foreground/50 select-none text-sm md:text-base">·</span>
 );
 
-// Size the visible artwork rather than giving wide and square logos equal heights.
-const LOGO = "h-11 sm:h-12 md:h-14 lg:h-[52px] w-auto object-contain rounded-md";
-const SGIMED_LOGO = "h-16 w-16 sm:h-[68px] sm:w-[68px] md:h-[76px] md:w-[76px] lg:h-[72px] lg:w-[72px] object-contain rounded-md";
-const WIDE_LOGO = "w-[88px] h-[22px] sm:w-24 sm:h-6 md:w-[104px] md:h-[26px] object-contain";
+// Match the standard second-row Launch Partners footprint without distorting artwork.
+const LOGO = "w-[54px] h-[40px] sm:w-[84px] sm:h-[46px] md:w-[108px] md:h-[52px] object-contain";
 
 export const ConnectVia = () => {
   const { t } = useLanguage();
@@ -32,12 +30,12 @@ export const ConnectVia = () => {
             aria-label="Visit SGiMED"
             className="flex items-center transition-opacity duration-300 hover:opacity-80"
           >
-            <img src={sgimed} alt="SGiMED" loading="lazy" className={SGIMED_LOGO} />
+            <img src={sgimed} alt="SGiMED" loading="lazy" className={LOGO} />
           </a>
           <Dot />
           <img src={plato.url} alt="Plato" loading="lazy" className={LOGO} />
           <Dot />
-          <img src={cliniko.url} alt="Cliniko" loading="lazy" className={WIDE_LOGO} />
+          <img src={cliniko.url} alt="Cliniko" loading="lazy" className={LOGO} />
           </div>
           <div className="flex items-center gap-2.5 sm:gap-4">
           <Dot />
