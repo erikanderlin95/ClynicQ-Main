@@ -30,13 +30,8 @@ const Privacy = () => {
           </div>
 
           <div>
-            <h2 className="text-lg font-semibold mb-2">9. {t("marketing.analyticsTitle")}</h2>
-            <p className="mb-2">{t("marketing.analyticsBasic")}</p>
-            <p className="mb-2">{t("marketing.analyticsDetails")}</p>
-            <p className="mb-2">{t("marketing.analyticsClicks")}</p>
-            <p className="mb-2">{t("marketing.analyticsPrivacy")} <a href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline">{t("marketing.lovablePrivacy")}</a> {t("marketing.analyticsRetention")}</p>
-            <p className="mb-2">{t("marketing.hostingCookie")}</p>
-            <p>{t("marketing.otherStorage")}</p>
+            <h2 className="text-lg font-semibold mb-2">9. {t("privacy.websiteStorageTitle")}</h2>
+            <p>{t("privacy.hostingCookie")}</p>
           </div>
 
           <div>
