@@ -16,7 +16,7 @@ export function MarketingConsent({ checked, onChange }: { checked: boolean; onCh
   return <div className="space-y-1 text-left" data-testid="marketing-consent">
     <div className="flex items-start gap-2">
       <Checkbox id={id} checked={checked} onCheckedChange={value => onChange(value === true)} className="mt-0.5 shrink-0" />
-      <Label htmlFor={id} className="cursor-pointer text-[11px] font-normal leading-snug">{t("marketing.heading")}</Label>
+      <Label htmlFor={id} className="cursor-pointer text-[11px] font-medium leading-snug text-black dark:text-foreground">{t("marketing.heading")}</Label>
     </div>
     <p className="pl-6 text-[11px] leading-snug text-muted-foreground">{t("marketing.wording")}</p>
     <p className="pl-6 text-[10px] leading-snug text-muted-foreground">{t("marketing.optional")} {" "}<Link to="/privacy#marketing" target="_blank" rel="noopener noreferrer" className="text-primary underline">{t("footer.privacyPolicy")}</Link></p>

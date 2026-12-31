@@ -1,19 +1,22 @@
 # ClynicQ roadmap
 
+## Consent wording: services heading, offers in description
+- [x] Update the wording in four languages, drop "Unsubscribe anytime" and make the heading black.
+
 ## Revised consent wording and Privacy Policy
-- [ ] Apply the shorter checkbox heading and supporting text in four languages.
-- [ ] Replace the policy card with a static numbered marketing section.
-- [ ] Preserve audit history and withdrawal on a separate preferences page; verify both.
+- [x] Apply the shorter checkbox heading and supporting text in four languages.
+- [x] Replace the policy card with a static numbered marketing section.
+- [x] Preserve audit history and withdrawal on a separate preferences page; verify both.
 
 ## Optional marketing consent
-- [ ] Add shared unchecked consent to every patient intake without gating service access.
-- [ ] Record choices privately and support withdrawal with audit history.
-- [ ] Verify translations, WhatsApp handoffs, backend rules and service access.
+- [x] Add shared unchecked consent to every patient intake without gating service access.
+- [x] Record choices privately and support withdrawal with audit history.
+- [x] Verify translations, WhatsApp handoffs, backend rules and service access.
 - [ ] Confirm the external conversational WhatsApp handler if automated collection is needed.
 
 ## Reliable back arrows
-- [ ] Fix SALO and audit back arrows for previous-page navigation with a home fallback.
-- [ ] Verify direct entries and in-app navigation on phone and desktop.
+- [x] Fix SALO and audit back arrows for previous-page navigation with a home fallback.
+- [x] Verify direct entries and in-app navigation on phone and desktop.
 
 ## Afterlife header-aligned cards
 - [x] Align every provider card with the garden header in a single column.

@@ -12,8 +12,9 @@ test("consent contacts normalize local and international numbers for withdrawal"
  expect(normalizeContact("", "Test@Example.com")).toBe("email:test@example.com");
 });
 test("new marketing wording has a new version and preserves earlier wording", () => {
- expect(CONSENT_VERSION).toBe("2026-12-30.v2");
- expect(CONSENT_VERSIONS[CONSENT_VERSION]).toBe("Keep me updated on healthcare services and offers.\nReceive relevant healthcare updates and promotions from ClynicQ and participating care providers via WhatsApp, SMS or email.\nOptional. Unsubscribe anytime. Privacy Policy.");
+ expect(CONSENT_VERSION).toBe("2026-12-31.v3");
+ expect(CONSENT_VERSIONS[CONSENT_VERSION]).toBe("Keep me updated on healthcare services.\nReceive relevant healthcare updates and offers from ClynicQ and participating care providers via WhatsApp, SMS or email.\nOptional. Privacy Policy.");
+ expect(CONSENT_VERSIONS["2026-12-30.v2"]).toContain("services and offers.");
  expect(CONSENT_VERSIONS["2026-12-28.v1"]).toContain("I agree to receive updates");
 });
 test("private withdrawal links retain the exact token without the separator", () => {
