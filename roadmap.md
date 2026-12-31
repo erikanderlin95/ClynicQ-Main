@@ -272,3 +272,9 @@
 - [x] Compact desktop professionals, awards, hours and reviews with grids; retain existing tabs and content.
 - [x] Match Connect via desktop logos and text to the second Launch Partners row scale.
 - [x] Verify three clinic pages at 1024/1280/1440px and unchanged vertical galleries at 411/768px; check image enlargement and tabs.
+
+## Desktop clinic gallery refinement
+- [x] Keep the left-gallery/right-info layout and add one large image with equal-sized desktop thumbnails.
+- [x] Retain all clinic photos for a complete lightbox with overflow counts, navigation and video access; preserve mobile gallery.
+- [x] Slightly reduce the desktop Connect via WhatsApp icon.
+- [x] Verify standard and more-than-four-image galleries, consistent sizing, full navigation and unchanged mobile layouts.

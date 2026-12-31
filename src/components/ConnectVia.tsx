@@ -34,7 +34,7 @@ export const ConnectVia = () => {
           <Dot />
           <span className="text-sm md:text-base lg:text-xl lg:min-h-[52px] lg:flex lg:items-center text-muted-foreground">Plato</span>
           <Dot />
-          <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7 lg:h-[52px] lg:w-[52px]" />
+          <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7 lg:h-11 lg:w-11" />
           <Dot />
           <span className="text-sm md:text-base lg:text-xl lg:min-h-[52px] lg:flex lg:items-center text-muted-foreground">
             {t("connectVia.bookingLinks")}

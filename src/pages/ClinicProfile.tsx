@@ -24,6 +24,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { isManagedCareType, NMG_ATTRIBUTION_TAG } from "@/lib/pathwayUtils";
 import { JoinQueueIntakeDialog } from "@/components/intake/JoinQueueIntakeDialog";
 import { BookingIntakeDialog } from "@/components/intake/BookingIntakeDialog";
+import { DesktopClinicGallery } from "@/components/DesktopClinicGallery";
 
 const DEFAULT_SERVICES = [
   { icon: Stethoscope, label: "GP Consult", desc: "General practice consultations for everyday health concerns" },
@@ -371,17 +372,20 @@ const ClinicProfile = () => {
               "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80",
               "https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=600&q=80",
             ];
-            const displayPhotos = (photos && photos.length > 0)
-              ? photos.slice(0, 4)
+            const allPhotos = (photos && photos.length > 0)
+              ? photos
               : (DEMO_PHOTOS[clinic.name] || DEFAULT_CLINIC_PHOTOS);
+            const displayPhotos = allPhotos.slice(0, 4);
 
             const videoUrl: string = clinic.video_url || clinic.video || DEMO_CLINIC_VIDEO;
             const thumbnail = displayPhotos[0];
 
             return (
               <div className="space-y-2 lg:col-start-1 lg:row-start-1 lg:row-span-4 lg:min-w-0">
+                <DesktopClinicGallery key={clinic.id} name={clinic.name} photos={allPhotos} videoUrl={videoUrl}
+                  onVideoPlay={() => logVideoEvent("play")} onVideoPause={() => logVideoEvent("pause")} onVideoTimeUpdate={handleVideoTimeUpdate} />
                 {videoUrl && (
-                  <div className="relative w-full aspect-square lg:aspect-[4/3] overflow-hidden rounded-xl bg-black">
+                  <div className="relative w-full aspect-square overflow-hidden rounded-xl bg-black lg:hidden">
                     {!videoStarted ? (
                       <button
                         type="button"
@@ -425,7 +429,7 @@ const ClinicProfile = () => {
                 )}
 
                 <div className={cn(
-                  "grid gap-2 lg:!grid-cols-4",
+                  "grid gap-2 lg:hidden",
                   displayPhotos.length === 1 && "grid-cols-1",
                   displayPhotos.length === 2 && "grid-cols-2",
                   displayPhotos.length === 3 && "grid-cols-3",
