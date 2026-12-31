@@ -14,11 +14,18 @@ type Props = {
 export const DesktopClinicGallery = ({ name, photos }: Props) => {
   const { t } = useLanguage();
   const [selected, setSelected] = useState<number | null>(null);
-  const { thumbnails, additionalCount } = clinicGalleryPreview(photos);
+  const { thumbnails, additionalCount, tileCount } = clinicGalleryPreview(photos);
   const index = Math.min(selected ?? 0, photos.length - 1);
   const label = (key: string, number = 1) => t(key).replace("{name}", name).replace("{number}", String(number));
   const step = (amount: number) => setSelected((index + amount + photos.length) % photos.length);
   if (!photos.length) return null;
+
+  // Short photo sets widen the last tile so the grid keeps the same footprint
+  // on every clinic page and never shows an empty cell.
+  const tileClass = (i: number) =>
+    tileCount === 4 || (tileCount === 3 && i < 2)
+      ? "aspect-square w-full"
+      : "col-span-2 aspect-[2/1] w-full";
 
   return (
     <div className="hidden lg:block" data-testid="desktop-clinic-gallery">
@@ -31,7 +38,7 @@ export const DesktopClinicGallery = ({ name, photos }: Props) => {
               type="button"
               onClick={() => setSelected(i)}
               aria-label={more ? t("clinicGallery.more").replace("{count}", String(additionalCount)) : label("clinicGallery.open", i + 1)}
-              className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className={`relative overflow-hidden rounded-xl bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${tileClass(i)}`}
             >
               <img src={photo} alt={label("clinicGallery.photo", i + 1)} loading="lazy" className="h-full w-full object-cover" />
               {more && (

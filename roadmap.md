@@ -1,3 +1,9 @@
+## Connect via partner logos and balanced clinic photo grids
+- [x] Add the Cliniko and Plato logos under Connect via, drop the "Plato" text, and order the row SGiMED, Plato, Cliniko, WhatsApp, booking links on phone and desktop.
+- [x] Keep SGiMED and Plato at one shared logo height and set the wider Cliniko wordmark a step smaller so the row stays balanced.
+- [x] Keep the desktop clinic photo grid at four equal square tiles with +X only when photos are hidden, and widen the last tile for two- or three-photo clinics so no cell is left blank.
+- [x] Verify rendered order, logo sizes, grids at two, three, four and seven photos, and unchanged phone and tablet galleries.
+
 ## Balanced desktop clinic photo grid
 - [x] Keep clinic identity, services and actions left, with a balanced 2×2 square gallery on the right.
 - [x] Show up to four photos with +X overflow, hide desktop videos, and verify all clinic types plus unchanged phone/tablet layouts.
