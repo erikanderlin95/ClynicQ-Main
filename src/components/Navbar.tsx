@@ -89,14 +89,6 @@ export const Navbar = ({ onRestartTour, backTo }: NavbarProps = {}) => {
           For Clinics
         </Button>
 
-        <div className="hidden lg:flex items-center gap-1">
-          <Button variant="ghost" size="sm" onClick={() => navigate("/#marketplace")}>{t("nav.findClinics")}</Button>
-          <Button variant="ghost" size="sm" onClick={() => navigate("/wellness-talks")}>{t("sidebar.section.wellnessTalks")}</Button>
-          <Button variant="outline" size="sm" onClick={() => navigate("/for-clinics")}>{t("sidebar.section.forClinics")}</Button>
-        </div>
-
-        {/* Desktop Navigation removed */}
-
         <div className="flex items-center gap-3 md:gap-5 shrink-0">
           {/* Mobile Menu - Show when signed in on smaller screens */}
           {user && (
