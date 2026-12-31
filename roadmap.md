@@ -282,3 +282,7 @@
 - [x] Retain all clinic photos for a complete lightbox with overflow counts, navigation and video access; preserve mobile gallery.
 - [x] Slightly reduce the desktop Connect via WhatsApp icon.
 - [x] Verify standard and more-than-four-image galleries, consistent sizing, full navigation and unchanged mobile layouts.
+
+## Balanced desktop clinic photo grid height
+- [x] Enlarge the 2×2 grid and narrow the information column so the grid spans from clinic name to main action button.
+- [x] Verify alignment, overflow gallery and unchanged phone/tablet layouts.

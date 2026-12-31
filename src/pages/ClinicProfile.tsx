@@ -303,7 +303,7 @@ const ClinicProfile = () => {
       <Navbar />
       
       <main className="container px-3 md:px-6 py-4 sm:py-8 lg:max-w-7xl lg:py-6">
-        <div className="space-y-4 sm:space-y-8 lg:space-y-0 lg:grid lg:grid-cols-[minmax(0,1fr)_408px] lg:gap-x-6 lg:gap-y-4 lg:items-start">
+        <div className="space-y-4 sm:space-y-8 lg:space-y-0 lg:grid lg:grid-cols-[minmax(0,1fr)_520px] xl:grid-cols-[minmax(0,1fr)_560px] lg:grid-rows-[auto_1fr_auto] lg:gap-x-6 lg:gap-y-3 xl:gap-y-4 lg:items-start">
           {/* Header */}
           <div className="space-y-3 lg:col-start-1 lg:row-start-1 lg:min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -312,13 +312,13 @@ const ClinicProfile = () => {
                   <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-gradient-to-br from-primary/20 to-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
                     <span className="text-base sm:text-2xl font-bold text-primary leading-none">{clinic.name.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase()}</span>
                   </div>
-                  <h1 className="text-xl sm:text-4xl lg:text-3xl font-bold">{clinic.name}</h1>
+                  <h1 className="text-xl sm:text-4xl lg:text-2xl xl:text-3xl font-bold">{clinic.name}</h1>
                   <Badge variant="secondary" className="text-xs sm:text-sm px-2 py-0.5">{clinic.type}</Badge>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4 lg:flex-wrap lg:gap-2">
                   <div className="flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5 sm:h-5 sm:w-5 text-foreground flex-shrink-0" />
-                    <span className="text-xs sm:text-base font-medium text-foreground">{clinic.address}</span>
+                    <span className="text-xs sm:text-base lg:text-sm xl:text-base font-medium text-foreground">{clinic.address}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <Star className="h-3.5 w-3.5 sm:h-5 sm:w-5 fill-amber-400 text-amber-400" />
@@ -329,7 +329,7 @@ const ClinicProfile = () => {
             
             </div>
 
-            <p className="text-sm sm:text-base text-foreground/90 font-medium">{clinic.description}</p>
+            <p className="text-sm sm:text-base lg:text-sm xl:text-base text-foreground/90 font-medium">{clinic.description}</p>
           </div>
 
           {/* Clinic Photos - Show from DB or demo fallback */}
@@ -381,7 +381,7 @@ const ClinicProfile = () => {
             const thumbnail = displayPhotos[0];
 
             return (
-              <div className="space-y-2 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:min-w-0">
+              <div className="space-y-2 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:min-w-0">
                 <DesktopClinicGallery key={clinic.id} name={clinic.name} photos={allPhotos} />
                 {videoUrl && (
                   <div className="relative w-full aspect-square overflow-hidden rounded-xl bg-black lg:hidden">
@@ -477,7 +477,7 @@ const ClinicProfile = () => {
           })()}
 
           {/* Services Offered */}
-          <Card className="p-3 sm:p-4 lg:col-start-1 lg:row-start-2">
+          <Card className="p-3 sm:p-4 lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col lg:self-stretch">
             <h2 className="text-base sm:text-xl font-bold mb-2 sm:mb-3">Services Offered</h2>
             {(() => {
               const services = clinic.services && clinic.services.length > 0
@@ -493,17 +493,17 @@ const ClinicProfile = () => {
               const useTwoCols = items.length > 3;
               return (
                 <>
-                  <div className={`grid gap-2 sm:gap-3 ${useTwoCols ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                  <div className={`grid gap-2 sm:gap-3 lg:flex-1 ${useTwoCols ? 'grid-cols-2' : 'grid-cols-1'}`}>
                     {items.map((service: any, index: number) => (
                       <div
                         key={index}
-                        className="flex items-center gap-3 p-3.5 sm:p-4 lg:p-3 rounded-xl border border-[#D8E4ED] bg-[#F5FAFB] shadow-[0_1px_6px_rgba(18,56,91,0.05)] hover:bg-[#EDF7F8] hover:border-[#18B7C9]/30 hover:shadow-[0_3px_12px_rgba(24,183,201,0.08)] transition-all cursor-default h-full"
+                        className="flex items-center gap-3 p-3.5 sm:p-4 lg:p-2 xl:p-3 rounded-xl border border-[#D8E4ED] bg-[#F5FAFB] shadow-[0_1px_6px_rgba(18,56,91,0.05)] hover:bg-[#EDF7F8] hover:border-[#18B7C9]/30 hover:shadow-[0_3px_12px_rgba(24,183,201,0.08)] transition-all cursor-default h-full"
                       >
                         <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#E6F7FA] flex items-center justify-center shrink-0">
                           <service.icon className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <span className="block text-sm sm:text-base font-bold text-foreground leading-snug">{service.label}</span>
+                          <span className="block text-sm sm:text-base lg:text-sm xl:text-base font-bold text-foreground leading-snug">{service.label}</span>
                         </div>
                       </div>
                     ))}
